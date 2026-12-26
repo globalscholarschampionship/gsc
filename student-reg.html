@@ -4,21 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scholar Entry | GSC 2026</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
       rel="stylesheet"
     />
+
     <style>
       body {
         font-family: "Inter", sans-serif;
         cursor: default;
       }
+
       h1 {
         font-family: "Playfair Display", serif;
       }
 
-      /* Refined Input Styling */
       .input-field {
         width: 100%;
         border: none;
@@ -26,17 +29,19 @@
         padding: 1.5rem 0;
         font-size: 1.1rem;
         font-weight: 400;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.4s ease;
         border-radius: 0;
         background: transparent;
         letter-spacing: 0.05em;
       }
+
       .input-field:focus {
         outline: none;
         padding-left: 1rem;
         background-color: #fafafa;
         border-bottom-width: 3px;
       }
+
       .input-field::placeholder {
         color: #cbd5e1;
         letter-spacing: 0.2em;
@@ -44,7 +49,6 @@
         font-weight: 700;
       }
 
-      /* Custom Checkbox */
       .checkbox-wrapper {
         display: flex;
         align-items: flex-start;
@@ -52,9 +56,11 @@
         cursor: pointer;
         user-select: none;
       }
+
       .checkbox-wrapper input {
         display: none;
       }
+
       .custom-box {
         min-width: 20px;
         height: 20px;
@@ -63,9 +69,11 @@
         position: relative;
         transition: background 0.2s;
       }
+
       .checkbox-wrapper input:checked + .custom-box {
         background: black;
       }
+
       .checkbox-wrapper input:checked + .custom-box::after {
         content: "✓";
         color: white;
@@ -76,12 +84,12 @@
         transform: translate(-50%, -50%);
       }
 
-      /* Animations */
       .fade-out {
         opacity: 0;
         transform: translateY(20px);
         transition: 0.5s ease;
       }
+
       .fade-in {
         opacity: 1;
         transform: translateY(0);
@@ -97,6 +105,7 @@
         animation: spin 0.8s linear infinite;
         display: inline-block;
       }
+
       @keyframes spin {
         100% {
           transform: rotate(360deg);
@@ -104,6 +113,7 @@
       }
     </style>
   </head>
+
   <body
     class="bg-white text-black antialiased selection:bg-black selection:text-white"
   >
@@ -119,15 +129,19 @@
             class="w-12 h-12 md:w-14 md:h-14 object-cover rounded-full border-2 border-black hover:rotate-6 transition duration-500"
           />
         </a>
+
         <div class="flex flex-col">
           <span
             class="text-2xl font-bold tracking-tighter uppercase leading-none"
-            >GSC</span
           >
+            GSC
+          </span>
+
           <span
             class="text-[9px] font-bold text-slate-400 tracking-[0.3em] uppercase"
-            >Kashmir Circuit</span
           >
+            Kashmir Circuit
+          </span>
         </div>
       </div>
 
@@ -161,6 +175,7 @@
       >
         Close
       </button>
+
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="intracore.html">Intracore</a>
@@ -173,8 +188,10 @@
         <div class="max-w-4xl">
           <span
             class="text-[10px] font-bold tracking-[0.5em] uppercase text-slate-400 mb-4 block"
-            >Registration 2026</span
           >
+            Registration 2026
+          </span>
+
           <h1 class="text-6xl md:text-8xl italic mb-8 leading-[0.9]">
             Scholar <br />Entry Portal.
           </h1>
@@ -186,10 +203,10 @@
               class="text-sm leading-relaxed uppercase tracking-tight font-medium"
             >
               Individual scholarship entry for the Kashmir Circuit.
-              <span class="block mt-4 text-slate-400 text-xs italic"
-                >* Ensure your institution is registered to maintain
-                eligibility.</span
-              >
+
+              <span class="block mt-4 text-slate-400 text-xs italic">
+                * Ensure your institution is registered to maintain eligibility.
+              </span>
             </p>
           </div>
         </div>
@@ -198,18 +215,21 @@
       <section class="py-24 px-6 md:px-16">
         <div class="max-w-3xl mx-auto" id="formContainer">
           <form id="registrationForm" class="space-y-16">
-            <!-- Form Fields -->
+            <!-- FORM FIELDS -->
             <div class="space-y-12">
               <div class="group">
                 <label
-                  class="block text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400 group-focus-within:text-black transition"
-                  >Full Name of Scholar *</label
+                  class="block text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400"
                 >
+                  Full Name of Scholar *
+                </label>
+
                 <input
                   type="text"
                   id="fullName"
                   name="fullName"
                   required
+                  maxlength="100"
                   placeholder="JOHN DOE"
                   class="input-field uppercase"
                 />
@@ -219,27 +239,34 @@
                 <div>
                   <label
                     class="block text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400"
-                    >Representing Institution *</label
                   >
+                    Representing Institution *
+                  </label>
+
                   <input
                     type="text"
                     id="school"
                     name="school"
                     required
+                    maxlength="150"
                     placeholder="SCHOOL NAME"
                     class="input-field uppercase"
                   />
                 </div>
+
                 <div>
                   <label
                     class="block text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400"
-                    >Grade / Class *</label
                   >
+                    Grade / Class *
+                  </label>
+
                   <input
                     type="text"
                     id="grade"
                     name="grade"
                     required
+                    maxlength="50"
                     placeholder="CLASS 10"
                     class="input-field uppercase"
                   />
@@ -250,27 +277,34 @@
                 <div>
                   <label
                     class="block text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400"
-                    >Contact Email *</label
                   >
+                    Contact Email *
+                  </label>
+
                   <input
                     type="email"
                     id="email"
                     name="email"
                     required
+                    maxlength="254"
                     placeholder="EMAIL@DOMAIN.COM"
                     class="input-field"
                   />
                 </div>
+
                 <div>
                   <label
                     class="block text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400"
-                    >WhatsApp Number *</label
                   >
+                    WhatsApp Number *
+                  </label>
+
                   <input
                     type="tel"
                     id="phone"
                     name="phone"
                     required
+                    maxlength="20"
                     placeholder="+91"
                     class="input-field"
                   />
@@ -278,20 +312,23 @@
               </div>
             </div>
 
-            <!-- T&C CHECKBOX -->
+            <!-- TERMS AND CONDITIONS -->
             <label class="checkbox-wrapper">
               <input type="checkbox" id="terms" required />
+
               <div class="custom-box"></div>
+
               <span
                 class="text-[10px] uppercase font-bold tracking-widest leading-loose"
               >
                 I have read all the
-                <span class="underline">terms and conditions</span> and I
-                understand that verification updates will be sent to my provided
-                contact.
+                <span class="underline">terms and conditions</span>
+                and I understand that verification updates will be sent to my
+                provided contact.
               </span>
             </label>
 
+            <!-- SUBMIT BUTTON -->
             <div class="pt-6">
               <button
                 id="submitBtn"
@@ -299,28 +336,31 @@
                 class="bg-black text-white px-12 py-6 font-bold uppercase tracking-[0.4em] text-[11px] hover:bg-slate-800 transition duration-300 w-full md:w-auto flex items-center justify-center gap-4 group"
               >
                 <span>Submit Enrollment</span>
-                <span id="btnLoader" class="hidden"
-                  ><span class="loader"></span
-                ></span>
-                <span class="group-hover:translate-x-2 transition-transform"
-                  >→</span
-                >
+
+                <span id="btnLoader" class="hidden">
+                  <span class="loader"></span>
+                </span>
+
+                <span class="group-hover:translate-x-2 transition-transform">
+                  →
+                </span>
               </button>
             </div>
 
-            <!-- Error Message -->
+            <!-- ERROR MESSAGE -->
             <div
               id="errorMessage"
+              role="alert"
               class="bg-red-50 border-l-4 border-red-500 text-red-700 p-6 text-xs uppercase tracking-widest font-bold hidden"
             >
-              ✗ Registration failed. Check your data and try again.
+              Registration failed. Please try again.
             </div>
           </form>
         </div>
       </section>
     </main>
 
-    <!-- THANK YOU PAGE TEMPLATE -->
+    <!-- THANK YOU TEMPLATE -->
     <template id="thankYouTemplate">
       <div
         class="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center fade-in"
@@ -331,9 +371,11 @@
           >
             <span class="text-4xl font-bold">✓</span>
           </div>
+
           <h2 class="text-5xl md:text-7xl italic font-serif mb-4">
             Registration Filed.
           </h2>
+
           <p
             class="text-xs uppercase tracking-[0.5em] font-bold text-slate-400"
           >
@@ -346,6 +388,7 @@
             Your enrollment has been successfully transmitted to the scholars
             grid. Verification is now in progress.
           </p>
+
           <p
             class="text-[10px] text-slate-400 font-bold uppercase tracking-widest"
           >
@@ -362,6 +405,7 @@
       </div>
     </template>
 
+    <!-- FOOTER -->
     <footer
       class="py-12 px-6 md:px-16 border-t border-black text-[9px] uppercase tracking-[0.5em] font-bold text-slate-400 flex flex-col md:flex-row justify-between items-center gap-4"
     >
@@ -369,9 +413,10 @@
       <span>Official Student Registration Portal</span>
     </footer>
 
-    <!-- Firebase SDK -->
+    <!-- FIREBASE CONNECTION -->
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
       import {
         getFirestore,
         collection,
@@ -379,41 +424,48 @@
         serverTimestamp,
       } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
+      // NEW FIREBASE PROJECT
       const firebaseConfig = {
-        apiKey: "AIzaSyCHdHqa5ovfS42qR7RXHbwAZ2j739QHbzg",
-        authDomain: "gsc-2026-5a7de.firebaseapp.com",
-        projectId: "gsc-2026-5a7de",
-        storageBucket: "gsc-2026-5a7de.firebasestorage.app",
-        messagingSenderId: "512967076358",
-        appId: "1:512967076358:web:f877aa56161630e0e87187",
+        apiKey: "AIzaSyDm_Dgg8Ml4siNycDxcWxR3Z4sf4UuWU2A",
+        authDomain: "gsc-2026-52ff6.firebaseapp.com",
+        projectId: "gsc-2026-52ff6",
+        storageBucket: "gsc-2026-52ff6.firebasestorage.app",
+        messagingSenderId: "303161761980",
+        appId: "1:303161761980:web:2261fdd7850151dbbb30b9",
+        measurementId: "G-H8P0KTCMM9",
       };
 
+      // INITIALIZE FIREBASE
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
 
+      // FORM ELEMENTS
       const form = document.getElementById("registrationForm");
       const submitBtn = document.getElementById("submitBtn");
       const btnLoader = document.getElementById("btnLoader");
       const errorMsg = document.getElementById("errorMessage");
+
       const mainContent = document.getElementById("mainContent");
       const thankYouTemplate = document.getElementById("thankYouTemplate");
 
-      // Menu Toggle
+      // MOBILE MENU
       const menu = document.getElementById("mobileMenu");
       const menuBtn = document.getElementById("menuBtn");
       const closeBtn = document.getElementById("closeBtn");
 
-      menuBtn.onclick = () => {
+      menuBtn.addEventListener("click", () => {
         menu.classList.replace("hidden", "flex");
         document.body.style.overflow = "hidden";
-      };
-      closeBtn.onclick = () => {
+      });
+
+      closeBtn.addEventListener("click", () => {
         menu.classList.replace("flex", "hidden");
         document.body.style.overflow = "auto";
-      };
+      });
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
+      // STUDENT REGISTRATION
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
         errorMsg.classList.add("hidden");
         submitBtn.disabled = true;
@@ -430,23 +482,41 @@
         };
 
         try {
-          await addDoc(collection(db, "student_registrations"), data);
+          // SAVE REGISTRATION TO FIRESTORE
+          const docRef = await addDoc(
+            collection(db, "student_registrations"),
+            data,
+          );
 
-          // Show Thank You Page
+          console.log("Student registration saved:", docRef.id);
+
+          // SHOW THANK YOU PAGE
           mainContent.classList.add("fade-out");
+
           setTimeout(() => {
             mainContent.innerHTML = thankYouTemplate.innerHTML;
+
             mainContent.classList.replace("fade-out", "fade-in");
-            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
           }, 500);
         } catch (error) {
-          console.error(error);
+          console.error("Firebase Error:", error);
+
+          errorMsg.textContent = "Registration failed: " + error.code;
+
           errorMsg.classList.remove("hidden");
+
           submitBtn.disabled = false;
           btnLoader.classList.add("hidden");
         }
       });
     </script>
+
+    <!-- BACKGROUND MUSIC -->
     <audio id="bgMusic" autoplay loop>
       <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
     </audio>
@@ -454,14 +524,12 @@
     <script>
       const music = document.getElementById("bgMusic");
 
-      // Try autoplay
       music.volume = 0.5;
 
-      // Some browsers block autoplay until user interaction
       document.addEventListener(
         "click",
         () => {
-          music.play();
+          music.play().catch(() => {});
         },
         { once: true },
       );
