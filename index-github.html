@@ -1,0 +1,1347 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>GSC 2027 | Global Scholars Championship</title>
+
+    <meta
+      name="description"
+      content="Global Scholars Championship 2027 ΓÇö celebrating knowledge, intellect, strategy, leadership and academic excellence."
+    />
+    <meta name="theme-color" content="#ffffff" />
+
+    <link rel="icon" type="image/jpeg" href="logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      :root {
+        --black: #101010;
+        --white: #ffffff;
+        --muted: #777777;
+        --line: #e8e8e8;
+        --soft: #f7f7f5;
+      }
+
+      * {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: white;
+        color: var(--black);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      ::selection {
+        background: #111;
+        color: white;
+      }
+
+      /* Announcement */
+
+      .announcement {
+        background: var(--black);
+        color: white;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 11px 0;
+      }
+
+      .announcement-track {
+        display: inline-block;
+        animation: marquee 32s linear infinite;
+      }
+
+      .announcement-track span {
+        padding: 0 45px;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Navigation */
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: black;
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Hero */
+
+      .hero {
+        position: relative;
+        padding: 145px 24px 125px;
+        text-align: center;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero::before {
+        content: "GSC";
+        position: absolute;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(200px, 35vw, 490px);
+        font-weight: 700;
+        color: rgba(0, 0, 0, 0.018);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        animation: fadeUp 1s ease both;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .hero-title {
+        font-size: clamp(45px, 8vw, 100px);
+        line-height: 1.08;
+        letter-spacing: -3px;
+        font-weight: 500;
+        max-width: 1100px;
+        margin: 35px auto;
+      }
+
+      .hero-title em {
+        font-weight: 500;
+      }
+
+      .hero-description {
+        max-width: 590px;
+        margin: 0 auto;
+        color: #777;
+        font-size: 14px;
+        line-height: 2;
+        font-weight: 300;
+      }
+
+      .hero-actions {
+        margin-top: 45px;
+      }
+
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 19px 32px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        border: 1px solid var(--black);
+        cursor: pointer;
+      }
+
+      .btn-dark {
+        background: var(--black);
+        color: white;
+      }
+
+      .btn-dark:hover {
+        background: white;
+        color: black;
+      }
+
+      .btn-light {
+        background: white;
+        color: black;
+      }
+
+      .btn-light:hover {
+        background: black;
+        color: white;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* General sections */
+
+      .section {
+        padding: 110px 7%;
+      }
+
+      .section-label {
+        display: block;
+        color: #999;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+
+      .section-title {
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+      }
+
+      .section-description {
+        font-size: 13px;
+        line-height: 2;
+        color: #777;
+        max-width: 550px;
+      }
+
+      /* Interacore */
+
+      .Interacore-section {
+        background: var(--soft);
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .Interacore-logo {
+        width: min(500px, 85%);
+        height: auto;
+        margin: 30px auto 40px;
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      .Interacore-logo:hover {
+        transform: scale(1.035);
+        filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.12));
+      }
+
+      /* Phases */
+
+      .phase-card {
+        padding: 40px;
+        border: 1px solid var(--line);
+        transition: all 0.4s ease;
+      }
+
+      .phase-card:hover {
+        border-color: black;
+        transform: translateY(-5px);
+      }
+
+      .phase-number {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: #999;
+        font-weight: 700;
+      }
+
+      .phase-card h3 {
+        font-size: 31px;
+        margin: 20px 0;
+      }
+
+      .phase-card p {
+        color: #888;
+        font-size: 12px;
+        line-height: 2;
+      }
+
+      .phase-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 28px;
+      }
+
+      .phase-list li {
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+      }
+
+      /* Roadmap */
+
+      .roadmap-item {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 55px;
+        padding: 55px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .roadmap-number {
+        font-size: 65px;
+        color: #dedede;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      .roadmap-heading {
+        font-size: 27px;
+        margin-top: 18px;
+      }
+
+      .round {
+        margin-bottom: 35px;
+      }
+
+      .round h4 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .round p {
+        color: #777;
+        font-size: 13px;
+        line-height: 2;
+        max-width: 650px;
+      }
+
+      /* Finale */
+
+      .finale {
+        background: var(--black);
+        color: white;
+        padding: 65px;
+      }
+
+      .finale p {
+        color: #aaa;
+        line-height: 2;
+        font-size: 13px;
+      }
+
+      /* Honors */
+
+      .honors {
+        background: var(--soft);
+      }
+
+      .honor-card {
+        position: relative;
+        padding: 45px 35px;
+        min-height: 320px;
+        border: 1px solid #dedede;
+        background: white;
+        transition: all 0.4s ease;
+        overflow: hidden;
+      }
+
+      .honor-card:hover {
+        transform: translateY(-8px);
+        border-color: black;
+      }
+
+      .honor-card.featured {
+        background: black;
+        color: white;
+        border-color: black;
+      }
+
+      .honor-card .number {
+        position: absolute;
+        right: 20px;
+        top: 5px;
+        font-size: 100px;
+        font-weight: 700;
+        opacity: 0.05;
+      }
+
+      .honor-card h3 {
+        font-size: 30px;
+        margin: 20px 0;
+      }
+
+      .honor-card ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 25px;
+      }
+
+      .honor-card li {
+        font-size: 12px;
+        line-height: 2;
+        margin: 10px 0;
+        color: inherit;
+        opacity: 0.75;
+      }
+
+      /* Eligibility */
+
+      .eligibility-card {
+        border: 1px solid var(--line);
+        padding: 45px;
+        transition: all 0.4s ease;
+      }
+
+      .eligibility-card:hover {
+        background: black;
+        color: white;
+        border-color: black;
+      }
+
+      .eligibility-card ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .eligibility-card li {
+        display: flex;
+        gap: 20px;
+        font-size: 12px;
+        line-height: 2;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+      }
+
+      .eligibility-card li span:first-child {
+        color: #999;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Footer */
+
+      footer {
+        background: #101010;
+        color: white;
+        padding: 65px 7% 30px;
+      }
+
+      .footer-link {
+        color: #999;
+        font-size: 11px;
+        transition: color 0.3s;
+      }
+
+      .footer-link:hover {
+        color: white;
+      }
+
+      /* Mobile navigation */
+
+      #mobileMenu {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: white;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 35px;
+      }
+
+      #mobileMenu.active {
+        display: flex;
+      }
+
+      #mobileMenu a {
+        color: black;
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+        transition: opacity 0.3s;
+      }
+
+      #mobileMenu a:hover {
+        opacity: 0.45;
+      }
+
+      /* Reveal animation */
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 100px 20px 85px;
+        }
+
+        .hero-title {
+          letter-spacing: -1.5px;
+        }
+
+        .section {
+          padding: 75px 7%;
+        }
+
+        .roadmap-item {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          padding: 40px 0;
+        }
+
+        .roadmap-number {
+          font-size: 48px;
+        }
+
+        .finale {
+          padding: 35px 25px;
+        }
+
+        .honor-card,
+        .eligibility-card {
+          padding: 30px;
+        }
+
+        .hero-actions .btn {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+      <div class="announcement-track">
+        <span>Global Scholars Championship 2027</span>
+        <span>Intellect ┬╖ Strategy ┬╖ Excellence</span>
+        <span>Interacore Pre-Event Registration Now Open</span>
+        <span>Discover Your Potential</span>
+        <span>Global Scholars Championship 2027</span>
+        <span>Intellect ┬╖ Strategy ┬╖ Excellence</span>
+        <span>Interacore Pre-Event Registration Now Open</span>
+        <span>Discover Your Potential</span>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar bg-white text-black relative z-50">
+      <div class="flex justify-between items-center px-6 md:px-16 py-5">
+        <!-- LOGO -->
+        <a href="index.html" class="flex items-center gap-4">
+          <img
+            src="logo.png"
+            alt="GSC Logo"
+            class="w-11 h-11 rounded-full border border-black object-cover"
+          />
+
+          <div>
+            <div class="text-xl font-bold tracking-tight">GSC.</div>
+            <div class="text-[8px] uppercase tracking-[3px] text-gray-400">
+              Global Scholars Championship
+            </div>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <div
+          class="hidden md:flex items-center gap-6 uppercase text-[9px] tracking-[2px] font-bold"
+        >
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="corestudio.html" class="nav-link">CoreStudio</a>
+          <a href="divisions.html" class="nav-link">Divisions</a>
+          <a href="Interacore.html" class="nav-link">InteraCore</a>
+          <a href="cyprus.html" class="nav-link">Cyprus</a>
+          <a href="gsc.html" class="nav-link">GSC</a>
+          <a href="team.html" class="nav-link">Team</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="terms.html" class="nav-link">Terms</a>
+        </div>
+
+        <!-- REGISTRATION -->
+        <a
+          href="student-reg.html"
+          class="hidden md:inline-block bg-black text-white px-6 py-4 text-[9px] tracking-[2px] uppercase font-bold hover:bg-gray-700 transition"
+        >
+          Enter Championship
+        </a>
+
+        <!-- MOBILE BUTTON -->
+        <button
+          type="button"
+          onclick="toggleMenu()"
+          aria-label="Open navigation menu"
+          class="md:hidden border border-black px-5 py-3 text-[10px] tracking-widest font-bold uppercase"
+        >
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu">
+      <button
+        type="button"
+        onclick="toggleMenu()"
+        class="absolute top-8 right-7 border border-black px-5 py-3 text-[10px] tracking-widest"
+      >
+        CLOSE Γ£ò
+      </button>
+
+      <a href="index.html" onclick="toggleMenu()">Home</a>
+      <a href="about.html" onclick="toggleMenu()">About</a>
+      <a href="corestudio.html" onclick="toggleMenu()">CoreStudio</a>
+      <a href="divisions.html" onclick="toggleMenu()">Divisions</a>
+      <a href="Interacore.html" onclick="toggleMenu()">InteraCore</a>
+      <a href="cyprus.html" onclick="toggleMenu()">Cyprus</a>
+      <a href="gsc.html" onclick="toggleMenu()">Global Scholars Championship</a>
+      <a href="team.html" onclick="toggleMenu()">Team</a>
+      <a href="contact.html" onclick="toggleMenu()">Contact</a>
+      <a href="terms.html" onclick="toggleMenu()">Terms & Conditions</a>
+
+      <a
+        href="student-reg.html"
+        onclick="toggleMenu()"
+        class="bg-black text-white px-8 py-4"
+      >
+        Scholar Registration
+      </a>
+
+      <a
+        href="school-reg.html"
+        onclick="toggleMenu()"
+        class="border border-black px-8 py-4"
+      >
+        Institution Registration
+      </a>
+    </div>
+
+    <div
+      id="mobileMenu"
+      class="fixed inset-0 z-[9999] bg-white text-black flex-col justify-center items-center gap-6 uppercase tracking-[3px] text-xs font-bold"
+      style="display: none"
+    >
+      <button
+        onclick="toggleMenu()"
+        class="absolute top-8 right-7 border border-black px-5 py-3 text-[10px] tracking-widest"
+      >
+        CLOSE Γ£ò
+      </button>
+
+      <a href="index.html" onclick="toggleMenu()">Home</a>
+      <a href="about.html" onclick="toggleMenu()">About</a>
+      <a href="corestudio.html" onclick="toggleMenu()">CoreStudio</a>
+      <a href="divisions.html" onclick="toggleMenu()">Divisions</a>
+      <a href="Interacore.html" onclick="toggleMenu()">InteraCore</a>
+      <a href="cyprus.html" onclick="toggleMenu()">Cyprus</a>
+      <a href="gsc.html" onclick="toggleMenu()">Global Scholars Championship</a>
+      <a href="team.html" onclick="toggleMenu()">Team</a>
+      <a href="contact.html" onclick="toggleMenu()">Contact</a>
+
+      <a
+        href="student-reg.html"
+        onclick="toggleMenu()"
+        class="bg-black text-white px-8 py-4"
+      >
+        Scholar Registration
+      </a>
+
+      <a
+        href="school-reg.html"
+        onclick="toggleMenu()"
+        class="border border-black px-8 py-4"
+      >
+        Institution Registration
+      </a>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById("mobileMenu");
+
+        if (menu.style.display === "none") {
+          menu.style.display = "flex";
+          document.body.style.overflow = "hidden";
+        } else {
+          menu.style.display = "none";
+          document.body.style.overflow = "";
+        }
+      }
+    </script>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">The Inaugural Edition ┬╖ 2027</span>
+
+        <h1 class="hero-title">
+          Global Scholars<br />
+          <em>Championship 2027.</em>
+        </h1>
+
+        <p class="hero-description">
+          An extraordinary academic championship bringing together exceptional
+          young minds to challenge convention, demonstrate intellectual
+          excellence and redefine the meaning of achievement.
+        </p>
+
+        <div
+          class="hero-actions flex flex-col md:flex-row justify-center gap-4 px-3"
+        >
+          <a href="student-reg.html" class="btn btn-dark">
+            Scholar Entry &nbsp; Γåù
+          </a>
+
+          <a href="Interacore.html" class="btn btn-light">
+            Explore Interacore &nbsp; ΓåÆ
+          </a>
+
+          <a href="school-reg.html" class="btn btn-light">
+            Institutional Registration
+          </a>
+          <a
+            href="./check-status.html"
+            class="inline-block border border-black px-7 py-3 text-sm font-semibold hover:bg-black hover:text-white transition"
+          >
+            CHECK REGISTRATION STATUS
+          </a>
+        </div>
+
+        <div class="mt-20 text-[9px] tracking-[4px] uppercase text-gray-400">
+          Knowledge ┬╖ Leadership ┬╖ Strategy ┬╖ Excellence
+        </div>
+      </div>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="section text-center reveal">
+      <span class="section-label">Beyond Ordinary Competition</span>
+
+      <h2 class="section-title mb-8">
+        Where Knowledge Meets<br /><em>Character.</em>
+      </h2>
+
+      <p class="section-description mx-auto">
+        The Global Scholars Championship is designed to celebrate academic
+        excellence beyond the classroom. Through intellectual challenges,
+        collaborative thinking, strategic games and public speaking,
+        participants demonstrate the skills that define tomorrow's leaders.
+      </p>
+    </section>
+
+    <!-- Interacore -->
+    <section class="section Interacore-section reveal">
+      <span class="section-label">The Preliminary Experience</span>
+
+      <h2 class="section-title">Introducing <em>Interacore.</em></h2>
+
+      <p class="section-description mx-auto mt-5">
+        The first step towards the championship. An opportunity for scholars to
+        showcase their abilities, challenge themselves and earn their place
+        among the finest.
+      </p>
+
+      <img
+        src="interacore-logo.png"
+        alt="Interacore Logo"
+        class="Interacore-logo"
+      />
+
+      <a href="Interacore.html" class="btn btn-dark">
+        Discover Interacore &nbsp; Γåù
+      </a>
+    </section>
+
+    <!-- PHASE OVERVIEW -->
+    <section class="section">
+      <div class="text-center mb-16 reveal">
+        <span class="section-label">The Championship Structure</span>
+
+        <h2 class="section-title">Two Phases. <em>One Journey.</em></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-7">
+        <div class="phase-card reveal">
+          <span class="phase-number">PHASE 01 / CAMPUS</span>
+
+          <h3>Intra-School</h3>
+
+          <p>
+            The journey begins within participating institutions, where students
+            demonstrate their knowledge and collaborative abilities.
+          </p>
+
+          <ul class="phase-list">
+            <li><strong>01.</strong> &nbsp; Logic & Knowledge Quiz</li>
+            <li><strong>02.</strong> &nbsp; Collaborative Academic Writing</li>
+          </ul>
+        </div>
+
+        <div class="phase-card reveal">
+          <span class="phase-number">PHASE 02 / FINALS</span>
+
+          <h3>Inter-School</h3>
+
+          <p>
+            The finest qualifiers advance to a competitive final experience
+            testing strategy, communication and intellectual adaptability.
+          </p>
+
+          <ul class="phase-list">
+            <li><strong>03.</strong> &nbsp; Monopoly Strategy</li>
+            <li><strong>04.</strong> &nbsp; Impromptu Speech Test</li>
+            <li><strong>05.</strong> &nbsp; UNO Tactical</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="section border-t border-gray-200">
+      <div class="mb-16 reveal">
+        <span class="section-label">The Competition Journey</span>
+
+        <h2 class="section-title">The <em>Roadmap.</em></h2>
+
+        <p class="section-description mt-5">
+          Five competitive rounds. Progressive elimination. One distinguished
+          champion.
+        </p>
+      </div>
+
+      <!-- STEP 01 -->
+      <div class="roadmap-item reveal">
+        <div>
+          <div class="roadmap-number">01</div>
+          <h3 class="roadmap-heading">Intra-School<br />Elimination</h3>
+        </div>
+
+        <div>
+          <div class="round">
+            <h4>Round 1 ΓÇö The Knowledge Grid</h4>
+
+            <p>
+              A 45-minute logic and general knowledge assessment. 20 students
+              from each school enter; only the top 10 scoring students move to
+              the writing round.
+            </p>
+          </div>
+
+          <div class="round">
+            <h4>Round 2 ΓÇö Collaborative Rhetoric</h4>
+
+            <p>
+              The 10 qualifiers form 5 pairs. They receive a global crisis
+              prompt and draft a 500-word resolution. The top 5 individual
+              scholars qualify for the Inter-School Finals.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 02 -->
+      <div class="roadmap-item reveal">
+        <div>
+          <div class="roadmap-number">02</div>
+          <h3 class="roadmap-heading">Inter-School<br />Championship</h3>
+        </div>
+
+        <div>
+          <div class="round">
+            <h4>Round 3 ΓÇö Monopoly Strategy</h4>
+
+            <p>
+              All 50 finalists, 5 from each of the 10 schools, compete across 12
+              boards. This round tests resource management, negotiation and
+              strategic thinking. Only 25 survive.
+            </p>
+          </div>
+
+          <div class="round">
+            <h4>Round 4 ΓÇö The Speech Test</h4>
+
+            <p>
+              The hot-seat challenge. Scholars receive 2 minutes to prepare a
+              3-minute speech on a surprise topic. Judges select the top 12
+              based on delivery, confidence and logic.
+            </p>
+          </div>
+
+          <div class="round">
+            <h4>Round 5 ΓÇö UNO Tactical</h4>
+
+            <p>
+              A high-speed elimination using UNO card logic. Three groups of
+              four players compete. The winner from each group enters the Grand
+              Finale.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAND FINALE -->
+      <div class="finale grid md:grid-cols-3 gap-10 reveal">
+        <div>
+          <div class="text-6xl text-white/20 font-bold">03</div>
+          <h3 class="text-3xl serif italic mt-4">The Grand Finale</h3>
+        </div>
+
+        <div class="md:col-span-2 border-l border-white/20 pl-8">
+          <span class="section-label">The Final Challenge</span>
+
+          <h3 class="text-2xl serif italic mb-5">The Champion's Choice</h3>
+
+          <p>
+            The final three scholars stand on stage. They must reach a consensus
+            on the final game: Monopoly (Long Game) or UNO (Speed Game).
+          </p>
+
+          <p class="mt-5 text-white font-semibold">
+            One game. One winner. One Global Scholar Champion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONORS -->
+    <section id="prizes" class="section honors">
+      <div class="text-center mb-16 reveal">
+        <span class="section-label">Recognition & Distinction</span>
+
+        <h2 class="section-title">Honors & <em>Recognition.</em></h2>
+
+        <p class="section-description mx-auto mt-5">
+          Celebrating excellence, rewarding dedication and recognizing
+          exceptional achievement.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- GRAND CHAMPION -->
+        <div class="honor-card featured reveal">
+          <span class="number">01</span>
+
+          <span class="section-label">Grand Champion</span>
+
+          <h3>The GSC<br />Gold Trophy</h3>
+
+          <ul>
+            <li>Merit Scholarship Certificate</li>
+            <li>Title of "2027 Global Scholar"</li>
+            <li>Feature in Championship Press</li>
+            <li>
+              Cash prize depending on participant numbers, ranging from Γé╣50,000
+              to Γé╣1,00,000.
+            </li>
+          </ul>
+        </div>
+
+        <!-- RUNNER UP -->
+        <div class="honor-card reveal">
+          <span class="number">02</span>
+
+          <span class="section-label">First Runner-Up</span>
+
+          <h3>Silver<br />Medalist</h3>
+
+          <ul>
+            <li>Academic Excellence Plaque</li>
+            <li>GSC Distinction Certificate</li>
+            <li>Strategic Gaming Honors</li>
+          </ul>
+        </div>
+
+        <!-- INSTITUTION -->
+        <div class="honor-card reveal">
+          <span class="number">03</span>
+
+          <span class="section-label">Institutional Excellence</span>
+
+          <h3>Shield of<br />Honor</h3>
+
+          <p class="text-xs leading-8 text-gray-500 mt-5">
+            Awarded to the school with the highest collective scholar
+            performance across both Phase 1 and Phase 2.
+          </p>
+        </div>
+      </div>
+
+      <p
+        class="text-center text-[10px] uppercase tracking-[2px] text-gray-500 mt-12 leading-7"
+      >
+        All Phase 2 finalists will receive the Global Scholar Badge and
+        Participation Certificates.
+      </p>
+    </section>
+
+    <!-- ELIGIBILITY -->
+    <section id="eligibility" class="section">
+      <div
+        class="flex flex-col md:flex-row justify-between md:items-end mb-16 reveal"
+      >
+        <div>
+          <span class="section-label">Participation Standards</span>
+
+          <h2 class="section-title">Who Can <em>Participate?</em></h2>
+        </div>
+
+        <p class="text-[10px] uppercase tracking-[2px] text-gray-400 mt-5">
+          Eligibility & Requirements
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-7">
+        <!-- SCHOLARS -->
+        <div class="eligibility-card reveal">
+          <div class="flex justify-between items-center mb-8">
+            <h3 class="text-3xl serif italic">Scholars</h3>
+
+            <span
+              class="text-[9px] uppercase tracking-[2px] border border-current px-3 py-2"
+            >
+              Individual
+            </span>
+          </div>
+
+          <ul>
+            <li>
+              <span>01</span>
+              <span>
+                Open to students currently enrolled in Class 6 through Class 12.
+              </span>
+            </li>
+
+            <li>
+              <span>02</span>
+              <span>
+                Must be a registered student of a school participating in the
+                GSC.
+              </span>
+            </li>
+
+            <li>
+              <span>03</span>
+              <span>
+                Candidates must demonstrate baseline proficiency in English for
+                the Rhetoric and Writing rounds.
+              </span>
+            </li>
+
+            <li>
+              <span>04</span>
+              <span>
+                Any form of academic dishonesty will result in disqualification.
+              </span>
+            </li>
+
+            <li>
+              <span>05</span>
+              <span> Proof of current class enrolment is required. </span>
+            </li>
+          </ul>
+
+          <a href="student-reg.html" class="btn btn-dark mt-8 w-full">
+            Register as a Scholar Γåù
+          </a>
+        </div>
+
+        <!-- INSTITUTIONS -->
+        <div class="eligibility-card reveal">
+          <div class="flex justify-between items-center mb-8">
+            <h3 class="text-3xl serif italic">Institutions</h3>
+
+            <span
+              class="text-[9px] uppercase tracking-[2px] border border-current px-3 py-2"
+            >
+              Authorized Representatives Only
+            </span>
+          </div>
+
+          <ul>
+            <li>
+              <span>01</span>
+              <span>
+                Institution registration must be completed exclusively by an
+                officially authorized member of the school.
+              </span>
+            </li>
+
+            <li>
+              <span>02</span>
+              <span>
+                The registering individual must be a principal, school
+                administrator, authorized faculty member, or officially
+                appointed school representative.
+              </span>
+            </li>
+
+            <li>
+              <span>03</span>
+              <span>
+                The authorized representative must provide accurate
+                institutional information and valid contact details.
+              </span>
+            </li>
+
+            <li>
+              <span>04</span>
+              <span>
+                GSC reserves the right to verify the representative's
+                affiliation with the institution before approving registration.
+              </span>
+            </li>
+          </ul>
+
+          <a href="school-reg.html" class="btn btn-dark mt-8 w-full">
+            Official School Representative Registration Γåù
+          </a>
+        </div>
+      </div>
+
+      <p
+        class="text-center text-[10px] text-gray-400 uppercase tracking-[2px] mt-14 leading-7"
+      >
+        All participants must adhere to the GSC Code of Conduct and Eligibility
+        Criteria to ensure a fair and enriching competition.
+      </p>
+    </section>
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="section bg-black text-white text-center reveal">
+      <span class="section-label">Your Journey Begins Here</span>
+
+      <h2 class="section-title">
+        Global Scholars<br /><em>Championship 2027.</em>
+      </h2>
+
+      <p class="text-gray-400 text-sm leading-8 max-w-xl mx-auto mt-7">
+        Step forward, challenge your limits and become part of an experience
+        that celebrates the finest qualities of a scholar.
+      </p>
+
+      <a href="student-reg.html" class="btn btn-light mt-10">
+        Begin Your Journey &nbsp; Γåù
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="grid md:grid-cols-3 gap-12 pb-14">
+        <div>
+          <div class="flex items-center gap-4 mb-6">
+            <img
+              src="logo.png"
+              alt="GSC Logo"
+              class="w-12 h-12 rounded-full border border-white/30"
+            />
+
+            <div>
+              <h3 class="text-2xl font-bold tracking-tight">GSC.</h3>
+
+              <p class="text-[8px] tracking-[3px] uppercase text-gray-500">
+                Global Scholars Championship
+              </p>
+            </div>
+          </div>
+
+          <p class="text-xs leading-7 text-gray-500 max-w-xs">
+            A platform dedicated to intellectual excellence, strategic thinking,
+            leadership and the celebration of young scholars.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[3px] font-bold mb-7">
+            Navigation
+          </h4>
+
+          <div class="flex flex-col gap-4">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="Interacore.html" class="footer-link">Interacore</a>
+            <a href="about.html" class="footer-link">About GSC</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+            <a href="terms.html" class="footer-link">Terms & Conditions</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[3px] font-bold mb-7">
+            Registrations
+          </h4>
+
+          <div class="flex flex-col gap-4">
+            <a href="student-reg.html" class="footer-link"
+              >Scholar Registration Γåù</a
+            >
+            <a href="school-reg.html" class="footer-link"
+              >Official Institution Registration Γåù</a
+            >
+            <a href="interacore.html" class="footer-link"
+              >Interacore Registration Γåù</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-white/10 pt-7 flex flex-col md:flex-row justify-between gap-4"
+      >
+        <p class="text-[9px] text-gray-500 tracking-[2px] uppercase">
+          ┬⌐ 2027 Global Scholars Championship. All Rights Reserved.
+        </p>
+
+        <p class="text-[9px] text-gray-500 tracking-[2px] uppercase">
+          Knowledge. Character. Excellence.
+        </p>
+      </div>
+    </footer>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="music" loop preload="auto">
+      <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      // Mobile navigation
+      function toggleMenu() {
+        const menu = document.getElementById("mobileMenu");
+        const isOpen = menu.classList.toggle("active");
+
+        document.body.style.overflow = isOpen ? "hidden" : "";
+      }
+
+      // Close menu with Escape
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          document.getElementById("mobileMenu").classList.remove("active");
+          document.body.style.overflow = "";
+        }
+      });
+
+      // Reveal animations
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+          },
+        );
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+          revealObserver.observe(element);
+        });
+      } else {
+        document.querySelectorAll(".reveal").forEach((element) => {
+          element.classList.add("visible");
+        });
+      }
+
+      // Background music
+      const music = document.getElementById("music");
+
+      music.volume = 0.35;
+
+      function startMusic() {
+        music
+          .play()
+          .then(() => {
+            document.removeEventListener("click", startMusic);
+            document.removeEventListener("keydown", startMusic);
+          })
+          .catch(() => {});
+      }
+
+      window.addEventListener("load", startMusic);
+
+      // Browsers may require a user interaction before audio plays.
+      document.addEventListener("click", startMusic);
+      document.addEventListener("keydown", startMusic);
+    </script>
+  </body>
+</html>
