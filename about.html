@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>About | GSC 2027</title>
+
+    <meta
+      name="description"
+      content="Discover GSC & CO, its organisational divisions, responsibilities, leadership and the Global Scholars Championship 2027."
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 110px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        animation: fadeIn 0.8s ease;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      .font-serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .floating-logo {
+        animation: float 5s ease-in-out infinite;
+      }
+
+      a {
+        transition: all 0.3s ease;
+      }
+
+      a:hover {
+        opacity: 0.7;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+      }
+
+      /* MOBILE MENU */
+      #mobileMenu {
+        display: none;
+      }
+
+      #mobileMenu.active {
+        display: flex;
+      }
+
+      #mobileMenu a {
+        text-align: center;
+      }
+
+      @media (max-width: 767px) {
+        #mobileMenu {
+          padding: 80px 20px 35px;
+        }
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: reveal 1s forwards;
+      }
+
+      .fade-delay {
+        animation-delay: 0.2s;
+      }
+
+      .fade-delay-2 {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes reveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .quote-box {
+        position: relative;
+      }
+
+      .quote-box::before {
+        content: "“";
+        position: absolute;
+        top: -40px;
+        left: -10px;
+        font-size: 120px;
+        color: rgba(0, 0, 0, 0.06);
+        font-family: serif;
+      }
+
+      .founder-card,
+      .division-card,
+      .responsibility-card {
+        transition: all 0.35s ease;
+      }
+
+      .founder-card:hover,
+      .division-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .division-card {
+        scroll-margin-top: 110px;
+      }
+
+      .division-number {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        line-height: 1;
+        color: #d1d5db;
+      }
+
+      .division-card ul {
+        list-style: none;
+      }
+
+      .division-card li {
+        position: relative;
+        padding-left: 20px;
+        margin-bottom: 12px;
+        color: #475569;
+        line-height: 1.7;
+      }
+
+      .division-card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 11px;
+        width: 6px;
+        height: 6px;
+        background: #a88742;
+        border-radius: 50%;
+      }
+
+      .division-label {
+        display: inline-block;
+        border: 1px solid #d1d5db;
+        padding: 7px 12px;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .gold-line {
+        width: 45px;
+        height: 2px;
+        background: #a88742;
+      }
+
+      .responsibility-card:hover {
+        background: #f8fafc;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-black antialiased">
+    <!-- NAVIGATION -->
+    <nav class="navbar relative z-50 bg-white">
+      <div class="flex justify-between items-center px-6 md:px-16 py-5">
+        <!-- LOGO -->
+        <a href="index.html" class="flex items-center gap-4">
+          <img
+            src="logo.png"
+            alt="GSC Logo"
+            class="w-11 h-11 rounded-full border border-black object-cover"
+          />
+
+          <div>
+            <div class="text-xl font-bold tracking-tight">GSC.</div>
+            <div class="text-[8px] uppercase tracking-[3px] text-gray-400">
+              Global Scholars Championship
+            </div>
+          </div>
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <div
+          class="hidden md:flex items-center gap-5 uppercase text-[9px] tracking-[1.5px] font-bold"
+        >
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="corestudio.html" class="nav-link">CoreStudio</a>
+          <a href="divisions.html" class="nav-link">Divisions</a>
+          <a href="interacore.html" class="nav-link">InteraCore</a>
+          <a href="cyprus.html" class="nav-link">Cyprus</a>
+          <a href="gsc.html" class="nav-link">GSC</a>
+          <a href="team.html" class="nav-link">Team</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="terms.html" class="nav-link">Terms</a>
+        </div>
+
+        <!-- REGISTRATION -->
+        <a
+          href="student-reg.html"
+          class="hidden md:inline-block bg-black text-white px-6 py-4 text-[9px] tracking-[2px] uppercase font-bold hover:bg-gray-700"
+        >
+          Enter Championship
+        </a>
+
+        <!-- MOBILE BUTTON -->
+        <button
+          id="menuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          onclick="toggleMenu()"
+          class="md:hidden border border-black px-5 py-3 text-[10px] tracking-widest font-bold uppercase"
+        >
+          Menu
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div
+      id="mobileMenu"
+      class="fixed inset-0 z-[9999] bg-white text-black flex-col justify-center items-center gap-6 uppercase tracking-[2px] text-xs font-bold overflow-y-auto"
+      aria-hidden="true"
+    >
+      <button
+        id="closeBtn"
+        type="button"
+        onclick="toggleMenu()"
+        aria-label="Close navigation menu"
+        class="absolute top-8 right-7 border border-black px-5 py-3 text-[10px] tracking-widest"
+      >
+        CLOSE ✕
+      </button>
+
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="corestudio.html">CoreStudio</a>
+      <a href="divisions.html">Divisions</a>
+      <a href="interacore.html">InteraCore</a>
+      <a href="cyprus.html">Cyprus</a>
+      <a href="gsc.html">Global Scholars Championship</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms & Conditions</a>
+
+      <a href="student-reg.html" class="bg-black text-white px-8 py-4">
+        Scholar Registration
+      </a>
+
+      <a href="school-reg.html" class="border border-black px-8 py-4">
+        Institution Registration
+      </a>
+    </div>
+
+    <!-- HERO -->
+    <section class="py-24 md:py-32 px-6 md:px-16 border-b border-black">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-16 fade-up">
+          <p
+            class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-400 mb-6"
+          >
+            About GSC & CO
+          </p>
+
+          <h1 class="text-6xl md:text-8xl lg:text-9xl italic leading-none mb-8">
+            The Mission.
+          </h1>
+
+          <div class="w-32 h-[2px] bg-black"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div
+            class="space-y-8 text-lg text-slate-600 leading-relaxed text-center md:text-left"
+          >
+            <p class="fade-up fade-delay">
+              The Global Scholars Championship (GSC) is an academic platform
+              designed to identify and celebrate the next generation of
+              polymaths, strategists, and leaders.
+            </p>
+
+            <p class="fade-up fade-delay">
+              Established in 2026, GSC moves beyond traditional rote
+              memorization. We test for the "Scholars' Edge" — the ability to
+              combine logic, collaborative writing, and real-time tactical
+              decision-making.
+            </p>
+
+            <p class="fade-up fade-delay-2">
+              Our mission is to foster a culture of intellectual curiosity,
+              critical thinking, and collaborative learning that empowers
+              students to become confident, capable, and compassionate leaders.
+            </p>
+
+            <p class="fade-up fade-delay-2">
+              GSC & CO operates through a coordinated organisational structure
+              consisting of specialised divisions, each contributing to the
+              planning, administration, development, and execution of our
+              initiatives.
+            </p>
+          </div>
+
+          <div class="flex justify-center">
+            <img
+              src="logo.png"
+              alt="GSC Logo"
+              class="w-64 md:w-[380px] lg:w-[420px] object-contain floating-logo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANISATION INTRODUCTION -->
+    <section
+      class="py-24 px-6 md:px-16 bg-black text-white border-b border-black"
+    >
+      <div class="max-w-5xl mx-auto text-center">
+        <p
+          class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-400 mb-6"
+        >
+          Our Organisational Structure
+        </p>
+
+        <h2 class="text-5xl md:text-7xl italic mb-8">
+          One Organisation. Many Responsibilities.
+        </h2>
+
+        <div class="w-20 h-[2px] bg-white mx-auto mb-10"></div>
+
+        <p
+          class="text-slate-300 text-base md:text-lg leading-relaxed max-w-3xl mx-auto"
+        >
+          GSC & CO brings together specialised divisions working towards a
+          common organisational vision. Each division has a defined purpose and
+          responsibilities, while coordination between divisions ensures that
+          our academic competitions, institutional relations, communications,
+          administration, and development operate together.
+        </p>
+      </div>
+    </section>
+
+    <!-- DIVISIONS -->
+    <section class="py-24 px-6 md:px-16 border-b border-black">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20">
+          <p
+            class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-400 mb-5"
+          >
+            The Organisational Framework
+          </p>
+
+          <h2 class="text-5xl md:text-7xl italic mb-6">Our Divisions.</h2>
+
+          <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+            Explore the eleven specialised divisions that contribute to the
+            functioning and development of GSC & CO.
+          </p>
+        </div>
+
+        <!-- DIVISION 1 -->
+        <article
+          id="gsc"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <div
+            class="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-8"
+          >
+            <div>
+              <p class="division-number mb-5">01</p>
+              <span class="division-label">Flagship Initiative</span>
+
+              <h3 class="text-3xl md:text-5xl font-bold mt-5">
+                Global Scholars Championship™
+              </h3>
+
+              <p
+                class="text-sm tracking-widest text-slate-400 mt-3 uppercase font-bold"
+              >
+                GSC
+              </p>
+            </div>
+
+            <div class="gold-line mt-4"></div>
+          </div>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Organising and conducting the flagship multi-school educational
+            championship.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Planning and developing the annual championship.</li>
+            <li>Designing competition formats, rounds and challenges.</li>
+            <li>Coordinating participating schools and students.</li>
+            <li>Establishing competition rules and evaluation criteria.</li>
+            <li>Managing championship stages and final rounds.</li>
+            <li>
+              Coordinating judges, academic representatives and participants.
+            </li>
+            <li>Announcing results and recognising winners.</li>
+            <li>Developing future editions and expanding participation.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 2 -->
+        <article
+          id="corestudio"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">02</p>
+          <span class="division-label">Central Management</span>
+
+          <h3 class="text-3xl md:text-5xl font-bold mt-5 mb-8">CoreStudio</h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Central management, administration and organisational supervision.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Overseeing the day-to-day functioning of GSC & CO.</li>
+            <li>Coordinating all divisions.</li>
+            <li>Establishing organisational policies and procedures.</li>
+            <li>Monitoring divisional performance and responsibilities.</li>
+            <li>Maintaining internal records and documentation.</li>
+            <li>
+              Supervising strategic planning and organisational development.
+            </li>
+            <li>Coordinating leadership meetings and internal decisions.</li>
+            <li>Ensuring communication between divisions.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 3 -->
+        <article
+          id="primepress"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">03</p>
+          <span class="division-label">Publications & Media</span>
+
+          <h3 class="text-3xl md:text-5xl font-bold mt-5 mb-8">PrimePress</h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Official publications, news, media documentation and institutional
+            communication.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Publishing official announcements and updates.</li>
+            <li>Preparing press releases and news articles.</li>
+            <li>Producing newsletters and organisational publications.</li>
+            <li>Preparing official reports and written documentation.</li>
+            <li>Documenting major organisational developments.</li>
+            <li>Managing editorial standards and publication quality.</li>
+            <li>Preparing event coverage and post-event reports.</li>
+            <li>Maintaining an archive of official publications.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 4 -->
+        <article
+          id="interacore"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">04</p>
+          <span class="division-label">Inter-School Competitions</span>
+
+          <h3 class="text-3xl md:text-5xl font-bold mt-5 mb-8">InteraCore</h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Development and management of inter-school competitions.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Coordinating participating schools.</li>
+            <li>Organising inter-school competition activities.</li>
+            <li>Managing school-level competition coordination.</li>
+            <li>Developing competition formats and academic challenges.</li>
+            <li>Coordinating competition schedules and participating teams.</li>
+            <li>Communicating with school representatives.</li>
+            <li>Supporting academic and strategic competition activities.</li>
+            <li>Coordinating with the flagship GSC championship.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 5 -->
+        <article
+          id="corepartners"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">05</p>
+          <span class="division-label">Partnerships & Sponsorships</span>
+
+          <h3 class="text-3xl md:text-5xl font-bold mt-5 mb-8">CorePartners</h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Sponsorships, institutional partnerships and corporate relations.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Identifying potential sponsors and partners.</li>
+            <li>
+              Preparing sponsorship proposals and partnership presentations.
+            </li>
+            <li>
+              Communicating with companies, educational institutions and
+              organisations.
+            </li>
+            <li>Managing sponsorship enquiries and correspondence.</li>
+            <li>Developing mutually beneficial partnership opportunities.</li>
+            <li>Coordinating sponsor recognition and agreed benefits.</li>
+            <li>Maintaining partnership records and communications.</li>
+            <li>Building long-term institutional relationships.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 6 -->
+        <article
+          id="bureau"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">06</p>
+          <span class="division-label">Finance & Accounts</span>
+
+          <h3 class="text-3xl md:text-5xl font-bold mt-5 mb-8">
+            Global Scholars Bureau
+          </h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Financial administration and financial record management.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Maintaining financial records.</li>
+            <li>Preparing proposed budgets and expenditure plans.</li>
+            <li>Recording income, expenses and sponsorship contributions.</li>
+            <li>Monitoring approved organisational expenditure.</li>
+            <li>Preparing financial summaries and reports.</li>
+            <li>Maintaining payment documentation and receipts.</li>
+            <li>
+              Coordinating financial reporting with organisational leadership.
+            </li>
+            <li>Supporting financial transparency and accountability.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 7 -->
+        <article
+          id="cyprus"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">07</p>
+          <span class="division-label">Inter-Centre Competitions</span>
+
+          <h3 class="text-3xl md:text-4xl font-bold mt-5 mb-5">
+            InteraCore Centres & Educational Competition Council
+          </h3>
+
+          <div class="bg-black text-white rounded-2xl p-7 md:p-9 my-8">
+            <p
+              class="text-[10px] uppercase tracking-[0.4em] text-slate-400 font-bold mb-4"
+            >
+              Official Competition Initiative
+            </p>
+
+            <h4 class="text-5xl md:text-7xl font-black tracking-tight mb-4">
+              CYPRUS
+            </h4>
+
+            <div class="w-16 h-[2px] bg-white mb-5"></div>
+
+            <p class="text-slate-300 leading-relaxed">
+              CYPRUS is the designated name of the inter-coaching-centre
+              competition initiative operating under the InteraCore Centres &
+              Educational Competition Council.
+            </p>
+
+            <p
+              class="text-[10px] uppercase tracking-[0.25em] font-bold text-slate-400 mt-6"
+            >
+              An Initiative Under Division 07
+            </p>
+          </div>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Organising and coordinating educational competitions involving
+            coaching centres and educational institutes.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Establishing communication with coaching centres.</li>
+            <li>Coordinating coaching-centre participation.</li>
+            <li>Developing inter-centre competition formats.</li>
+            <li>Managing centre-level competition schedules.</li>
+            <li>
+              Coordinating participating students and centre representatives.
+            </li>
+            <li>Establishing competition guidelines.</li>
+            <li>
+              Facilitating educational and academic collaboration between
+              centres.
+            </li>
+            <li>Developing relationships with educational institutions.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 8 -->
+        <article
+          id="corex"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">08</p>
+          <span class="division-label">Outreach & Communications</span>
+
+          <h3 class="text-3xl md:text-5xl font-bold mt-5 mb-4">COREX</h3>
+
+          <p class="text-sm text-slate-500 font-medium mb-8">
+            Core Outreach, Relations & External Communications
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Public relations, social media, outreach and external
+            communications.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Managing official social media platforms.</li>
+            <li>Developing digital communication strategies.</li>
+            <li>Publishing promotional campaigns and announcements.</li>
+            <li>Managing public-facing organisational communication.</li>
+            <li>Building public awareness of GSC & CO.</li>
+            <li>Coordinating media outreach and publicity.</li>
+            <li>Developing digital branding and communication materials.</li>
+            <li>
+              Promoting events, initiatives and organisational achievements.
+            </li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 9 -->
+        <article
+          id="student-envoys"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">09</p>
+          <span class="division-label">Student Representation</span>
+
+          <h3 class="text-3xl md:text-4xl font-bold mt-5 mb-8">
+            GSC's Student Envoys, Ambassadors & Fellowship
+          </h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Student representation, ambassador programmes and fellowship
+            development.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Establishing a student ambassador network.</li>
+            <li>Recruiting and coordinating student representatives.</li>
+            <li>Promoting GSC initiatives among students.</li>
+            <li>Developing student leadership opportunities.</li>
+            <li>Coordinating ambassador activities and assignments.</li>
+            <li>
+              Establishing fellowship opportunities and participation
+              programmes.
+            </li>
+            <li>
+              Encouraging student engagement and institutional representation.
+            </li>
+            <li>Building connections between students and the organisation.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 10 -->
+        <article
+          id="hr-authority"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">10</p>
+          <span class="division-label">Human Resources</span>
+
+          <h3 class="text-3xl md:text-4xl font-bold mt-5 mb-8">
+            CoreStudio's HR and Organisational Relations Authority
+          </h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Human resources, recruitment, team management and organisational
+            relations.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Managing recruitment and team applications.</li>
+            <li>Coordinating interviews and selection procedures.</li>
+            <li>Maintaining personnel and team records.</li>
+            <li>Defining team roles and responsibilities.</li>
+            <li>Managing internal team coordination.</li>
+            <li>Supporting onboarding and orientation.</li>
+            <li>Developing organisational policies and conduct standards.</li>
+            <li>Addressing internal coordination and personnel matters.</li>
+          </ul>
+        </article>
+
+        <!-- DIVISION 11 -->
+        <article
+          id="event-bureau"
+          class="division-card border border-black rounded-3xl p-8 md:p-12 mb-10"
+        >
+          <p class="division-number mb-5">11</p>
+          <span class="division-label">Registration & Event Operations</span>
+
+          <h3 class="text-3xl md:text-4xl font-bold mt-5 mb-8">
+            GSC Event Administration Bureau
+          </h3>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-4">
+            Purpose
+          </h4>
+
+          <p class="text-slate-600 leading-relaxed mb-10">
+            Central event administration, registration and operational
+            execution.
+          </p>
+
+          <h4 class="text-xs uppercase tracking-[0.25em] font-bold mb-5">
+            Key Functions & Responsibilities
+          </h4>
+
+          <ul class="grid md:grid-cols-2 gap-x-12">
+            <li>Managing student registration and applications.</li>
+            <li>Managing school and participant registration records.</li>
+            <li>Verifying application information.</li>
+            <li>Coordinating participant admissions and confirmations.</li>
+            <li>Managing event schedules and operational arrangements.</li>
+            <li>Coordinating venues and event infrastructure.</li>
+            <li>Managing transportation and logistics.</li>
+            <li>Coordinating hospitality and catering.</li>
+            <li>Managing on-site event administration.</li>
+            <li>Providing registration and participant support.</li>
+            <li>Coordinating event-day operations.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ORGANISATIONAL RESPONSIBILITY OVERVIEW -->
+    <section class="py-24 px-6 md:px-16 bg-slate-50 border-b border-black">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-400 mb-5"
+          >
+            At A Glance
+          </p>
+
+          <h2 class="text-5xl md:text-7xl italic mb-6">
+            Responsibility Overview.
+          </h2>
+
+          <p class="text-slate-500 max-w-2xl mx-auto">
+            A concise overview of the primary responsibility assigned to each
+            organisational division.
+          </p>
+        </div>
+
+        <div class="bg-white border border-black rounded-2xl overflow-hidden">
+          <div
+            class="grid grid-cols-12 bg-black text-white p-5 md:p-6 text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold"
+          >
+            <div class="col-span-1">No.</div>
+            <div class="col-span-6">Division</div>
+            <div class="col-span-5">Primary Responsibility</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">01</div>
+            <div class="col-span-6 font-bold">
+              Global Scholars Championship™
+            </div>
+            <div class="col-span-5 text-slate-600">Flagship championship</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">02</div>
+            <div class="col-span-6 font-bold">CoreStudio</div>
+            <div class="col-span-5 text-slate-600">Central management</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">03</div>
+            <div class="col-span-6 font-bold">PrimePress</div>
+            <div class="col-span-5 text-slate-600">Publications and news</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">04</div>
+            <div class="col-span-6 font-bold">InteraCore</div>
+            <div class="col-span-5 text-slate-600">
+              Inter-school competitions
+            </div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">05</div>
+            <div class="col-span-6 font-bold">CorePartners</div>
+            <div class="col-span-5 text-slate-600">
+              Sponsorships and partnerships
+            </div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">06</div>
+            <div class="col-span-6 font-bold">Global Scholars Bureau</div>
+            <div class="col-span-5 text-slate-600">Finance</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">07</div>
+            <div class="col-span-6 font-bold">
+              InteraCore Centres & Educational Competition Council
+            </div>
+            <div class="col-span-5 text-slate-600">
+              Inter-centre competitions (CYPRUS)
+            </div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">08</div>
+            <div class="col-span-6 font-bold">COREX</div>
+            <div class="col-span-5 text-slate-600">
+              Outreach and communications
+            </div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">09</div>
+            <div class="col-span-6 font-bold">
+              Student Envoys, Ambassadors & Fellowship
+            </div>
+            <div class="col-span-5 text-slate-600">Student representation</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 border-b border-slate-200 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">10</div>
+            <div class="col-span-6 font-bold">
+              HR and Organisational Relations Authority
+            </div>
+            <div class="col-span-5 text-slate-600">Human resources</div>
+          </div>
+
+          <div
+            class="responsibility-card grid grid-cols-12 p-5 md:p-6 text-xs md:text-sm gap-2"
+          >
+            <div class="col-span-1 text-slate-400">11</div>
+            <div class="col-span-6 font-bold">
+              GSC Event Administration Bureau
+            </div>
+            <div class="col-span-5 text-slate-600">
+              Registration and event operations
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW DIVISIONS WORK TOGETHER -->
+    <section class="py-24 px-6 md:px-16 border-b border-black">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-20">
+          <p
+            class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-400 mb-5"
+          >
+            Organisational Coordination
+          </p>
+
+          <h2 class="text-5xl md:text-7xl italic mb-6">
+            Together, We Execute.
+          </h2>
+
+          <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+            Every division has its own responsibilities, but successful
+            organisational initiatives depend on their coordinated efforts.
+          </p>
+        </div>
+
+        <div class="bg-black text-white rounded-3xl p-8 md:p-14 mb-12">
+          <p
+            class="text-[10px] uppercase tracking-[0.4em] font-bold text-slate-400 mb-5"
+          >
+            An Example of Collaboration
+          </p>
+
+          <h3 class="text-3xl md:text-5xl font-bold mb-6">
+            The Annual GSC Championship.
+          </h3>
+
+          <p class="text-slate-300 leading-relaxed max-w-3xl">
+            When GSC organises its annual championship, each division
+            contributes to a different aspect of the initiative. Their
+            responsibilities come together to ensure effective planning,
+            participation, communication and execution.
+          </p>
+        </div>
+
+        <div class="space-y-0">
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              01
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">CoreStudio</div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Supervises organisational planning and coordinates the overall
+              functioning of the divisions.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              02
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">
+              Global Scholars Championship™
+            </div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Develops the championship, competition structure, rounds and
+              academic challenges.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              03
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">CorePartners</div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Approaches potential sponsors and develops institutional and
+              corporate partnerships.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              04
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">COREX</div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Promotes the championship through social media, outreach,
+              publicity and external communications.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              05
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">InteraCore</div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Coordinates participating schools and inter-school competition
+              activities.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              06
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">
+              CYPRUS
+              <span class="block text-sm font-medium text-gray-500 mt-1">
+                InteraCore Centres & Educational Competition Council
+              </span>
+            </div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Coordinates participating coaching centres and educational
+              institutes through its CYPRUS initiative.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              07
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">
+              Student Envoys, Ambassadors & Fellowship
+            </div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Supports student outreach, representation and engagement.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              08
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">
+              CoreStudio's HR and Organisational Relations Authority
+            </div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Recruits and coordinates the organisational team and manages
+              personnel-related responsibilities.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              09
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">
+              GSC Event Administration Bureau
+            </div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Manages registrations, participant coordination and event
+              execution.
+            </div>
+          </div>
+
+          <div
+            class="grid md:grid-cols-12 gap-5 py-7 border-b border-slate-200"
+          >
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              10
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">
+              Global Scholars Bureau
+            </div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Maintains financial records and coordinates financial reporting.
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-5 py-7">
+            <div class="md:col-span-1 text-2xl font-serif text-slate-300">
+              11
+            </div>
+            <div class="md:col-span-4 font-bold text-lg">PrimePress</div>
+            <div class="md:col-span-7 text-slate-600 leading-relaxed">
+              Publishes official announcements, event coverage and
+              organisational reports.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDERS -->
+    <section class="py-24 px-6 md:px-16 bg-slate-50 border-b border-black">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-400 mb-4"
+          >
+            Leadership
+          </p>
+
+          <h2 class="text-5xl md:text-7xl italic">Administration.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <div
+            class="founder-card bg-white border border-black p-10 rounded-3xl"
+          >
+            <p
+              class="uppercase text-[10px] tracking-[0.3em] font-bold text-slate-400 mb-4"
+            >
+              Chief Executive Officer (CEO)
+            </p>
+
+            <h3 class="text-4xl font-bold mb-6">Ahtisham-ul-haq</h3>
+
+            <p class="text-slate-600 leading-relaxed">
+              Visionary behind the Global Scholars Championship initiative,
+              focused on redefining academic competitions through strategy,
+              logic, and leadership.
+            </p>
+          </div>
+
+          <div class="founder-card bg-black text-white p-10 rounded-3xl">
+            <p
+              class="uppercase text-[10px] tracking-[0.3em] font-bold text-slate-400 mb-4"
+            >
+              Chief Operating Officer (COO)
+            </p>
+
+            <h3 class="text-4xl font-bold mb-6">Tafheem Farooq</h3>
+
+            <p class="text-slate-300 leading-relaxed">
+              Driving innovation, branding, and student outreach for GSC 2027,
+              building a modern academic experience for scholars.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="py-28 px-6 md:px-16">
+      <div class="max-w-4xl mx-auto text-center quote-box">
+        <p
+          class="text-3xl md:text-5xl italic leading-relaxed font-serif text-black"
+        >
+          Intelligence is not just what you know, but how you navigate what you
+          don't.
+        </p>
+
+        <div
+          class="mt-10 uppercase tracking-[0.4em] text-[10px] font-bold text-slate-400"
+        >
+          Global Scholars Championship 2027
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="py-12 px-6 md:px-16 border-t border-black bg-slate-50 text-center"
+    >
+      <img src="logo.png" alt="Logo" class="w-24 mx-auto mb-6 opacity-70" />
+
+      <p
+        class="text-[10px] uppercase tracking-[0.4em] font-bold text-slate-400"
+      >
+        © 2027 Global Scholars Championship. All Rights Reserved.
+      </p>
+    </footer>
+
+    <!-- NAVIGATION SCRIPT -->
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById("mobileMenu");
+        const menuBtn = document.getElementById("menuBtn");
+
+        if (!menu) return;
+
+        const isOpen = menu.classList.toggle("active");
+
+        document.body.style.overflow = isOpen ? "hidden" : "";
+
+        menu.setAttribute("aria-hidden", String(!isOpen));
+
+        if (menuBtn) {
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+      }
+
+      // Close menu when Escape is pressed
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          const menu = document.getElementById("mobileMenu");
+          const menuBtn = document.getElementById("menuBtn");
+
+          if (menu) {
+            menu.classList.remove("active");
+            menu.setAttribute("aria-hidden", "true");
+          }
+
+          document.body.style.overflow = "";
+
+          if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        }
+      });
+
+      // Close menu after selecting a navigation link
+      document.querySelectorAll("#mobileMenu a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          const menu = document.getElementById("mobileMenu");
+          const menuBtn = document.getElementById("menuBtn");
+
+          if (menu) {
+            menu.classList.remove("active");
+            menu.setAttribute("aria-hidden", "true");
+          }
+
+          document.body.style.overflow = "";
+
+          if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+    </script>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" autoplay loop>
+      <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const music = document.getElementById("bgMusic");
+
+      music.volume = 0.5;
+
+      document.addEventListener(
+        "click",
+        () => {
+          music.play().catch(() => {});
+        },
+        { once: true },
+      );
+    </script>
+  </body>
+</html>
