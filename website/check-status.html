@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Check Registration Status | GSC 2027</title>
+    <meta
+      name="description"
+      content="Check your Global Scholars Championship registration status."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #080808;
+        color: #f5f5f5;
+        font-family: "DM Sans", sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: 24px 7%;
+        border-bottom: 1px solid #292929;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: #d6b66b;
+        font-family: "Playfair Display", serif;
+        font-size: 23px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      header a:last-child {
+        color: #ddd;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      main {
+        width: min(92%, 540px);
+        margin: 75px auto;
+        flex: 1;
+      }
+
+      .eyebrow {
+        color: #d6b66b;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        text-align: center;
+        font-size: clamp(32px, 6vw, 45px);
+        margin: 12px 0;
+      }
+
+      .intro {
+        color: #aaa;
+        text-align: center;
+        line-height: 1.7;
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      .panel {
+        border: 1px solid #333;
+        background: #111;
+        border-radius: 12px;
+        padding: 28px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      input {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #444;
+        border-radius: 6px;
+        background: #080808;
+        color: white;
+        font: inherit;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #d6b66b;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 16px;
+        padding: 15px;
+        border: 0;
+        border-radius: 6px;
+        background: #d6b66b;
+        color: #111;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      #message {
+        margin-top: 18px;
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: center;
+        color: #e7a5a5;
+      }
+
+      #result {
+        display: none;
+        margin-top: 22px;
+        border: 1px solid #333;
+        border-radius: 9px;
+        padding: 22px;
+        text-align: center;
+      }
+
+      .result-label {
+        color: #aaa;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      #status {
+        font-size: 25px;
+        font-weight: 700;
+        margin: 12px 0;
+      }
+
+      #resultDescription {
+        color: #aaa;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .pending {
+        color: #e7c46e;
+      }
+      .approved {
+        color: #79d49b;
+      }
+      .rejected {
+        color: #ed8585;
+      }
+
+      .id-text {
+        color: #aaa;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        margin-top: 15px;
+      }
+
+      footer {
+        border-top: 1px solid #292929;
+        text-align: center;
+        padding: 22px;
+        color: #777;
+        font-size: 12px;
+      }
+
+      @media (max-width: 500px) {
+        header {
+          padding: 20px 5%;
+        }
+        main {
+          margin: 50px auto;
+        }
+        .panel {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="./index.html">GSC.</a>
+      <a href="./student-reg.html">Student Registration</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Global Scholars Championship</p>
+      <h1>Check Your Status</h1>
+      <p class="intro">
+        Enter the Registration ID you received after submitting your application
+        to check its current status.
+      </p>
+
+      <section class="panel">
+        <form id="statusForm">
+          <label for="registrationId">Your Registration ID</label>
+          <input
+            id="registrationId"
+            type="text"
+            placeholder="Enter your Registration ID"
+            autocomplete="off"
+            required
+          />
+          <button id="checkButton" type="submit">CHECK STATUS</button>
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div id="result" aria-live="polite">
+          <div class="result-label">Your Registration Status</div>
+          <div id="status"></div>
+          <p id="resultDescription"></p>
+          <div class="id-text">
+            Registration ID: <span id="displayId"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Global Scholars Championship. All rights
+      reserved.
+    </footer>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+      } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDm_Dgg8Ml4siNycDxcWxR3Z4sf4UuWU2A",
+        authDomain: "gsc-2026-52ff6.firebaseapp.com",
+        projectId: "gsc-2026-52ff6",
+        storageBucket: "gsc-2026-52ff6.firebasestorage.app",
+        messagingSenderId: "303161761980",
+        appId: "1:303161761980:web:2261fdd7850151dbbb30b9",
+        measurementId: "G-H8P0KTCMM9",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const form = document.getElementById("statusForm");
+      const input = document.getElementById("registrationId");
+      const button = document.getElementById("checkButton");
+      const message = document.getElementById("message");
+      const result = document.getElementById("result");
+      const statusElement = document.getElementById("status");
+      const description = document.getElementById("resultDescription");
+      const displayId = document.getElementById("displayId");
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const registrationId = input.value.trim();
+
+        message.textContent = "";
+        result.style.display = "none";
+
+        if (!registrationId || registrationId.includes("/")) {
+          message.textContent = "Please enter a valid Registration ID.";
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "CHECKING...";
+
+        try {
+          const statusRef = doc(db, "registration_status", registrationId);
+          const snapshot = await getDoc(statusRef);
+
+          if (!snapshot.exists()) {
+            message.textContent =
+              "We could not find a status record for this ID. Please check your Registration ID.";
+            return;
+          }
+
+          const currentStatus = snapshot.data().status;
+
+          const statusMessages = {
+            Pending:
+              "Your registration has been received and is awaiting review.",
+            Approved: "Congratulations! Your registration has been approved.",
+            Rejected:
+              "Your registration has been reviewed. Please contact the GSC team for further information.",
+          };
+
+          if (!statusMessages[currentStatus]) {
+            message.textContent =
+              "Your status is currently unavailable. Please contact the GSC team.";
+            return;
+          }
+
+          statusElement.textContent = currentStatus.toUpperCase();
+          statusElement.className = currentStatus.toLowerCase();
+          description.textContent = statusMessages[currentStatus];
+          displayId.textContent = registrationId;
+
+          result.style.display = "block";
+        } catch (error) {
+          console.error("Status lookup error:", error);
+          message.textContent =
+            "Unable to check your status right now. Please try again later.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "CHECK STATUS";
+        }
+      });
+    </script>
+  </body>
+</html>
