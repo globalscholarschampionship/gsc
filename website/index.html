@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>GSC 2027 | Global Scholars Championship</title>
+    <title>GSC &amp; CO. | Global Scholars Championship 2027</title>
 
     <meta
       name="description"
-      content="Global Scholars Championship 2027 — celebrating knowledge, intellect, strategy, leadership and academic excellence."
+      content="GSC & CO. — Global Scholars Championship 2027. Building Tomorrow’s Scholars, Today."
     />
     <meta name="theme-color" content="#ffffff" />
 
@@ -29,6 +29,7 @@
         --black: #101010;
         --white: #ffffff;
         --muted: #777777;
+        --burgundy: #641b2b;
         --line: #e8e8e8;
         --soft: #f7f7f5;
       }
@@ -65,7 +66,7 @@
       /* Announcement */
 
       .announcement {
-        background: var(--black);
+        background: var(--burgundy);
         color: white;
         overflow: hidden;
         white-space: nowrap;
@@ -117,7 +118,7 @@
         left: 0;
         width: 0;
         height: 1px;
-        background: black;
+        background: var(--burgundy);
         transition: width 0.3s ease;
       }
 
@@ -263,7 +264,7 @@
         max-width: 550px;
       }
 
-      /* Interacore */
+      /* InteraCore */
 
       .Interacore-section {
         background: var(--soft);
@@ -272,12 +273,11 @@
       }
 
       .Interacore-logo {
+        display: block;
         width: min(500px, 85%);
         height: auto;
         margin: 30px auto 40px;
-        transition:
-          transform 0.5s ease,
-          filter 0.5s ease;
+        object-fit: contain;
       }
 
       .Interacore-logo:hover {
@@ -592,11 +592,11 @@
       <div class="announcement-track">
         <span>Global Scholars Championship 2027</span>
         <span>Intellect · Strategy · Excellence</span>
-        <span>Interacore Pre-Event Registration Now Open</span>
+        <span>InteraCore · Inter-School Council</span>
         <span>Discover Your Potential</span>
         <span>Global Scholars Championship 2027</span>
         <span>Intellect · Strategy · Excellence</span>
-        <span>Interacore Pre-Event Registration Now Open</span>
+        <span>InteraCore · Inter-School Council</span>
         <span>Discover Your Potential</span>
       </div>
     </div>
@@ -604,7 +604,6 @@
     <!-- NAVIGATION -->
     <nav class="navbar bg-white text-black relative z-50">
       <div class="flex justify-between items-center px-6 md:px-16 py-5">
-        <!-- LOGO -->
         <a href="index.html" class="flex items-center gap-4">
           <img
             src="logo.png"
@@ -620,7 +619,6 @@
           </div>
         </a>
 
-        <!-- DESKTOP NAVIGATION -->
         <div
           class="hidden md:flex items-center gap-6 uppercase text-[9px] tracking-[2px] font-bold"
         >
@@ -628,6 +626,8 @@
           <a href="about.html" class="nav-link">About</a>
           <a href="corestudio.html" class="nav-link">CoreStudio</a>
           <a href="divisions.html" class="nav-link">Divisions</a>
+          <a href="#ecosystem" class="nav-link">Ecosystem</a>
+          <a href="#roadmap" class="nav-link">Rounds</a>
           <a href="Interacore.html" class="nav-link">InteraCore</a>
           <a href="cyprus.html" class="nav-link">Cyprus</a>
           <a href="gsc.html" class="nav-link">GSC</a>
@@ -636,7 +636,6 @@
           <a href="terms.html" class="nav-link">Terms</a>
         </div>
 
-        <!-- REGISTRATION -->
         <a
           href="student-reg.html"
           class="hidden md:inline-block bg-black text-white px-6 py-4 text-[9px] tracking-[2px] uppercase font-bold hover:bg-gray-700 transition"
@@ -644,7 +643,6 @@
           Enter Championship
         </a>
 
-        <!-- MOBILE BUTTON -->
         <button
           type="button"
           onclick="toggleMenu()"
@@ -670,6 +668,8 @@
       <a href="about.html" onclick="toggleMenu()">About</a>
       <a href="corestudio.html" onclick="toggleMenu()">CoreStudio</a>
       <a href="divisions.html" onclick="toggleMenu()">Divisions</a>
+      <a href="#ecosystem" onclick="toggleMenu()">Ecosystem</a>
+      <a href="#roadmap" onclick="toggleMenu()">Six Rounds</a>
       <a href="Interacore.html" onclick="toggleMenu()">InteraCore</a>
       <a href="cyprus.html" onclick="toggleMenu()">Cyprus</a>
       <a href="gsc.html" onclick="toggleMenu()">Global Scholars Championship</a>
@@ -694,56 +694,13 @@
       </a>
     </div>
 
-    <div
-      id="mobileMenu"
-      class="fixed inset-0 z-[9999] bg-white text-black flex-col justify-center items-center gap-6 uppercase tracking-[3px] text-xs font-bold"
-      style="display: none"
-    >
-      <button
-        onclick="toggleMenu()"
-        class="absolute top-8 right-7 border border-black px-5 py-3 text-[10px] tracking-widest"
-      >
-        CLOSE ✕
-      </button>
-
-      <a href="index.html" onclick="toggleMenu()">Home</a>
-      <a href="about.html" onclick="toggleMenu()">About</a>
-      <a href="corestudio.html" onclick="toggleMenu()">CoreStudio</a>
-      <a href="divisions.html" onclick="toggleMenu()">Divisions</a>
-      <a href="Interacore.html" onclick="toggleMenu()">InteraCore</a>
-      <a href="cyprus.html" onclick="toggleMenu()">Cyprus</a>
-      <a href="gsc.html" onclick="toggleMenu()">Global Scholars Championship</a>
-      <a href="team.html" onclick="toggleMenu()">Team</a>
-      <a href="contact.html" onclick="toggleMenu()">Contact</a>
-
-      <a
-        href="student-reg.html"
-        onclick="toggleMenu()"
-        class="bg-black text-white px-8 py-4"
-      >
-        Scholar Registration
-      </a>
-
-      <a
-        href="school-reg.html"
-        onclick="toggleMenu()"
-        class="border border-black px-8 py-4"
-      >
-        Institution Registration
-      </a>
-    </div>
-
+    <!-- JAVASCRIPT FOR MOBILE MENU -->
     <script>
       function toggleMenu() {
         const menu = document.getElementById("mobileMenu");
+        const isOpen = menu.classList.toggle("active");
 
-        if (menu.style.display === "none") {
-          menu.style.display = "flex";
-          document.body.style.overflow = "hidden";
-        } else {
-          menu.style.display = "none";
-          document.body.style.overflow = "";
-        }
+        document.body.style.overflow = isOpen ? "hidden" : "";
       }
     </script>
 
@@ -758,9 +715,9 @@
         </h1>
 
         <p class="hero-description">
-          An extraordinary academic championship bringing together exceptional
-          young minds to challenge convention, demonstrate intellectual
-          excellence and redefine the meaning of achievement.
+          A student-founded academic and leadership platform bringing together
+          young minds to learn with curiosity, lead with integrity, collaborate
+          with respect and achieve with excellence.
         </p>
 
         <div
@@ -771,12 +728,13 @@
           </a>
 
           <a href="Interacore.html" class="btn btn-light">
-            Explore Interacore &nbsp; →
+            Explore InteraCore &nbsp; →
           </a>
 
           <a href="school-reg.html" class="btn btn-light">
             Institutional Registration
           </a>
+
           <a
             href="./check-status.html"
             class="inline-block border border-black px-7 py-3 text-sm font-semibold hover:bg-black hover:text-white transition"
@@ -800,33 +758,32 @@
       </h2>
 
       <p class="section-description mx-auto">
-        The Global Scholars Championship is designed to celebrate academic
-        excellence beyond the classroom. Through intellectual challenges,
-        collaborative thinking, strategic games and public speaking,
-        participants demonstrate the skills that define tomorrow's leaders.
+        The Global Scholars Championship™ is the flagship initiative of GSC
+        &amp; CO. It celebrates academic excellence beyond the classroom through
+        intellectual challenges, collaborative thinking, strategic simulations,
+        public speaking and leadership experiences.
       </p>
     </section>
 
-    <!-- Interacore -->
+    <!-- INTERACORE -->
     <section class="section Interacore-section reveal">
-      <span class="section-label">The Preliminary Experience</span>
+      <span class="section-label">The Inter-School Council</span>
 
-      <h2 class="section-title">Introducing <em>Interacore.</em></h2>
+      <h2 class="section-title">Introducing <em>InteraCore.</em></h2>
 
       <p class="section-description mx-auto mt-5">
-        The first step towards the championship. An opportunity for scholars to
-        showcase their abilities, challenge themselves and earn their place
-        among the finest.
+        InteraCore is the inter-school council and qualification pathway through
+        which participating schools identify and advance high-potential scholars
+        towards the Global Scholars Championship.
       </p>
-
       <img
-        src="interacore-logo.png"
-        alt="Interacore Logo"
+        src="./interacore-logo.png"
+        alt="InteraCore Logo"
         class="Interacore-logo"
       />
 
       <a href="Interacore.html" class="btn btn-dark">
-        Discover Interacore &nbsp; ↗
+        Discover InteraCore &nbsp; ↗
       </a>
     </section>
 
@@ -835,147 +792,167 @@
       <div class="text-center mb-16 reveal">
         <span class="section-label">The Championship Structure</span>
 
-        <h2 class="section-title">Two Phases. <em>One Journey.</em></h2>
+        <h2 class="section-title">A Progressive <em>Six-Round Journey.</em></h2>
+
+        <p class="section-description mx-auto mt-5">
+          GSC combines school-level selection with an inter-school championship.
+          InteraCore is the inter-school council and qualifier pathway; CYPRUS
+          separately oversees inter-coaching-centre competition standards.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-7">
         <div class="phase-card reveal">
-          <span class="phase-number">PHASE 01 / CAMPUS</span>
+          <span class="phase-number">PHASE 01 / SELECTION</span>
 
-          <h3>Intra-School</h3>
+          <h3>Qualification</h3>
 
           <p>
-            The journey begins within participating institutions, where students
-            demonstrate their knowledge and collaborative abilities.
+            Foundational assessment and collaborative work identify
+            high-potential scholars.
           </p>
 
           <ul class="phase-list">
-            <li><strong>01.</strong> &nbsp; Logic & Knowledge Quiz</li>
-            <li><strong>02.</strong> &nbsp; Collaborative Academic Writing</li>
+            <li><strong>01.</strong> &nbsp; The Scholars’ Trial™</li>
+            <li><strong>02.</strong> &nbsp; The Scholars’ Forum™</li>
           </ul>
         </div>
 
         <div class="phase-card reveal">
           <span class="phase-number">PHASE 02 / FINALS</span>
 
-          <h3>Inter-School</h3>
+          <h3>Championship Finals</h3>
 
           <p>
-            The finest qualifiers advance to a competitive final experience
-            testing strategy, communication and intellectual adaptability.
+            Qualifiers demonstrate strategic thinking, oratory, adaptability and
+            judgment.
           </p>
 
           <ul class="phase-list">
-            <li><strong>03.</strong> &nbsp; Monopoly Strategy</li>
-            <li><strong>04.</strong> &nbsp; Impromptu Speech Test</li>
-            <li><strong>05.</strong> &nbsp; UNO Tactical</li>
+            <li><strong>03.</strong> &nbsp; The Scholars’ Monopoly™</li>
+            <li><strong>04.</strong> &nbsp; The Scholars’ Tribunal™</li>
+            <li><strong>05.</strong> &nbsp; The Scholars’ UNO Gambit™</li>
+            <li><strong>06.</strong> &nbsp; The Champion’s Choice™</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ROADMAP -->
+    <!-- OFFICIAL SIX-ROUND FRAMEWORK -->
     <section id="roadmap" class="section border-t border-gray-200">
       <div class="mb-16 reveal">
         <span class="section-label">The Competition Journey</span>
 
-        <h2 class="section-title">The <em>Roadmap.</em></h2>
+        <h2 class="section-title">Six Rounds. <em>One Champion.</em></h2>
 
         <p class="section-description mt-5">
-          Five competitive rounds. Progressive elimination. One distinguished
-          champion.
+          A progressive framework assessing knowledge, collaboration, strategy,
+          communication and intellectual adaptability.
         </p>
       </div>
 
-      <!-- STEP 01 -->
       <div class="roadmap-item reveal">
         <div>
           <div class="roadmap-number">01</div>
-          <h3 class="roadmap-heading">Intra-School<br />Elimination</h3>
+          <h3 class="roadmap-heading">The Scholars’<br />Trial™</h3>
         </div>
 
-        <div>
-          <div class="round">
-            <h4>Round 1 — The Knowledge Grid</h4>
+        <div class="round">
+          <h4>Quiz &amp; Reasoning</h4>
 
-            <p>
-              A 45-minute logic and general knowledge assessment. 20 students
-              from each school enter; only the top 10 scoring students move to
-              the writing round.
-            </p>
-          </div>
-
-          <div class="round">
-            <h4>Round 2 — Collaborative Rhetoric</h4>
-
-            <p>
-              The 10 qualifiers form 5 pairs. They receive a global crisis
-              prompt and draft a 500-word resolution. The top 5 individual
-              scholars qualify for the Inter-School Finals.
-            </p>
-          </div>
+          <p>
+            A foundational written or digital assessment testing subject
+            knowledge, logical reasoning, analytical thinking, accuracy and
+            speed. The top 50% of registered delegates per school progress,
+            subject to the official qualification rules.
+          </p>
         </div>
       </div>
 
-      <!-- STEP 02 -->
       <div class="roadmap-item reveal">
         <div>
           <div class="roadmap-number">02</div>
-          <h3 class="roadmap-heading">Inter-School<br />Championship</h3>
+          <h3 class="roadmap-heading">The Scholars’<br />Forum™</h3>
         </div>
 
-        <div>
-          <div class="round">
-            <h4>Round 3 — Monopoly Strategy</h4>
+        <div class="round">
+          <h4>Collaborative Writing</h4>
 
-            <p>
-              All 50 finalists, 5 from each of the 10 schools, compete across 12
-              boards. This round tests resource management, negotiation and
-              strategic thinking. Only 25 survive.
-            </p>
-          </div>
-
-          <div class="round">
-            <h4>Round 4 — The Speech Test</h4>
-
-            <p>
-              The hot-seat challenge. Scholars receive 2 minutes to prepare a
-              3-minute speech on a surprise topic. Judges select the top 12
-              based on delivery, confidence and logic.
-            </p>
-          </div>
-
-          <div class="round">
-            <h4>Round 5 — UNO Tactical</h4>
-
-            <p>
-              A high-speed elimination using UNO card logic. Three groups of
-              four players compete. The winner from each group enters the Grand
-              Finale.
-            </p>
-          </div>
+          <p>
+            Paired teams craft structured written responses to real-world
+            prompts. The round evaluates coherent thought, logical flow,
+            teamwork and academic clarity, with emphasis on collective
+            reasoning.
+          </p>
         </div>
       </div>
 
-      <!-- GRAND FINALE -->
-      <div class="finale grid md:grid-cols-3 gap-10 reveal">
+      <div class="roadmap-item reveal">
         <div>
-          <div class="text-6xl text-white/20 font-bold">03</div>
-          <h3 class="text-3xl serif italic mt-4">The Grand Finale</h3>
+          <div class="roadmap-number">03</div>
+          <h3 class="roadmap-heading">The Scholars’<br />Monopoly™</h3>
         </div>
 
-        <div class="md:col-span-2 border-l border-white/20 pl-8">
-          <span class="section-label">The Final Challenge</span>
-
-          <h3 class="text-2xl serif italic mb-5">The Champion's Choice</h3>
+        <div class="round">
+          <h4>Educational Economic Simulation · Four Players per Board</h4>
 
           <p>
-            The final three scholars stand on stage. They must reach a consensus
-            on the final game: Monopoly (Long Game) or UNO (Speed Game).
+            Monopoly® is used as an educational economic simulation. Judges
+            assess financial literacy, resource planning, negotiation and
+            ethical decision-making—not luck or speed.
           </p>
+        </div>
+      </div>
 
-          <p class="mt-5 text-white font-semibold">
-            One game. One winner. One Global Scholar Champion.
+      <div class="roadmap-item reveal">
+        <div>
+          <div class="roadmap-number">04</div>
+          <h3 class="roadmap-heading">The Scholars’<br />Tribunal™</h3>
+        </div>
+
+        <div class="round">
+          <h4>On-the-Spot Oratory</h4>
+
+          <p>
+            Participants present and defend structured arguments before
+            adjudicators on impromptu topics. The round evaluates clarity,
+            poise, argument integrity and intellectual authority.
+          </p>
+        </div>
+      </div>
+
+      <div class="roadmap-item reveal">
+        <div>
+          <div class="roadmap-number">05</div>
+          <h3 class="roadmap-heading">The Scholars’<br />UNO Gambit™</h3>
+        </div>
+
+        <div class="round">
+          <h4>Cognitive Exercise · Groups of Four</h4>
+
+          <p>
+            UNO® is a controlled cognitive exercise testing rapid
+            decision-making, adaptability, rule comprehension and composure
+            under pressure. The top three finalists advance to the concluding
+            round.
+          </p>
+        </div>
+      </div>
+
+      <div class="roadmap-item reveal">
+        <div>
+          <div class="roadmap-number">06</div>
+          <h3 class="roadmap-heading">The Champion’s<br />Choice™</h3>
+        </div>
+
+        <div class="round">
+          <h4>Grand Finale · Top Three Finalists</h4>
+
+          <p>
+            The finalists compete in a concluding strategic arena, using
+            Monopoly® or UNO® under the event’s final-round rules. The round
+            evaluates judgment maturity and championship readiness to crown one
+            Global Scholars Champion™.
           </p>
         </div>
       </div>
@@ -995,7 +972,6 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-7">
-        <!-- GRAND CHAMPION -->
         <div class="honor-card featured reveal">
           <span class="number">01</span>
 
@@ -1008,13 +984,12 @@
             <li>Title of "2027 Global Scholar"</li>
             <li>Feature in Championship Press</li>
             <li>
-              Cash prize depending on participant numbers, ranging from ₹50,000
-              to ₹1,00,000.
+              Cash award, if confirmed, subject to verified registration
+              thresholds and sponsorship availability.
             </li>
           </ul>
         </div>
 
-        <!-- RUNNER UP -->
         <div class="honor-card reveal">
           <span class="number">02</span>
 
@@ -1029,7 +1004,6 @@
           </ul>
         </div>
 
-        <!-- INSTITUTION -->
         <div class="honor-card reveal">
           <span class="number">03</span>
 
@@ -1039,7 +1013,8 @@
 
           <p class="text-xs leading-8 text-gray-500 mt-5">
             Awarded to the school with the highest collective scholar
-            performance across both Phase 1 and Phase 2.
+            performance across the championship, subject to the official scoring
+            framework.
           </p>
         </div>
       </div>
@@ -1048,7 +1023,7 @@
         class="text-center text-[10px] uppercase tracking-[2px] text-gray-500 mt-12 leading-7"
       >
         All Phase 2 finalists will receive the Global Scholar Badge and
-        Participation Certificates.
+        Participation Certificates, subject to the official awards policy.
       </p>
     </section>
 
@@ -1069,7 +1044,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-7">
-        <!-- SCHOLARS -->
         <div class="eligibility-card reveal">
           <div class="flex justify-between items-center mb-8">
             <h3 class="text-3xl serif italic">Scholars</h3>
@@ -1085,7 +1059,8 @@
             <li>
               <span>01</span>
               <span>
-                Open to students currently enrolled in Class 6 through Class 12.
+                Open to students currently enrolled in Class VI through Class
+                XII.
               </span>
             </li>
 
@@ -1101,7 +1076,7 @@
               <span>03</span>
               <span>
                 Candidates must demonstrate baseline proficiency in English for
-                the Rhetoric and Writing rounds.
+                the writing and oratory rounds.
               </span>
             </li>
 
@@ -1114,7 +1089,7 @@
 
             <li>
               <span>05</span>
-              <span> Proof of current class enrolment is required. </span>
+              <span>Proof of current class enrolment is required.</span>
             </li>
           </ul>
 
@@ -1123,7 +1098,6 @@
           </a>
         </div>
 
-        <!-- INSTITUTIONS -->
         <div class="eligibility-card reveal">
           <div class="flex justify-between items-center mb-8">
             <h3 class="text-3xl serif italic">Institutions</h3>
@@ -1184,6 +1158,495 @@
       </p>
     </section>
 
+    <!-- GSC & CO. ECOSYSTEM -->
+    <section id="ecosystem" class="section border-t border-gray-200">
+      <div class="mb-14 reveal">
+        <span class="section-label">The Parent Organization</span>
+
+        <h2 class="section-title">GSC &amp; CO. <em>Ecosystem.</em></h2>
+
+        <p class="section-description mt-5">
+          Founded in February 2026 in Kashmir, GSC &amp; CO. is a
+          student-founded academic and leadership ecosystem. Its mission is to
+          inspire students to learn with curiosity, lead with integrity,
+          collaborate with respect and achieve with excellence.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="phase-card reveal">
+          <span class="phase-number">01 / FLAGSHIP</span>
+          <h3>Global Scholars Championship™</h3>
+          <p>
+            The flagship multi-school academic and leadership championship,
+            bringing scholars together through six progressive rounds. The 2027
+            event is planned for the June 2027 window; exact dates are subject
+            to venue confirmation.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">02 / MANAGEMENT</span>
+          <h3>CoreStudio</h3>
+          <p>
+            Central management, executive administration, creative direction and
+            institutional oversight of the GSC &amp; CO. ecosystem.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">03 / PUBLISHING</span>
+          <h3>PrimePress</h3>
+          <p>
+            Publishing and media arm responsible for official publications,
+            rulebooks, prospectuses, news and communications content.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">04 / INTER-SCHOOL</span>
+          <h3>InteraCore</h3>
+          <p>
+            The inter-school council and qualifier pathway through which
+            participating schools identify and advance high-potential scholars.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">05 / PARTNERSHIPS</span>
+          <h3>CorePartners</h3>
+          <p>
+            Partnerships, sponsorships, corporate relations and institutional
+            alliances supporting the championship and its programmes.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">06 / FINANCE</span>
+          <h3>Global Scholars Bureau</h3>
+          <p>
+            Finance and treasury administration, budgeting, registration ledger
+            oversight and scholarship allocation.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">07 / COACHING COUNCIL</span>
+          <h3>CYPRUS</h3>
+          <p>
+            The InteraCore Centres &amp; Educational Competition Council,
+            dedicated to inter-coaching-centre competitions, academic benchmarks
+            and centre-level standards.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">08 / OUTREACH</span>
+          <h3>COREX</h3>
+          <p>
+            Outreach, relations and external communications, including school
+            outreach, public relations and stakeholder engagement.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">09 / STUDENT NETWORK</span>
+          <h3>Student Envoys, Ambassadors &amp; Fellowship</h3>
+          <p>
+            A student network supporting representation, campus engagement,
+            ambassador initiatives and fellowship opportunities.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">10 / HR &amp; GOVERNANCE</span>
+          <h3>CoreStudio HR &amp; Organisational Relations Authority</h3>
+          <p>
+            Human resources, recruitment, volunteer coordination and internal
+            organizational relations.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">11 / EVENT OPERATIONS</span>
+          <h3>GSC Event Administration Bureau</h3>
+          <p>
+            Event operations, logistics, venue coordination, hospitality,
+            delegate kits and registration-desk administration.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EIGHT CORE DIVISIONS -->
+    <section id="divisions" class="section bg-gray-50">
+      <div class="mb-14 reveal">
+        <span class="section-label">Academic &amp; Development Framework</span>
+
+        <h2 class="section-title">Eight Core <em>Divisions.</em></h2>
+
+        <p class="section-description mt-5">
+          The ecosystem’s programmes and activities are organized across eight
+          core areas of student development.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="phase-card reveal">
+          <span class="phase-number">01</span>
+          <h3>Academic</h3>
+          <p>
+            Knowledge, subject understanding, research, analytical thinking and
+            academic assessment.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">02</span>
+          <h3>Literary</h3>
+          <p>
+            Reading, writing, language, literature, editorial work and written
+            expression.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">03</span>
+          <h3>Oratory</h3>
+          <p>
+            Public speaking, debate, rhetoric, argumentation and confident
+            communication.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">04</span>
+          <h3>Collaborative</h3>
+          <p>
+            Teamwork, group problem-solving, collective research and shared
+            achievement.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">05</span>
+          <h3>Strategy &amp; Games</h3>
+          <p>
+            Strategic simulations, logic games, planning, negotiation and
+            decision-making.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">06</span>
+          <h3>Creative Arts</h3>
+          <p>
+            Creative expression, design, visual arts, performance and
+            innovation.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">07</span>
+          <h3>Leadership</h3>
+          <p>
+            Initiative, responsibility, integrity, governance and student
+            leadership.
+          </p>
+        </article>
+
+        <article class="phase-card reveal">
+          <span class="phase-number">08</span>
+          <h3>Community Impact</h3>
+          <p>
+            Service, civic engagement, social responsibility and meaningful
+            community projects.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PARTICIPATION & EVENT OVERVIEW -->
+    <section class="section border-t border-gray-200">
+      <div class="mb-12 reveal">
+        <span class="section-label">2027 Championship Overview</span>
+
+        <h2 class="section-title">
+          A National Stage for <em>Young Scholars.</em>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="phase-card reveal">
+          <span class="phase-number">ELIGIBILITY</span>
+          <h3>Classes VI–XII</h3>
+          <p>
+            Students aged approximately 12–19, subject to the official age and
+            class eligibility rules.
+          </p>
+        </div>
+
+        <div class="phase-card reveal">
+          <span class="phase-number">AGE BRACKETS</span>
+          <h3>Junior &amp; Teens</h3>
+          <p>
+            Junior Scholars: Classes VI–VIII (approximately 12–14). Teen
+            Scholars: Classes IX–XII (approximately 15–19).
+          </p>
+        </div>
+
+        <div class="phase-card reveal">
+          <span class="phase-number">PLANNING TARGET</span>
+          <h3>400–600 Scholars</h3>
+          <p>
+            Initial planning target of 10–30 partner schools and 400–600 core
+            scholars, with scalability subject to capacity.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 phase-card reveal">
+        <span class="phase-number">PLANNED EVENT WINDOW</span>
+        <h3>June 2027</h3>
+        <p>
+          Exact dates and venue will be announced after confirmation. The
+          published schedule will be subject to official event communication.
+        </p>
+      </div>
+    </section>
+
+    <!-- SAMPLE GRAND FINALE SCHEDULE -->
+    <section class="section bg-gray-50">
+      <div class="mb-12 reveal">
+        <span class="section-label">Illustrative Programme</span>
+
+        <h2 class="section-title">Grand Finale <em>Schedule.</em></h2>
+
+        <p class="section-description mt-5">
+          The following is a proposed sample timetable and may be revised in the
+          official event circular.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto reveal">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-gray-300">
+              <th class="py-4 pr-5 text-xs uppercase tracking-widest">Time</th>
+              <th class="py-4 text-xs uppercase tracking-widest">Programme</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">08:00–09:00</td>
+              <td class="py-4">Check-in &amp; CoreCard™ verification</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">09:00–09:45</td>
+              <td class="py-4">Opening ceremony</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">09:45–11:30</td>
+              <td class="py-4">Round III · The Scholars’ Monopoly™</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">11:30–12:00</td>
+              <td class="py-4">Break</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">12:00–13:30</td>
+              <td class="py-4">Round IV · The Scholars’ Tribunal™</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">13:30–14:15</td>
+              <td class="py-4">Lunch</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">14:15–15:15</td>
+              <td class="py-4">Round V · The Scholars’ UNO Gambit™</td>
+            </tr>
+
+            <tr class="border-b border-gray-200">
+              <td class="py-4 pr-5">15:15–16:15</td>
+              <td class="py-4">Round VI · The Champion’s Choice™</td>
+            </tr>
+
+            <tr>
+              <td class="py-4 pr-5">16:15–17:15</td>
+              <td class="py-4">Awards &amp; closing ceremony</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GOVERNANCE & CONDUCT -->
+    <section class="section">
+      <div class="mb-12 reveal">
+        <span class="section-label">Standards &amp; Governance</span>
+
+        <h2 class="section-title">Integrity in <em>Every Detail.</em></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="phase-card reveal">
+          <h3>Code of Conduct</h3>
+
+          <ul class="phase-list">
+            <li>
+              School uniform and official identification must be worn by student
+              delegates.
+            </li>
+
+            <li>Volunteers are expected to wear formal black attire.</li>
+
+            <li>
+              Mobile phones and unauthorized electronic devices are prohibited
+              inside competition and testing halls.
+            </li>
+
+            <li>
+              All participants must demonstrate respect, fairness, integrity and
+              sportsmanship.
+            </li>
+          </ul>
+        </div>
+
+        <div class="phase-card reveal">
+          <h3>Administration &amp; Decisions</h3>
+
+          <p>
+            GSC is student-founded and student-directed, operating with
+            appropriate administrative and guardian oversight. The organizing
+            authority may verify eligibility, registrations and institutional
+            representation. Official competition and adjudication decisions are
+            final and binding, subject to published rules.
+          </p>
+        </div>
+      </div>
+
+      <div class="phase-card reveal mt-6">
+        <h3>Intellectual Property &amp; Third-Party Trademarks</h3>
+
+        <p>
+          GSC, GSC &amp; CO., InteraCore and the named competition rounds are
+          proprietary names and marks of their respective owners. Monopoly is a
+          registered trademark of Hasbro, Inc.; UNO is a registered trademark of
+          Mattel, Inc. These names are used solely to identify educational game
+          formats. GSC &amp; CO. is not affiliated with, endorsed by or
+          sponsored by Hasbro or Mattel.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT & SOCIAL -->
+    <section id="contact" class="section bg-gray-50">
+      <div class="mb-12 reveal">
+        <span class="section-label">Connect With the Organising Team</span>
+
+        <h2 class="section-title">Let’s Build <em>What’s Next.</em></h2>
+
+        <p class="section-description mt-5">
+          For institutional partnerships, participation, media and general
+          enquiries, contact the GSC &amp; CO. team.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="phase-card reveal">
+          <h3>Official Enquiries</h3>
+
+          <ul class="phase-list">
+            <li>
+              <strong>Email</strong> ·
+              <a
+                class="underline"
+                href="mailto:contact@globalscholarschampionship.com"
+              >
+                contact@globalscholarschampionship.com
+              </a>
+            </li>
+
+            <li>
+              <strong>Ahtisham Ul Haq</strong> ·
+              <a
+                class="underline"
+                href="mailto:ahtisham@globalscholarschampionship.com"
+              >
+                ahtisham@globalscholarschampionship.com
+              </a>
+            </li>
+
+            <li>
+              <strong>Tafheem Farooq</strong> ·
+              <a
+                class="underline"
+                href="mailto:tafheem@globalscholarschampionship.com"
+              >
+                tafheem@globalscholarschampionship.com
+              </a>
+            </li>
+
+            <li>
+              <strong>Phone</strong> ·
+              <a class="underline" href="tel:+917889719255">
+                +91 78897 19255
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="phase-card reveal">
+          <h3>Digital Platforms</h3>
+
+          <ul class="phase-list">
+            <li>
+              <strong>Website</strong> ·
+              <a
+                class="underline"
+                href="https://globalscholarschampionship.com"
+                target="_blank"
+                rel="noopener"
+              >
+                globalscholarschampionship.com
+              </a>
+            </li>
+
+            <li>
+              <strong>GSC &amp; CO.</strong> ·
+              <a
+                class="underline"
+                href="https://instagram.com/gscandco"
+                target="_blank"
+                rel="noopener"
+              >
+                @gscandco
+              </a>
+            </li>
+
+            <li>
+              <strong>CYPRUS Council</strong> ·
+              <a
+                class="underline"
+                href="https://instagram.com/cypruscouncil"
+                target="_blank"
+                rel="noopener"
+              >
+                @cypruscouncil
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- FINAL CALL TO ACTION -->
     <section class="section bg-black text-white text-center reveal">
       <span class="section-label">Your Journey Begins Here</span>
@@ -1235,10 +1698,12 @@
 
           <div class="flex flex-col gap-4">
             <a href="index.html" class="footer-link">Home</a>
-            <a href="Interacore.html" class="footer-link">Interacore</a>
+            <a href="Interacore.html" class="footer-link">InteraCore</a>
             <a href="about.html" class="footer-link">About GSC</a>
             <a href="contact.html" class="footer-link">Contact</a>
-            <a href="terms.html" class="footer-link">Terms & Conditions</a>
+            <a href="#ecosystem" class="footer-link">GSC &amp; CO. Ecosystem</a>
+            <a href="#divisions" class="footer-link">Eight Divisions</a>
+            <a href="terms.html" class="footer-link">Terms &amp; Conditions</a>
           </div>
         </div>
 
@@ -1248,15 +1713,17 @@
           </h4>
 
           <div class="flex flex-col gap-4">
-            <a href="student-reg.html" class="footer-link"
-              >Scholar Registration ↗</a
-            >
-            <a href="school-reg.html" class="footer-link"
-              >Official Institution Registration ↗</a
-            >
-            <a href="interacore.html" class="footer-link"
-              >Interacore Registration ↗</a
-            >
+            <a href="student-reg.html" class="footer-link">
+              Scholar Registration ↗
+            </a>
+
+            <a href="school-reg.html" class="footer-link">
+              Official Institution Registration ↗
+            </a>
+
+            <a href="Interacore.html" class="footer-link">
+              InteraCore Registration ↗
+            </a>
           </div>
         </div>
       </div>
@@ -1265,7 +1732,8 @@
         class="border-t border-white/10 pt-7 flex flex-col md:flex-row justify-between gap-4"
       >
         <p class="text-[9px] text-gray-500 tracking-[2px] uppercase">
-          © 2027 Global Scholars Championship. All Rights Reserved.
+          © 2027 GSC &amp; CO. · Global Scholars Championship. All Rights
+          Reserved.
         </p>
 
         <p class="text-[9px] text-gray-500 tracking-[2px] uppercase">
@@ -1275,8 +1743,11 @@
     </footer>
 
     <!-- BACKGROUND MUSIC -->
-    <audio id="music" loop preload="auto">
-      <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
+    <audio id="backgroundMusic" loop>
+      <source
+        src="./website/Global Scholars Championship!.mp3.mpeg"
+        type="audio/mpeg"
+      />
     </audio>
 
     <!-- JAVASCRIPT -->
