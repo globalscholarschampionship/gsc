@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>Global Scholars Championship™ | GSC & CO.</title>
+
+    <meta
+      name="description"
+      content="Discover the Global Scholars Championship 2027 — the flagship multi-school academic and leadership championship of GSC & CO. Six progressive rounds. One Global Scholars Champion."
+    />
+
+    <style>
+      :root {
+        --burgundy: #641c32;
+        --burgundy-dark: #35101e;
+        --burgundy-light: #873b52;
+        --gold: #c7a46a;
+        --gold-light: #e6d4ad;
+        --ivory: #faf7f2;
+        --white: #fff;
+        --ink: #241c1e;
+        --muted: #71676a;
+        --border: #e9e0dc;
+        --shadow: 0 18px 50px rgba(53, 16, 30, 0.09);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--ivory);
+        color: var(--ink);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      /* NAVIGATION */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid #eee8e5;
+        backdrop-filter: blur(16px);
+      }
+
+      .navbar {
+        width: min(1440px, 94%);
+        min-height: 84px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        flex-shrink: 0;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        border-radius: 50%;
+      }
+
+      .brand-name {
+        display: block;
+        color: var(--burgundy);
+        font-size: 23px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -1px;
+      }
+
+      .brand-subtitle {
+        display: block;
+        margin-top: 4px;
+        color: #71666a;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.35px;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 17px;
+        flex: 1;
+      }
+
+      .desktop-nav a {
+        position: relative;
+        padding: 8px 0;
+        color: #40383a;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: color 0.25s;
+      }
+
+      .desktop-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 1px;
+        width: 0;
+        height: 2px;
+        background: var(--burgundy);
+        transition: width 0.25s;
+      }
+
+      .desktop-nav a:hover,
+      .desktop-nav a.active {
+        color: var(--burgundy);
+      }
+
+      .desktop-nav a:hover::after,
+      .desktop-nav a.active::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        padding: 12px 18px;
+        border-radius: 3px;
+        background: var(--burgundy);
+        color: white;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        transition: 0.25s;
+      }
+
+      .nav-cta:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-2px);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 43px;
+        height: 43px;
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--burgundy);
+        border-radius: 3px;
+        font-size: 23px;
+        cursor: pointer;
+      }
+
+      /* MOBILE MENU */
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        padding: 28px 25px;
+        background: var(--burgundy-dark);
+        color: white;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.3s;
+        overflow-y: auto;
+      }
+
+      .mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .mobile-menu-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 35px;
+      }
+
+      .mobile-menu-brand {
+        font-size: 23px;
+        font-weight: 900;
+      }
+
+      .mobile-menu-brand span {
+        display: block;
+        margin-top: 3px;
+        color: var(--gold-light);
+        font-size: 8px;
+        letter-spacing: 1.5px;
+      }
+
+      .menu-close {
+        border: 0;
+        background: transparent;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      .mobile-links {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .mobile-links a.active {
+        color: var(--gold-light);
+      }
+
+      .mobile-actions {
+        display: grid;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .mobile-actions a {
+        padding: 14px;
+        border: 1px solid var(--gold);
+        color: white;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .mobile-actions a.primary {
+        background: var(--gold);
+        color: var(--burgundy-dark);
+      }
+
+      /* HERO */
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 110px 7% 100px;
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(199, 164, 106, 0.2),
+            transparent 28%
+          ),
+          linear-gradient(125deg, #35101e 0%, #641c32 58%, #7b3048 100%);
+        color: white;
+      }
+
+      .hero::before {
+        content: "GSC";
+        position: absolute;
+        z-index: -1;
+        right: -20px;
+        bottom: -100px;
+        color: rgba(255, 255, 255, 0.035);
+        font-size: clamp(180px, 32vw, 440px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -20px;
+      }
+
+      .container {
+        width: min(1200px, 100%);
+        margin: auto;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+        color: var(--gold-light);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 35px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      .hero h1 {
+        max-width: 900px;
+        margin-bottom: 23px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(48px, 8vw, 94px);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -3px;
+      }
+
+      .hero h1 span {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+
+      .hero-description {
+        max-width: 700px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 23px;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        transition: 0.25s;
+      }
+
+      .button-gold {
+        background: var(--gold);
+        color: var(--burgundy-dark);
+      }
+
+      .button-outline {
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: white;
+      }
+
+      .button:hover {
+        transform: translateY(-3px);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 850px;
+        gap: 25px;
+        margin-top: 58px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--gold-light);
+        font-family: Georgia, serif;
+        font-size: 30px;
+        font-weight: 500;
+      }
+
+      .stat span {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+      }
+
+      /* GENERAL SECTION STYLES */
+
+      .section {
+        padding: 95px 7%;
+      }
+
+      .section-label {
+        margin-bottom: 16px;
+        color: var(--burgundy);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 2.7px;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        color: var(--burgundy-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(35px, 5vw, 56px);
+        font-weight: 500;
+        line-height: 1.15;
+      }
+
+      .section-intro {
+        max-width: 720px;
+        margin-top: 19px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.95;
+      }
+
+      /* ABOUT THE CHAMPIONSHIP */
+
+      .about-section {
+        background: white;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 65px;
+        align-items: center;
+      }
+
+      .about-copy p {
+        margin-bottom: 17px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.95;
+      }
+
+      .about-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      .about-panel {
+        padding: 38px;
+        background: var(--ivory);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--gold);
+      }
+
+      .about-panel .panel-label {
+        margin-bottom: 15px;
+        color: var(--burgundy);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .about-panel h3 {
+        margin-bottom: 15px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: 29px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+
+      .about-panel p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      /* PARTICIPATION MODEL */
+
+      .participation-section {
+        background: var(--ivory);
+      }
+
+      .participation-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 42px;
+      }
+
+      .info-card {
+        padding: 30px;
+        background: white;
+        border: 1px solid var(--border);
+      }
+
+      .info-card .number {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--gold);
+        font-family: Georgia, serif;
+        font-size: 35px;
+      }
+
+      .info-card h3 {
+        margin-bottom: 10px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: 22px;
+        font-weight: 500;
+      }
+
+      .info-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.85;
+      }
+
+      .participation-note {
+        margin-top: 25px;
+        padding: 18px 22px;
+        border-left: 3px solid var(--gold);
+        background: #f1eae3;
+        color: #62565a;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      /* COMPETITION FRAMEWORK */
+
+      .rounds-section {
+        background: white;
+      }
+
+      .rounds-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 30px;
+        margin-bottom: 45px;
+      }
+
+      .rounds-header > p {
+        max-width: 360px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.85;
+      }
+
+      .phase-label {
+        display: inline-block;
+        margin: 10px 0 18px;
+        padding: 7px 12px;
+        background: var(--burgundy);
+        color: white;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .phase-label.final {
+        background: #927143;
+      }
+
+      .round-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .round-card {
+        position: relative;
+        padding: 31px;
+        border: 1px solid var(--border);
+        background: var(--ivory);
+        transition: 0.3s;
+      }
+
+      .round-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+
+      .round-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--gold);
+      }
+
+      .round-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+
+      .round-number {
+        color: var(--gold);
+        font-family: Georgia, serif;
+        font-size: 37px;
+        line-height: 1;
+      }
+
+      .round-type {
+        padding: 6px 9px;
+        border: 1px solid #e4d6d0;
+        color: var(--burgundy);
+        font-size: 8px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .round-card h3 {
+        margin-bottom: 5px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .round-subtitle {
+        margin-bottom: 16px;
+        color: var(--burgundy-light);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .round-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      .round-detail {
+        margin-top: 19px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+        color: #5c4b51;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      /* TWO PHASES */
+
+      .phases-section {
+        padding: 90px 7%;
+        background: var(--burgundy-dark);
+        color: white;
+      }
+
+      .phases-section .section-label {
+        color: var(--gold-light);
+      }
+
+      .phases-section .section-title {
+        color: white;
+      }
+
+      .phases-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-top: 38px;
+      }
+
+      .phase-card {
+        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .phase-card span {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--gold-light);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+
+      .phase-card h3 {
+        margin-bottom: 12px;
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: 500;
+      }
+
+      .phase-card p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      .phase-card ul {
+        margin-top: 17px;
+        padding-left: 18px;
+        color: var(--gold-light);
+        font-size: 12px;
+        line-height: 2;
+      }
+
+      /* CHAMPIONSHIP JOURNEY */
+
+      .journey-section {
+        background: #f1eae3;
+      }
+
+      .journey-track {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 40px;
+      }
+
+      .journey-step {
+        padding: 22px;
+        background: white;
+        border-top: 3px solid var(--gold);
+      }
+
+      .journey-step strong {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--burgundy);
+        font-family: Georgia, serif;
+        font-size: 28px;
+        font-weight: 500;
+      }
+
+      .journey-step h3 {
+        margin-bottom: 7px;
+        color: var(--burgundy-dark);
+        font-size: 13px;
+      }
+
+      .journey-step p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      /* ORGANISATIONAL STRUCTURE */
+
+      .ecosystem-section {
+        background: white;
+      }
+
+      .ecosystem-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 38px;
+      }
+
+      .ecosystem-card {
+        padding: 27px;
+        border: 1px solid var(--border);
+        background: var(--ivory);
+      }
+
+      .ecosystem-card h3 {
+        margin-bottom: 9px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: 23px;
+        font-weight: 500;
+      }
+
+      .ecosystem-card .category {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: var(--burgundy);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      .ecosystem-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.85;
+      }
+
+      /* 2027 DETAILS */
+
+      .edition-section {
+        background: var(--ivory);
+      }
+
+      .edition-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 42px;
+        background: white;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .edition-box h3 {
+        margin-bottom: 15px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: 29px;
+        font-weight: 500;
+      }
+
+      .edition-box p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .edition-facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+
+      .fact {
+        padding: 17px;
+        background: var(--ivory);
+      }
+
+      .fact span {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .fact strong {
+        color: var(--burgundy);
+        font-size: 15px;
+      }
+
+      .official-note {
+        margin-top: 20px;
+        color: #786b6e;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      /* MISSION */
+
+      .mission-section {
+        padding: 95px 7%;
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(199, 164, 106, 0.15),
+            transparent 25%
+          ),
+          var(--burgundy-dark);
+        color: white;
+        text-align: center;
+      }
+
+      .mission-section .section-label {
+        color: var(--gold-light);
+      }
+
+      .mission-section h2 {
+        max-width: 900px;
+        margin: auto;
+        font-family: Georgia, serif;
+        font-size: clamp(34px, 5vw, 59px);
+        font-weight: 500;
+        line-height: 1.25;
+      }
+
+      .mission-section h2 span {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+
+      .mission-section p {
+        max-width: 690px;
+        margin: 22px auto 0;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 13px;
+        line-height: 1.95;
+      }
+
+      /* CTA */
+
+      .cta-section {
+        padding: 75px 7%;
+        background: #f1eae3;
+      }
+
+      .cta-inner {
+        width: min(1100px, 100%);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .cta-inner h2 {
+        margin-bottom: 10px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: clamp(30px, 4vw, 43px);
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .cta-inner p {
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .cta-button {
+        flex-shrink: 0;
+        padding: 16px 24px;
+        background: var(--burgundy);
+        color: white;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        transition: 0.25s;
+      }
+
+      .cta-button:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-3px);
+      }
+
+      /* FOOTER */
+
+      .footer {
+        padding: 60px 7% 25px;
+        background: #241018;
+        color: white;
+      }
+
+      .footer-inner {
+        width: min(1200px, 100%);
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 50px;
+        padding-bottom: 45px;
+      }
+
+      .footer-brand {
+        margin-bottom: 13px;
+        color: var(--gold-light);
+        font-size: 25px;
+        font-weight: 900;
+        letter-spacing: -1px;
+      }
+
+      .footer-description {
+        max-width: 330px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      .footer-column h4 {
+        margin-bottom: 18px;
+        color: var(--gold-light);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+
+      .footer-column a {
+        display: block;
+        width: fit-content;
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+        transition: color 0.2s;
+      }
+
+      .footer-column a:hover {
+        color: var(--gold-light);
+      }
+
+      .footer-bottom {
+        width: min(1200px, 100%);
+        margin: auto;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 10px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1250px) {
+        .desktop-nav {
+          gap: 11px;
+        }
+        .desktop-nav a {
+          font-size: 10px;
+        }
+        .nav-cta {
+          padding: 11px 13px;
+          font-size: 9px;
+        }
+      }
+
+      @media (max-width: 1050px) {
+        .desktop-nav,
+        .nav-cta {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .navbar {
+          min-height: 76px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          padding: 80px 7%;
+        }
+
+        .hero h1 {
+          letter-spacing: -1.5px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .section {
+          padding: 70px 6%;
+        }
+
+        .about-grid,
+        .edition-box {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .participation-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .rounds-header {
+          display: block;
+        }
+
+        .rounds-header > p {
+          margin-top: 17px;
+        }
+
+        .round-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .phases-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .journey-track {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .ecosystem-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 35px 25px;
+        }
+
+        .footer-main {
+          grid-column: 1/-1;
+        }
+      }
+
+      @media (max-width: 450px) {
+        .brand img {
+          width: 42px;
+          height: 42px;
+        }
+
+        .brand-name {
+          font-size: 21px;
+        }
+
+        .brand-subtitle {
+          font-size: 7px;
+        }
+
+        .hero-stats {
+          gap: 18px;
+        }
+
+        .journey-track {
+          grid-template-columns: 1fr;
+        }
+
+        .edition-facts {
+          grid-template-columns: 1fr;
+        }
+
+        .about-panel,
+        .edition-box {
+          padding: 25px;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-main {
+          grid-column: auto;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="brand" aria-label="GSC Home">
+          <img src="logo.png" alt="GSC logo" />
+          <span>
+            <span class="brand-name">GSC.</span>
+            <span class="brand-subtitle">GLOBAL SCHOLARS CHAMPIONSHIP</span>
+          </span>
+        </a>
+
+        <div class="desktop-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="corestudio.html">CoreStudio</a>
+          <a href="division.html">Divisions</a>
+          <a href="index.html#ecosystem">Ecosystem</a>
+          <a href="index.html#roadmap">Rounds</a>
+          <a href="interacore.html">InteraCore</a>
+          <a href="cyprus.html">Cyprus</a>
+          <a href="gsc.html" class="active">GSC</a>
+          <a href="team.html">Team</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+        </div>
+
+        <a href="student-reg.html" class="nav-cta"> Enter Championship </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </nav>
+    </header>
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu-top">
+        <div class="mobile-menu-brand">
+          GSC.
+          <span>GLOBAL SCHOLARS CHAMPIONSHIP</span>
+        </div>
+
+        <button class="menu-close" id="menuClose" aria-label="Close menu">
+          ×
+        </button>
+      </div>
+
+      <nav class="mobile-links" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="corestudio.html">CoreStudio</a>
+        <a href="division.html">Divisions</a>
+        <a href="index.html#ecosystem">Ecosystem</a>
+        <a href="index.html#roadmap">Rounds</a>
+        <a href="interacore.html">InteraCore</a>
+        <a href="cyprus.html">Cyprus</a>
+        <a href="gsc.html" class="active">Global Scholars Championship</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </nav>
+
+      <div class="mobile-actions">
+        <a href="student-reg.html" class="primary">Scholar Registration</a>
+        <a href="school-reg.html">Institution Registration</a>
+      </div>
+    </div>
+
+    <main>
+      <!-- HERO -->
+
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">The Flagship Championship · 2027 Edition</div>
+
+          <h1>
+            Global Scholars<br />
+            <span>Championship™</span>
+          </h1>
+
+          <p class="hero-description">
+            A premier multi-school academic and leadership championship bringing
+            together scholars from participating institutions through a
+            progressive six-round journey of knowledge, collaboration, strategy,
+            communication and judgment.
+          </p>
+
+          <div class="hero-actions">
+            <a href="student-reg.html" class="button button-gold">
+              SCHOLAR REGISTRATION ↗
+            </a>
+
+            <a href="#competition" class="button button-outline">
+              EXPLORE THE SIX ROUNDS ↓
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>06</strong>
+              <span>Progressive Rounds</span>
+            </div>
+
+            <div class="stat">
+              <strong>VI–XII</strong>
+              <span>Classes</span>
+            </div>
+
+            <div class="stat">
+              <strong>2027</strong>
+              <span>Target Edition</span>
+            </div>
+
+            <div class="stat">
+              <strong>01</strong>
+              <span>Global Champion</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+
+      <section class="section about-section">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <div class="section-label">About the Championship</div>
+
+              <h2 class="section-title">
+                Beyond examinations.<br />
+                Beyond ordinary competition.
+              </h2>
+            </div>
+
+            <div class="about-copy">
+              <p>
+                The Global Scholars Championship™ is the flagship multi-school
+                academic and leadership championship of GSC & CO. It brings
+                together scholars from participating institutions through a
+                structured competitive framework.
+              </p>
+
+              <p>
+                The championship is designed to assess more than memorised
+                knowledge. Its six progressive rounds explore subject
+                understanding, analytical reasoning, collaborative writing,
+                financial literacy, public speaking, adaptability and ethical
+                decision-making.
+              </p>
+
+              <p>
+                The competition uses merit-based decisions and standardised
+                scoring rubrics across its progressive framework.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-panel" style="margin-top: 45px">
+            <div class="panel-label">The GSC & CO. Mission</div>
+
+            <h3>
+              Learn with curiosity. Lead with integrity. Collaborate with
+              respect. Achieve with excellence.
+            </h3>
+
+            <p>
+              GSC & CO. aims to inspire students to develop intellectual
+              curiosity, responsible leadership, collaboration and excellence.
+              True scholarship is not measured solely by memorisation, but also
+              by reasoning, communication, negotiation and ethical decisions
+              under pressure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTICIPATION MODEL -->
+
+      <section class="section participation-section">
+        <div class="container">
+          <div class="section-label">Participation Model</div>
+
+          <h2 class="section-title">The 2027 Championship Framework</h2>
+
+          <p class="section-intro">
+            The compendium outlines the following participation parameters for
+            the main multi-school Global Scholars Championship 2027.
+          </p>
+
+          <div class="participation-grid">
+            <article class="info-card">
+              <span class="number">01</span>
+              <h3>GSC Junior</h3>
+              <p>
+                Classes VI–VIII, with an approximate age bracket of 12–14 years.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <span class="number">02</span>
+              <h3>GSC Teens</h3>
+              <p>
+                Classes IX–XII, with an approximate age bracket of 15–19 years.
+              </p>
+            </article>
+
+            <article class="info-card">
+              <span class="number">03</span>
+              <h3>Multi-School Participation</h3>
+              <p>
+                A planning target of 10–30 partner schools and 400–600 core
+                scholars, with scalability up to 2,000.
+              </p>
+            </article>
+          </div>
+
+          <div class="participation-note">
+            <strong>Participation fee in the compendium:</strong>
+            ₹3,000–₹5,000 per participant. The document states that this covers
+            rounds, materials, certificates and meals as applicable. Final fee
+            tiers and operational details remain subject to official
+            confirmation.
+          </div>
+        </div>
+      </section>
+
+      <!-- SIX ROUNDS -->
+
+      <section class="section rounds-section" id="competition">
+        <div class="container">
+          <div class="rounds-header">
+            <div>
+              <div class="section-label">Complete Competition Framework</div>
+
+              <h2 class="section-title">
+                Six Rounds.<br />
+                One Champion.
+              </h2>
+            </div>
+
+            <p>
+              A progressive elimination model in which each round focuses on a
+              distinct intellectual, collaborative, strategic or oratory
+              competency.
+            </p>
+          </div>
+
+          <!-- PHASE ONE -->
+
+          <div class="phase-label">Phase 01 · Selection</div>
+
+          <div class="round-grid">
+            <article class="round-card">
+              <div class="round-top">
+                <span class="round-number">01</span>
+                <span class="round-type">Quiz & Reasoning</span>
+              </div>
+
+              <h3>The Scholars' Trial™</h3>
+
+              <div class="round-subtitle">Foundational Assessment</div>
+
+              <p>
+                A foundational written or digital assessment testing subject
+                knowledge, logical reasoning, analytical thinking, accuracy and
+                speed.
+              </p>
+
+              <div class="round-detail">
+                Progression: Screens the top 50% of registered delegates per
+                school.
+              </div>
+            </article>
+
+            <article class="round-card">
+              <div class="round-top">
+                <span class="round-number">02</span>
+                <span class="round-type">Collaborative Writing</span>
+              </div>
+
+              <h3>The Scholars' Forum™</h3>
+
+              <div class="round-subtitle">Paired-Team Challenge</div>
+
+              <p>
+                Paired teams craft structured written responses to real-world
+                prompts. The round evaluates coherent thought, logical flow,
+                teamwork and academic clarity, with emphasis on collective
+                reasoning.
+              </p>
+
+              <div class="round-detail">
+                Focus: Collaborative reasoning and structured written
+                expression.
+              </div>
+            </article>
+          </div>
+
+          <!-- PHASE TWO -->
+
+          <div class="phase-label final" style="margin-top: 42px">
+            Phase 02 · Finals
+          </div>
+
+          <div class="round-grid">
+            <article class="round-card">
+              <div class="round-top">
+                <span class="round-number">03</span>
+                <span class="round-type">Economic Simulation</span>
+              </div>
+
+              <h3>The Scholars' Monopoly™</h3>
+
+              <div class="round-subtitle">Four Players per Board</div>
+
+              <p>
+                Monopoly® is used strictly as an educational economic
+                simulation. Judges assess financial literacy, resource planning,
+                negotiation and ethical decision-making.
+              </p>
+
+              <div class="round-detail">
+                Evaluation: Financial and ethical strategy, not luck or speed.
+              </div>
+            </article>
+
+            <article class="round-card">
+              <div class="round-top">
+                <span class="round-number">04</span>
+                <span class="round-type">On-the-Spot Oratory</span>
+              </div>
+
+              <h3>The Scholars' Tribunal™</h3>
+
+              <div class="round-subtitle">Impromptu Argumentation</div>
+
+              <p>
+                Participants present and defend structured arguments before
+                adjudicators on impromptu topics. The round evaluates clarity,
+                poise, argument integrity and intellectual authority.
+              </p>
+
+              <div class="round-detail">
+                Focus: Logic, delivery and the ability to defend an argument.
+              </div>
+            </article>
+
+            <article class="round-card">
+              <div class="round-top">
+                <span class="round-number">05</span>
+                <span class="round-type">Cognitive Exercise</span>
+              </div>
+
+              <h3>The Scholars' UNO Gambit™</h3>
+
+              <div class="round-subtitle">Groups of Four</div>
+
+              <p>
+                UNO® is used as a controlled cognitive exercise testing rapid
+                decision-making, adaptability, rule comprehension and composure
+                under pressure.
+              </p>
+
+              <div class="round-detail">
+                Progression: Advances the top three finalists.
+              </div>
+            </article>
+
+            <article class="round-card">
+              <div class="round-top">
+                <span class="round-number">06</span>
+                <span class="round-type">Grand Finale</span>
+              </div>
+
+              <h3>The Champion's Choice™</h3>
+
+              <div class="round-subtitle">Finalists · Top Three</div>
+
+              <p>
+                The finalists compete in a concluding strategic arena using
+                Monopoly® or UNO®. The round evaluates judgment maturity and
+                championship readiness.
+              </p>
+
+              <div class="round-detail">
+                Outcome: Crowns one Global Scholars Champion™.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO PHASES -->
+
+      <section class="phases-section">
+        <div class="container">
+          <div class="section-label">The Progressive Model</div>
+
+          <h2 class="section-title">From selection<br />to the final arena.</h2>
+
+          <div class="phases-grid">
+            <article class="phase-card">
+              <span>PHASE 01 / ROUNDS I–II</span>
+
+              <h3>Selection</h3>
+
+              <p>
+                The first phase establishes the academic and collaborative
+                foundation. Students demonstrate subject knowledge, logical
+                reasoning and the ability to work together through structured
+                tasks.
+              </p>
+
+              <ul>
+                <li>The Scholars' Trial™</li>
+                <li>The Scholars' Forum™</li>
+              </ul>
+            </article>
+
+            <article class="phase-card">
+              <span>PHASE 02 / ROUNDS III–VI</span>
+
+              <h3>Championship Finals</h3>
+
+              <p>
+                The finals move into strategic simulations, on-the-spot oratory,
+                cognitive exercises and the concluding championship arena.
+              </p>
+
+              <ul>
+                <li>The Scholars' Monopoly™</li>
+                <li>The Scholars' Tribunal™</li>
+                <li>The Scholars' UNO Gambit™</li>
+                <li>The Champion's Choice™</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOURNEY -->
+
+      <section class="section journey-section">
+        <div class="container">
+          <div class="section-label">The Championship Journey</div>
+
+          <h2 class="section-title">
+            A progressive path<br />towards excellence.
+          </h2>
+
+          <p class="section-intro">
+            The six-round framework moves from foundational assessment and
+            collaborative writing to strategic and communication challenges,
+            culminating in the final championship decision.
+          </p>
+
+          <div class="journey-track">
+            <article class="journey-step">
+              <strong>01–02</strong>
+              <h3>Knowledge & Collaboration</h3>
+              <p>
+                Subject knowledge, logical reasoning, written expression and
+                collective thinking.
+              </p>
+            </article>
+
+            <article class="journey-step">
+              <strong>03–04</strong>
+              <h3>Strategy & Oratory</h3>
+              <p>
+                Financial literacy, negotiation, argumentation and public
+                speaking.
+              </p>
+            </article>
+
+            <article class="journey-step">
+              <strong>05</strong>
+              <h3>Adaptability</h3>
+              <p>
+                Rapid decisions, rule comprehension and composure under
+                pressure.
+              </p>
+            </article>
+
+            <article class="journey-step">
+              <strong>06</strong>
+              <h3>Championship Finale</h3>
+              <p>
+                The top three finalists enter the concluding strategic arena to
+                determine the champion.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ECOSYSTEM RELATIONSHIP -->
+
+      <section class="section ecosystem-section" id="ecosystem">
+        <div class="container">
+          <div class="section-label">GSC & CO. Brand Architecture</div>
+
+          <h2 class="section-title">
+            The championship<br />within a wider ecosystem.
+          </h2>
+
+          <p class="section-intro">
+            The Global Scholars Championship operates within the broader GSC &
+            CO. organisational structure. The compendium identifies distinct
+            councils and supporting arms with separate responsibilities.
+          </p>
+
+          <div class="ecosystem-grid">
+            <article class="ecosystem-card">
+              <span class="category">Parent Organisation</span>
+              <h3>GSC & CO.</h3>
+              <p>
+                The umbrella institution governing championships, academic
+                councils, publishing, media and partnerships.
+              </p>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="category">Main Multi-School Flagship</span>
+              <h3>Global Scholars Championship™</h3>
+              <p>
+                The premier multi-school academic and leadership championship
+                bringing scholars together across all six progressive rounds.
+              </p>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="category">Inter-School Qualifier Council</span>
+              <h3>InteraCore</h3>
+              <p>
+                The inter-school qualification layer that screens and identifies
+                high-potential students within participating schools for
+                advancement to the main championship.
+              </p>
+              <p style="margin-top: 12px">
+                <a
+                  href="interacore.html"
+                  style="color: #641c32; font-weight: 800"
+                >
+                  Explore InteraCore ↗
+                </a>
+              </p>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="category">Inter-Coaching-Centre Council</span>
+              <h3>CYPRUS Council</h3>
+              <p>
+                A separate council dedicated to inter-coaching-centre academic
+                competitions, syllabus standards and institutional benchmarking.
+              </p>
+              <p style="margin-top: 12px">
+                <a href="cyprus.html" style="color: #641c32; font-weight: 800">
+                  Explore CYPRUS ↗
+                </a>
+              </p>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="category">Creative & Design Arm</span>
+              <h3>CoreStudio</h3>
+              <p>
+                Responsible for creative direction, branding, visual systems,
+                stage design, certificates and championship identity assets.
+              </p>
+            </article>
+
+            <article class="ecosystem-card">
+              <span class="category">Publishing & Editorial</span>
+              <h3>Prime Press</h3>
+              <p>
+                Manages official press releases, handbooks, rulebooks,
+                prospectuses, syllabi and institutional publications.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2027 EDITION -->
+
+      <section class="section edition-section">
+        <div class="container">
+          <div class="section-label">The Inaugural Edition</div>
+
+          <h2 class="section-title">Global Scholars Championship 2027</h2>
+
+          <p class="section-intro">
+            The compendium identifies June 2027 as the target championship
+            window for the main multi-school edition.
+          </p>
+
+          <div class="edition-box" style="margin-top: 35px">
+            <div>
+              <h3>Building Tomorrow's Scholars, Today.</h3>
+
+              <p>
+                The 2027 edition is planned as a multi-school academic and
+                leadership championship. Its framework combines selection,
+                collaborative work, strategic simulations, oratory and a final
+                championship arena.
+              </p>
+
+              <p style="margin-top: 15px">
+                The exact event dates are to be confirmed with the venue. Final
+                operational details and participation arrangements are subject
+                to official GSC & CO. announcements.
+              </p>
+            </div>
+
+            <div class="edition-facts">
+              <div class="fact">
+                <span>Target Window</span>
+                <strong>June 2027</strong>
+              </div>
+
+              <div class="fact">
+                <span>Eligibility</span>
+                <strong>Classes VI–XII</strong>
+              </div>
+
+              <div class="fact">
+                <span>Participation Fee</span>
+                <strong>₹3,000–₹5,000</strong>
+              </div>
+
+              <div class="fact">
+                <span>Target Institutions</span>
+                <strong>10–30 Schools</strong>
+              </div>
+            </div>
+          </div>
+
+          <p class="official-note">
+            Note: The participation figures and fee range are planning details
+            stated in the 2027 compendium. Exact dates, venue confirmation,
+            final fee tiers and other operational details remain subject to
+            official confirmation.
+          </p>
+        </div>
+      </section>
+
+      <!-- MISSION -->
+
+      <section class="mission-section">
+        <div class="container">
+          <div class="section-label">The GSC & CO. Philosophy</div>
+
+          <h2>
+            True scholarship goes beyond
+            <span>memorisation.</span>
+          </h2>
+
+          <p>
+            It is reflected in how students reason, communicate, negotiate, make
+            ethical decisions under pressure and collaborate with peers across
+            institutions. The championship seeks to recognise these broader
+            dimensions of student development.
+          </p>
+        </div>
+      </section>
+
+      <!-- CTA -->
+
+      <section class="cta-section">
+        <div class="cta-inner">
+          <div>
+            <div class="section-label">Be Part of the Championship</div>
+
+            <h2>Your journey towards excellence begins here.</h2>
+
+            <p>
+              Explore the registration information and official participation
+              updates for the Global Scholars Championship 2027.
+            </p>
+          </div>
+
+          
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-main">
+          <div class="footer-brand">GSC & CO.</div>
+
+          <p class="footer-description">
+            Global Scholars Championship™
+            <br />
+            Building Tomorrow's Scholars, Today.
+            <br /><br />
+            An academic and leadership ecosystem built around curiosity,
+            integrity, collaboration and excellence.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="division.html">Divisions</a>
+          <a href="corestudio.html">CoreStudio</a>
+          <a href="gsc.html">Global Scholars Championship</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Information</h4>
+          <a href="interacore.html">InteraCore</a>
+          <a href="cyprus.html">CYPRUS</a>
+          <a href="team.html">Our Team</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a
+            href="https://www.instagram.com/gscandco/"
+            target="_blank"
+            rel="noopener"
+          >
+            Instagram ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span> © <span id="year"></span> GSC & CO. All Rights Reserved. </span>
+
+        <span> Building Tomorrow's Scholars, Today. </span>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const menuClose = document.getElementById("menuClose");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function openMenu() {
+        mobileMenu.classList.add("active");
+        mobileMenu.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        menuClose.focus();
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.remove("active");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        menuToggle.focus();
+      }
+
+      menuToggle.addEventListener("click", openMenu);
+      menuClose.addEventListener("click", closeMenu);
+
+      document
+        .querySelectorAll(".mobile-links a, .mobile-actions a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.remove("active");
+            mobileMenu.setAttribute("aria-hidden", "true");
+            menuToggle.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+          });
+        });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileMenu.classList.contains("active")) {
+          closeMenu();
+        }
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

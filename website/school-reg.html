@@ -13,39 +13,89 @@
     />
 
     <style>
+      :root {
+        --burgundy: #641b32;
+        --burgundy-dark: #351522;
+        --burgundy-light: #8a304b;
+        --burgundy-soft: #f8f1f3;
+        --gold: #c5a36a;
+        --ivory: #fffdfc;
+        --muted: #806d72;
+        --line: #eadde1;
+      }
+
       body {
         font-family: "Inter", sans-serif;
-        background: #fff;
+        background: var(--ivory);
+        color: var(--burgundy-dark);
       }
 
       h1 {
         font-family: "Playfair Display", serif;
+        color: var(--burgundy-dark);
       }
+
+      /* NAVIGATION THEME */
+
+      nav {
+        border-color: var(--line) !important;
+        background: rgba(255, 253, 252, 0.96) !important;
+      }
+
+      nav a,
+      nav button {
+        color: var(--burgundy-dark);
+      }
+
+      nav a:hover {
+        color: var(--burgundy-light) !important;
+      }
+
+      nav img {
+        border-radius: 50%;
+      }
+
+      /* INPUT FIELDS */
 
       .input-field {
         width: 100%;
         border: none;
-        border-bottom: 2px solid #000;
+        border-bottom: 2px solid var(--burgundy);
         padding: 1.25rem 0;
         font-size: 1.1rem;
         font-weight: 300;
         background: transparent;
         border-radius: 0;
+        color: var(--burgundy-dark);
+        transition: all 0.3s ease;
       }
 
       .input-field:focus {
         outline: none;
-        border-bottom-width: 4px;
-        background: #fafafa;
+        border-bottom-width: 3px;
+        border-bottom-color: var(--gold);
+        background: var(--burgundy-soft);
         padding-left: 0.75rem;
       }
 
       .input-field::placeholder {
-        color: #94a3b8;
+        color: #a68f97;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.1em;
       }
+
+      .input-field:focus::placeholder {
+        color: var(--burgundy-light);
+      }
+
+      /* LABELS */
+
+      label {
+        color: var(--burgundy-dark);
+      }
+
+      /* CHECKBOX */
 
       .checkbox-wrapper {
         display: flex;
@@ -53,6 +103,67 @@
         gap: 14px;
         cursor: pointer;
       }
+
+      .checkbox-wrapper input {
+        accent-color: var(--burgundy);
+        width: 17px;
+        height: 17px;
+      }
+
+      /* HEADER */
+
+      header {
+        border-color: var(--line) !important;
+        background:
+          radial-gradient(
+            ellipse at top right,
+            rgba(138, 48, 75, 0.1),
+            transparent 55%
+          ),
+          var(--ivory);
+      }
+
+      header h1 {
+        color: var(--burgundy-dark);
+      }
+
+      header p {
+        color: var(--muted);
+      }
+
+      header .border-2 {
+        border: 1px solid var(--burgundy) !important;
+        background: var(--burgundy-soft);
+      }
+
+      header .text-slate-400 {
+        color: var(--burgundy-light) !important;
+      }
+
+      header .uppercase.font-bold {
+        color: var(--burgundy-dark);
+      }
+
+      /* SUBMIT BUTTON */
+
+      #submitBtn {
+        background: var(--burgundy);
+        color: white;
+        border: 1px solid var(--burgundy);
+        transition: all 0.3s ease;
+      }
+
+      #submitBtn:hover {
+        background: var(--burgundy-dark);
+        border-color: var(--burgundy-dark);
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* LOADER */
 
       .loader {
         width: 18px;
@@ -69,6 +180,8 @@
         }
       }
 
+      /* ANIMATION */
+
       .fade-in {
         animation: fadeIn 0.5s ease;
       }
@@ -84,15 +197,13 @@
         }
       }
 
-      button:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
       /* MOBILE MENU */
+
       #mobileMenu {
         transition:
           opacity 0.4s ease,
           visibility 0.4s ease;
+        background: var(--burgundy-dark) !important;
       }
 
       #mobileMenu.menu-hide {
@@ -105,6 +216,83 @@
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
+      }
+
+      #mobileMenu a {
+        color: white;
+        transition: color 0.3s ease;
+      }
+
+      #mobileMenu a:hover {
+        color: var(--gold);
+      }
+
+      #mobileMenu button {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: var(--burgundy-dark);
+        border-color: var(--burgundy-light) !important;
+        color: #e4d5da !important;
+      }
+
+      footer span {
+        color: #e4d5da;
+      }
+
+      footer span:last-child {
+        color: var(--gold);
+      }
+
+      /* FORM SECTION */
+
+      main section {
+        background: var(--ivory);
+      }
+
+      /* ERROR MESSAGE */
+
+      #errorMsg {
+        color: #991b1b;
+        border-color: #e8b4b4;
+        background: #fff5f5;
+      }
+
+      /* SUCCESS SCREEN */
+
+      #viewContainer .bg-black {
+        background: var(--burgundy) !important;
+      }
+
+      #returnBtn {
+        color: var(--burgundy);
+        border-color: var(--burgundy);
+      }
+
+      #returnBtn:hover {
+        background: var(--burgundy);
+        color: white;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 768px) {
+        header {
+          padding-top: 4rem;
+          padding-bottom: 4rem;
+        }
+
+        header h1 {
+          font-size: 3.2rem;
+        }
+
+        #submitBtn {
+          width: 100%;
+        }
       }
     </style>
   </head>
@@ -257,7 +445,7 @@
             <p class="text-sm leading-relaxed uppercase font-bold">
               Institutional registration must be performed by a school official
               or designated coordinator. All entries require telephonic
-              verification before the Kashmir Circuit schedule is finalized.
+              verification before the Kashmir schedule is finalized.
             </p>
           </div>
         </div>
@@ -401,7 +589,7 @@
     <footer
       class="py-12 px-6 md:px-16 border-t border-black text-[9px] uppercase tracking-widest font-bold text-slate-400 flex flex-col md:flex-row justify-between items-center"
     >
-      <span>© 2026 GSC Kashmir Circuit</span>
+      <span>© 2026 GSC Kashmir</span>
 
       <span class="mt-4 md:mt-0 italic">
         Institutional Registration Authority

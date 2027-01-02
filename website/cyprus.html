@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>CYPRUS Council | GSC & CO.</title>
+
+    <meta
+      name="description"
+      content="Discover CYPRUS, the InteraCore Centres & Educational Competition Council of GSC & CO., dedicated to inter-coaching-centre academic competitions, syllabus standards and institutional benchmarking."
+    />
+
+    <style>
+      :root {
+        --burgundy: #4b1027;
+        --deep: #280713;
+        --wine: #702440;
+        --gold: #c6a46a;
+        --ivory: #f8f5f0;
+        --white: #ffffff;
+        --ink: #241a1e;
+        --muted: #756a6e;
+        --line: #e6dcd9;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        background: var(--ivory);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* =========================
+           MAIN NAVIGATION
+        ========================= */
+
+      .navbar {
+        width: 100%;
+        background: #fff;
+        color: #171717;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #e8e1dc;
+      }
+
+      .navbar .nav-container {
+        width: 100%;
+        max-width: none;
+        min-height: 88px;
+        margin: 0;
+        padding: 16px 4%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex-shrink: 0;
+      }
+
+      .nav-brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid #d7c5c9;
+        object-fit: cover;
+      }
+
+      .brand-title {
+        font-family: Arial, sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.2;
+        color: #171717;
+      }
+
+      .brand-subtitle {
+        font-family: Arial, sans-serif;
+        font-size: 7px;
+        letter-spacing: 2px;
+        color: #888;
+        margin-top: 4px;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(9px, 1.15vw, 19px);
+      }
+
+      .nav-link {
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: #222;
+        white-space: nowrap;
+        transition: 0.25s;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #701d39;
+      }
+
+      .navbar .nav-cta {
+        display: inline-block;
+        background: #4b1027;
+        color: #fff;
+        padding: 15px 19px;
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: 0.3s;
+      }
+
+      .navbar .nav-cta:hover {
+        background: #701d39;
+      }
+
+      .menu-button {
+        display: none;
+        background: white;
+        color: #222;
+        border: 1px solid #222;
+        padding: 12px 18px;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* MOBILE MENU */
+
+      #mobileMenu {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: #f8f5f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        padding: 80px 25px 35px;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: 0.3s ease;
+      }
+
+      #mobileMenu.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      #mobileMenu > a {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #25151b;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      #mobileMenu > a:hover {
+        color: #701d39;
+      }
+
+      .mobile-close {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        border: 1px solid #4b1027;
+        background: transparent;
+        color: #4b1027;
+        padding: 12px 18px;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+        cursor: pointer;
+      }
+
+      #mobileMenu .mobile-student,
+      #mobileMenu .mobile-school {
+        padding: 15px 25px;
+        width: min(300px, 100%);
+        text-align: center;
+        margin-top: 5px;
+      }
+
+      #mobileMenu .mobile-student {
+        background: #4b1027;
+        color: white;
+      }
+
+      #mobileMenu .mobile-school {
+        border: 1px solid #4b1027;
+        color: #4b1027;
+      }
+
+      /* =========================
+           HERO
+        ========================= */
+
+      .hero {
+        min-height: 680px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 0%, #70243f 0%, transparent 60%),
+          linear-gradient(135deg, #210611, #4b1027 55%, #2b0917);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 100px 7%;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        border: 1px solid rgba(198, 164, 106, 0.15);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .hero::before {
+        top: -190px;
+        left: -100px;
+      }
+
+      .hero::after {
+        bottom: -220px;
+        right: -100px;
+      }
+
+      .hero-inner {
+        max-width: 1050px;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-overline {
+        font-family: Arial, sans-serif;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 {
+        font-size: clamp(65px, 11vw, 125px);
+        line-height: 0.95;
+        font-weight: normal;
+        letter-spacing: -4px;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 span {
+        display: block;
+        color: var(--gold);
+      }
+
+      .hero-description {
+        max-width: 720px;
+        margin: auto;
+        color: #e8dce1;
+        font-size: 17px;
+        line-height: 1.9;
+      }
+
+      .hero-divider {
+        width: 65px;
+        height: 1px;
+        background: var(--gold);
+        margin: 35px auto;
+      }
+
+      .hero-statement {
+        max-width: 750px;
+        margin: auto;
+        padding: 23px 25px;
+        border: 1px solid rgba(198, 164, 106, 0.45);
+        background: rgba(255, 255, 255, 0.035);
+        color: #f0e4e8;
+        font-size: 15px;
+        font-style: italic;
+      }
+
+      .hero-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 38px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 15px 27px;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: 0.3s;
+      }
+
+      .button-primary {
+        background: var(--gold);
+        border: 1px solid var(--gold);
+        color: var(--deep);
+      }
+
+      .button-primary:hover {
+        background: white;
+        border-color: white;
+      }
+
+      .button-outline {
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        color: white;
+      }
+
+      .button-outline:hover {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+
+      /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+      .section {
+        padding: 100px 8%;
+      }
+
+      .section-inner {
+        width: min(1200px, 100%);
+        margin: auto;
+      }
+
+      .section-tag {
+        font-family: Arial, sans-serif;
+        color: var(--wine);
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 17px;
+      }
+
+      .section-title {
+        color: var(--burgundy);
+        font-size: clamp(35px, 5vw, 55px);
+        line-height: 1.15;
+        font-weight: normal;
+        margin-bottom: 24px;
+      }
+
+      .section-text {
+        max-width: 800px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .center-heading {
+        text-align: center;
+        margin-bottom: 55px;
+      }
+
+      .center-heading .section-text {
+        margin: auto;
+      }
+
+      /* =========================
+           INTRODUCTION
+        ========================= */
+
+      .introduction {
+        background: var(--ivory);
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 70px;
+        align-items: center;
+      }
+
+      .intro-copy p + p {
+        margin-top: 20px;
+      }
+
+      .identity-panel {
+        padding: 42px;
+        background: var(--deep);
+        color: white;
+        border-left: 4px solid var(--gold);
+        box-shadow: 15px 15px 0 #e9dfd5;
+      }
+
+      .identity-panel .panel-label {
+        font-family: Arial, sans-serif;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .identity-panel h3 {
+        font-size: 28px;
+        line-height: 1.3;
+        font-weight: normal;
+        margin-bottom: 17px;
+      }
+
+      .identity-panel p {
+        color: #e0d2d7;
+        font-size: 14px;
+      }
+
+      /* =========================
+           MANDATE
+        ========================= */
+
+      .mandate {
+        background: #eee7e0;
+      }
+
+      .mandate-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 45px;
+      }
+
+      .mandate-card {
+        background: white;
+        padding: 35px 30px;
+        min-height: 250px;
+        border-bottom: 3px solid var(--burgundy);
+        transition: 0.3s;
+      }
+
+      .mandate-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 35px rgba(48, 12, 28, 0.09);
+      }
+
+      .mandate-number {
+        color: var(--gold);
+        font-size: 34px;
+        margin-bottom: 15px;
+      }
+
+      .mandate-card h3 {
+        color: var(--burgundy);
+        font-size: 21px;
+        font-weight: normal;
+        margin-bottom: 12px;
+      }
+
+      .mandate-card p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* =========================
+           CYPRUS FRAMEWORK
+        ========================= */
+
+      .framework {
+        background: var(--deep);
+        color: white;
+      }
+
+      .framework .section-tag {
+        color: var(--gold);
+      }
+
+      .framework .section-title {
+        color: white;
+      }
+
+      .framework .section-text {
+        color: #d9cbd0;
+      }
+
+      .framework-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 60px;
+        margin-top: 45px;
+      }
+
+      .framework-item {
+        padding: 28px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .framework-item h3 {
+        color: var(--gold);
+        font-size: 22px;
+        font-weight: normal;
+        margin-bottom: 10px;
+      }
+
+      .framework-item p {
+        color: #d9cbd0;
+        font-size: 14px;
+      }
+
+      /* =========================
+           PARTICIPATION
+        ========================= */
+
+      .participation {
+        background: var(--ivory);
+      }
+
+      .participation-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        margin-top: 45px;
+      }
+
+      .participation-card {
+        padding: 40px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+
+      .participation-card .card-label {
+        color: var(--wine);
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .participation-card h3 {
+        color: var(--burgundy);
+        font-size: 27px;
+        font-weight: normal;
+        margin-bottom: 15px;
+      }
+
+      .participation-card p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .participation-card ul {
+        margin: 20px 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .participation-card li {
+        padding: 5px 0;
+      }
+
+      /* =========================
+           RELATIONSHIP WITH GSC
+        ========================= */
+
+      .relationship {
+        background: #eee7e0;
+      }
+
+      .relationship-box {
+        background: white;
+        padding: 50px;
+        border-left: 4px solid var(--gold);
+        margin-top: 35px;
+      }
+
+      .relationship-box h3 {
+        color: var(--burgundy);
+        font-size: 27px;
+        font-weight: normal;
+        margin-bottom: 17px;
+      }
+
+      .relationship-box p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .relationship-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .relationship-item {
+        padding: 25px;
+        background: var(--ivory);
+        border: 1px solid var(--line);
+      }
+
+      .relationship-item h4 {
+        color: var(--burgundy);
+        font-size: 19px;
+        font-weight: normal;
+        margin-bottom: 8px;
+      }
+
+      .relationship-item p {
+        font-size: 13px;
+      }
+
+      /* =========================
+           GOVERNANCE
+        ========================= */
+
+      .governance {
+        background: var(--ivory);
+      }
+
+      .governance-panel {
+        background: var(--deep);
+        padding: 50px;
+        border-left: 4px solid var(--gold);
+        margin-top: 35px;
+      }
+
+      .governance-panel h3 {
+        color: var(--gold);
+        font-size: 27px;
+        font-weight: normal;
+        margin-bottom: 17px;
+      }
+
+      .governance-panel p {
+        color: #e0d2d7;
+        font-size: 15px;
+      }
+
+      .governance-note {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        color: #e0d2d7;
+        font-size: 13px;
+      }
+
+      /* =========================
+           CONTACT
+        ========================= */
+
+      .contact {
+        background: #eee7e0;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .contact-card {
+        background: white;
+        padding: 32px 25px;
+        border-top: 3px solid var(--burgundy);
+      }
+
+      .contact-card span {
+        display: block;
+        font-family: Arial, sans-serif;
+        color: var(--wine);
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .contact-card h3 {
+        color: var(--burgundy);
+        font-size: 20px;
+        font-weight: normal;
+        margin-bottom: 8px;
+      }
+
+      .contact-card p,
+      .contact-card a {
+        color: var(--muted);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-card a:hover {
+        color: var(--wine);
+      }
+
+      /* =========================
+           CTA
+        ========================= */
+
+      .cta {
+        padding: 95px 8%;
+        text-align: center;
+        background:
+          radial-gradient(circle at top, #702440, transparent 65%),
+          var(--burgundy);
+        color: white;
+      }
+
+      .cta .section-tag {
+        color: var(--gold);
+      }
+
+      .cta h2 {
+        font-size: clamp(38px, 6vw, 65px);
+        font-weight: normal;
+        margin-bottom: 18px;
+      }
+
+      .cta p {
+        max-width: 680px;
+        margin: auto;
+        color: #e7d9de;
+        font-size: 15px;
+      }
+
+      /* =========================
+           FOOTER
+        ========================= */
+
+      .footer {
+        background: #19050d;
+        color: #d7c8ce;
+        padding: 65px 8% 25px;
+      }
+
+      .footer-inner {
+        width: min(1200px, 100%);
+        margin: auto;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 50px;
+        padding-bottom: 45px;
+      }
+
+      .footer-brand {
+        color: var(--gold);
+        font-size: 27px;
+        letter-spacing: 3px;
+        margin-bottom: 13px;
+      }
+
+      .footer-description {
+        color: #bcaeb4;
+        font-size: 13px;
+        max-width: 350px;
+      }
+
+      .footer-column h3 {
+        color: var(--gold);
+        font-weight: normal;
+        font-size: 17px;
+        margin-bottom: 18px;
+      }
+
+      .footer-column a {
+        display: block;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        margin-bottom: 11px;
+        color: #d7c8ce;
+      }
+
+      .footer-column a:hover {
+        color: var(--gold);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        padding-top: 22px;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        color: #a998a0;
+      }
+
+      /* =========================
+           RESPONSIVE
+        ========================= */
+
+      @media (max-width: 1250px) {
+        .desktop-nav {
+          gap: 10px;
+        }
+
+        .nav-link {
+          font-size: 8px;
+          letter-spacing: 0.8px;
+        }
+
+        .navbar .nav-cta {
+          padding: 13px 12px;
+          font-size: 8px;
+        }
+
+        .navbar .nav-container {
+          padding-left: 2%;
+          padding-right: 2%;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .desktop-nav,
+        .navbar .nav-cta {
+          display: none;
+        }
+
+        .menu-button {
+          display: block;
+        }
+
+        .navbar .nav-container {
+          padding: 15px 6%;
+        }
+
+        .intro-grid {
+          grid-template-columns: 1fr;
+          gap: 45px;
+        }
+
+        .mandate-grid,
+        .contact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .relationship-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 650px) {
+        .navbar .nav-container {
+          min-height: 72px;
+        }
+
+        .nav-brand img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .brand-title {
+          font-size: 20px;
+        }
+
+        .brand-subtitle {
+          font-size: 6px;
+          letter-spacing: 1.5px;
+        }
+
+        .hero {
+          min-height: 620px;
+          padding: 80px 6%;
+        }
+
+        .hero h1 {
+          letter-spacing: -2px;
+        }
+
+        .hero-overline {
+          font-size: 9px;
+          letter-spacing: 3px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        .hero-statement {
+          font-size: 13px;
+        }
+
+        .section {
+          padding: 75px 7%;
+        }
+
+        .mandate-grid,
+        .framework-grid,
+        .participation-panel,
+        .relationship-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .identity-panel,
+        .relationship-box,
+        .governance-panel {
+          padding: 30px;
+        }
+
+        .participation-card {
+          padding: 30px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .button {
+          width: 100%;
+          max-width: 280px;
+        }
+
+        #mobileMenu {
+          justify-content: flex-start;
+          gap: 12px;
+          padding-top: 95px;
+        }
+
+        #mobileMenu > a {
+          font-size: 11px;
+        }
+      }
+      .cyprus-logo-frame {
+        width: 90%;
+        max-width: 750px;
+        margin: 35px auto;
+        background: #ffffff;
+        border: 2px solid #b89a58;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .cyprus-logo-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      @media (max-width: 600px) {
+        .cyprus-logo-frame {
+          width: 95%;
+          margin: 25px auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+         GSC MAIN NAVIGATION
+    ========================= -->
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+          <img src="logo.png" alt="GSC Logo" />
+
+          <div>
+            <div class="brand-title">GSC.</div>
+            <div class="brand-subtitle">GLOBAL SCHOLARS CHAMPIONSHIP</div>
+          </div>
+        </a>
+
+        <div class="desktop-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="corestudio.html" class="nav-link">CoreStudio</a>
+          <a href="divisions.html" class="nav-link">Divisions</a>
+          <a href="index.html#ecosystem" class="nav-link">Ecosystem</a>
+          <a href="gsc.html#roadmap" class="nav-link">Rounds</a>
+          <a href="interacore.html" class="nav-link">InteraCore</a>
+          <a href="cyprus.html" class="nav-link active">Cyprus</a>
+          <a href="gsc.html" class="nav-link">GSC</a>
+          <a href="team.html" class="nav-link">Team</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="terms.html" class="nav-link">Terms</a>
+        </div>
+
+        <a href="student-reg.html" class="nav-cta"> Enter Championship </a>
+
+        <button
+          type="button"
+          class="menu-button"
+          onclick="toggleMenu()"
+          aria-label="Open navigation menu"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
+          MENU
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+
+    <div id="mobileMenu">
+      <button type="button" class="mobile-close" onclick="toggleMenu()">
+        CLOSE ✕
+      </button>
+
+      <a href="index.html" onclick="toggleMenu()">Home</a>
+      <a href="about.html" onclick="toggleMenu()">About</a>
+      <a href="corestudio.html" onclick="toggleMenu()">CoreStudio</a>
+      <a href="divisions.html" onclick="toggleMenu()">Divisions</a>
+      <a href="index.html#ecosystem" onclick="toggleMenu()">Ecosystem</a>
+      <a href="gsc.html#roadmap" onclick="toggleMenu()">Six Rounds</a>
+      <a href="interacore.html" onclick="toggleMenu()">InteraCore</a>
+      <a href="cyprus.html" onclick="toggleMenu()">Cyprus</a>
+      <a href="gsc.html" onclick="toggleMenu()">Global Scholars Championship</a>
+      <a href="team.html" onclick="toggleMenu()">Team</a>
+      <a href="contact.html" onclick="toggleMenu()">Contact</a>
+      <a href="terms.html" onclick="toggleMenu()">Terms & Conditions</a>
+
+      <a href="student-reg.html" class="mobile-student" onclick="toggleMenu()">
+        Scholar Registration
+      </a>
+
+      <a href="school-reg.html" class="mobile-school" onclick="toggleMenu()">
+        Institution Registration
+      </a>
+    </div>
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <p class="hero-overline">GSC & CO. — Inter-Coaching Centre Council</p>
+
+          <div
+            style="
+              width: 240px;
+              margin: 20px auto;
+              background-color: #ffffff;
+              padding: 14px;
+              border-radius: 8px;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            "
+          >
+            <img
+              src="cyprusLOGO.png
+              "
+              alt="Cyprus Logo"
+              style="width: 100%; height: auto; display: block"
+            />
+          </div>
+
+          <p class="hero-description">
+            A dedicated governing council for inter-coaching-centre academic
+            competitions, syllabus standards and institutional benchmarking.
+          </p>
+
+          <div class="hero-divider"></div>
+
+          <div class="hero-statement">
+            Advancing academic standards and meaningful competition across
+            coaching-centre institutions.
+          </div>
+
+          <div class="hero-actions">
+            <a href="#introduction" class="button button-primary">
+              Discover CYPRUS
+            </a>
+
+            <a href="contact.html" class="button button-outline">
+              Contact GSC & CO.
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             INTRODUCTION
+        ========================= -->
+
+      <section class="section introduction" id="introduction">
+        <div class="section-inner intro-grid">
+          <div class="intro-copy">
+            <p class="section-tag">01 / Council Introduction</p>
+
+            <h2 class="section-title">
+              A Council Dedicated to Coaching-Centre Excellence.
+            </h2>
+
+            <p class="section-text">
+              CYPRUS is the InteraCore Centres & Educational Competition Council
+              within the GSC & CO. organisational ecosystem.
+            </p>
+
+            <p class="section-text">
+              It is dedicated exclusively to inter-coaching-centre academic
+              competitions, syllabus standards and institutional benchmarking.
+            </p>
+
+            <p class="section-text">
+              Through its council identity, CYPRUS establishes a separate
+              institutional framework for academic engagement and comparison
+              between coaching centres.
+            </p>
+          </div>
+
+          <div class="identity-panel">
+            <p class="panel-label">Official Council Identity</p>
+
+            <h3>InteraCore Centres & Educational Competition Council.</h3>
+
+            <p>
+              CYPRUS operates as the inter-coaching-centre council of GSC & CO.,
+              with its official communication identity represented by
+              @cypruscouncil.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             COUNCIL MANDATE
+        ========================= -->
+
+      <section class="section mandate">
+        <div class="section-inner">
+          <div class="center-heading">
+            <p class="section-tag">02 / Official Mandate</p>
+
+            <h2 class="section-title">The Three Pillars of CYPRUS.</h2>
+
+            <p class="section-text">
+              The council's mandate is centred on inter-coaching-centre
+              competition, academic standards and institutional benchmarking.
+            </p>
+          </div>
+
+          <div class="mandate-grid">
+            <article class="mandate-card">
+              <div class="mandate-number">01</div>
+
+              <h3>Inter-Coaching-Centre Competitions</h3>
+
+              <p>
+                Dedicated academic competition between coaching centres,
+                providing a structured setting for participation and
+                institutional engagement.
+              </p>
+            </article>
+
+            <article class="mandate-card">
+              <div class="mandate-number">02</div>
+
+              <h3>Syllabus Standards</h3>
+
+              <p>
+                A council mandate focused on syllabus standards and academic
+                alignment across the coaching-centre ecosystem.
+              </p>
+            </article>
+
+            <article class="mandate-card">
+              <div class="mandate-number">03</div>
+
+              <h3>Institutional Benchmarking</h3>
+
+              <p>
+                Supporting institutional benchmarking between coaching centres
+                through the council's academic framework.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             FRAMEWORK
+        ========================= -->
+
+      <section class="section framework">
+        <div class="section-inner">
+          <p class="section-tag">03 / Council Framework</p>
+
+          <h2 class="section-title">A Structured Academic Ecosystem.</h2>
+
+          <p class="section-text">
+            CYPRUS is designed around the academic and institutional
+            requirements of coaching-centre participation.
+          </p>
+
+          <div class="framework-grid">
+            <div class="framework-item">
+              <h3>Academic Alignment</h3>
+
+              <p>
+                Connecting participation with the academic batches and learning
+                structures of coaching centres.
+              </p>
+            </div>
+
+            <div class="framework-item">
+              <h3>Syllabus Standards</h3>
+
+              <p>
+                Supporting the council's responsibility for syllabus standards
+                within the inter-coaching-centre ecosystem.
+              </p>
+            </div>
+
+            <div class="framework-item">
+              <h3>Institutional Benchmarking</h3>
+
+              <p>
+                Establishing an institutional comparison framework for
+                participating coaching centres.
+              </p>
+            </div>
+
+            <div class="framework-item">
+              <h3>Academic Competition</h3>
+
+              <p>
+                Providing a dedicated council framework for
+                inter-coaching-centre academic competitions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             PARTICIPATION
+        ========================= -->
+
+      <section class="section participation">
+        <div class="section-inner">
+          <div class="center-heading">
+            <p class="section-tag">04 / Participation Framework</p>
+
+            <h2 class="section-title">Connecting Coaching Centres.</h2>
+
+            <p class="section-text">
+              The 2027 compendium aligns the InteraCore and CYPRUS ecosystem
+              with school and coaching academic batches across Classes VI–XII.
+            </p>
+          </div>
+
+          <div class="participation-panel">
+            <article class="participation-card">
+              <p class="card-label">Academic Alignment</p>
+
+              <h3>Classes VI–XII</h3>
+
+              <p>
+                The compendium identifies Classes VI–XII as the academic grade
+                range for the InteraCore / CYPRUS ecosystem, aligned to school
+                and coaching academic batches.
+              </p>
+
+              <ul>
+                <li>Academic batches: Classes VI–XII</li>
+                <li>Coaching-centre institutional context</li>
+                <li>Inter-coaching-centre council framework</li>
+              </ul>
+            </article>
+
+            <article class="participation-card">
+              <p class="card-label">2027 Cycle</p>
+
+              <h3>Scheduled Alongside the 2027 Cycle</h3>
+
+              <p>
+                The compendium places the InteraCore and CYPRUS ecosystem ahead
+                of and alongside the main 2027 championship cycle.
+              </p>
+
+              <ul>
+                <li>Planned around the 2027 cycle</li>
+                <li>Separate inter-coaching-centre benchmarks</li>
+                <li>Operational details subject to official confirmation</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             RELATIONSHIP WITH GSC
+        ========================= -->
+
+      <section class="section relationship">
+        <div class="section-inner">
+          <p class="section-tag">05 / Council Architecture</p>
+
+          <h2 class="section-title">CYPRUS Within GSC & CO.</h2>
+
+          <p class="section-text">
+            GSC & CO. operates a wider academic and leadership ecosystem with
+            separate councils serving distinct institutional purposes.
+          </p>
+
+          <div class="relationship-box">
+            <h3>Two Distinct Councils. Two Different Institutional Roles.</h3>
+
+            <p>
+              InteraCore and CYPRUS are separate parts of the GSC & CO.
+              ecosystem. InteraCore is the inter-school qualifier council, while
+              CYPRUS is dedicated to inter-coaching-centre academic
+              competitions, syllabus standards and institutional benchmarking.
+            </p>
+
+            <div class="relationship-grid">
+              <div class="relationship-item">
+                <h4>InteraCore</h4>
+
+                <p>
+                  The inter-school qualification layer that identifies
+                  high-potential students within participating schools for
+                  progression towards the main Global Scholars Championship.
+                </p>
+
+                <p style="margin-top: 15px">
+                  <a href="interacore.html"> Explore InteraCore → </a>
+                </p>
+              </div>
+
+              <div class="relationship-item">
+                <h4>CYPRUS</h4>
+
+                <p>
+                  The InteraCore Centres & Educational Competition Council,
+                  dedicated to inter-coaching-centre competitions, syllabus
+                  standards and institutional benchmarking.
+                </p>
+
+                <p style="margin-top: 15px">
+                  <a href="cyprus.html"> Explore CYPRUS → </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             GOVERNANCE
+        ========================= -->
+
+      <section class="section governance">
+        <div class="section-inner">
+          <p class="section-tag">06 / Institutional Governance</p>
+
+          <h2 class="section-title">
+            Part of a Unified Institutional Ecosystem.
+          </h2>
+
+          <p class="section-text">
+            CYPRUS operates within the broader governance and organisational
+            structure of GSC & CO.
+          </p>
+
+          <div class="governance-panel">
+            <h3>GSC & CO. — Parent Organisation</h3>
+
+            <p>
+              Founded in February 2026 in Kashmir, GSC & CO. is an independent,
+              student-founded academic and leadership ecosystem. It brings
+              together the flagship Global Scholars Championship, dedicated
+              councils, creative studios, publishing divisions, governance
+              systems and operational bureaus.
+            </p>
+
+            <div class="governance-note">
+              CYPRUS is the dedicated inter-coaching-centre council within this
+              organisational architecture. Its official communication handle is
+              <strong>@cypruscouncil</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             CONTACT
+        ========================= -->
+
+      <section class="section contact">
+        <div class="section-inner">
+          <div class="center-heading">
+            <p class="section-tag">07 / Official Communication</p>
+
+            <h2 class="section-title">Connect With CYPRUS.</h2>
+
+            <p class="section-text">
+              For institutional communication and enquiries, use the official
+              GSC & CO. communication channels.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <article class="contact-card">
+              <span> CYPRUS Council </span>
+
+              <h3>Instagram</h3>
+
+              <a
+                href="https://www.instagram.com/cypruscouncil/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @cypruscouncil ↗
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <span> Parent Organisation </span>
+
+              <h3>GSC & CO.</h3>
+
+              <a
+                href="https://www.instagram.com/gscandco/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @gscandco ↗
+              </a>
+            </article>
+
+            <article class="contact-card">
+              <span> General Enquiries </span>
+
+              <h3>Official Email</h3>
+
+              <a href="mailto:contact@globalscholarschampionship.com">
+                contact@globalscholarschampionship.com
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             CALL TO ACTION
+        ========================= -->
+
+      <section class="cta">
+        <p class="section-tag">GSC & CO. — 2027</p>
+
+        <h2>Advancing Academic Standards.</h2>
+
+        <p>
+          Discover the wider GSC & CO. ecosystem and explore the councils,
+          initiatives and academic programmes working towards a more connected
+          educational environment.
+        </p>
+
+        <div class="hero-actions">
+          <a href="index.html" class="button button-primary">
+            Return to Homepage
+          </a>
+
+          <a href="contact.html" class="button button-outline">
+            Contact GSC & CO.
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">GSC & CO.</div>
+
+            <p class="footer-description">
+              Global Scholars Championship™
+              <br />
+              Building Tomorrow's Scholars, Today.
+              <br /><br />
+              CYPRUS — InteraCore Centres & Educational Competition Council.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Explore</h3>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="corestudio.html">CoreStudio</a>
+            <a href="divisions.html">Divisions</a>
+            <a href="gsc.html">Global Scholars Championship</a>
+          </div>
+
+          <div class="footer-column">
+            <h3>Councils & Connect</h3>
+
+            <a href="interacore.html">InteraCore</a>
+            <a href="cyprus.html">CYPRUS</a>
+            <a href="team.html">Our Team</a>
+            <a href="contact.html">Contact</a>
+            <a href="terms.html">Terms & Conditions</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © <span id="year"></span> GSC & CO. All Rights Reserved.
+
+          <br />
+
+          CYPRUS — InteraCore Centres & Educational Competition Council.
+
+          <br />
+
+          Official Council Handle: @cypruscouncil
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById("mobileMenu");
+        const button = document.querySelector(".menu-button");
+
+        const isOpen = menu.classList.toggle("active");
+
+        document.body.style.overflow = isOpen ? "hidden" : "";
+
+        if (button) {
+          button.setAttribute("aria-expanded", isOpen);
+        }
+      }
+
+      // Close menu using Escape
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          const menu = document.getElementById("mobileMenu");
+
+          if (menu.classList.contains("active")) {
+            menu.classList.remove("active");
+            document.body.style.overflow = "";
+
+            const button = document.querySelector(".menu-button");
+
+            if (button) {
+              button.setAttribute("aria-expanded", "false");
+            }
+          }
+        }
+      });
+
+      // Automatically update copyright year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

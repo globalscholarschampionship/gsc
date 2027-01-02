@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>Our Team | GSC & CO.</title>
+
+    <style>
+      :root {
+        --burgundy: #641c32;
+        --burgundy-dark: #421020;
+        --burgundy-light: #8b354e;
+        --gold: #c5a36a;
+        --cream: #faf7f2;
+        --white: #ffffff;
+        --text: #292329;
+        --muted: #777078;
+        --border: #eadfe1;
+        --shadow: 0 12px 35px rgba(55, 20, 32, 0.09);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1160px, 90%);
+        margin: auto;
+      }
+
+      /* =========================
+   HEADER
+========================= */
+
+      header {
+        background: var(--white);
+        border-bottom: 1px solid #eee8e9;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        flex-shrink: 0;
+      }
+
+      .brand img {
+        width: 49px;
+        height: 49px;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      .brand-text strong {
+        display: block;
+        font-size: 23px;
+        line-height: 1.1;
+        color: var(--burgundy);
+        letter-spacing: 1px;
+      }
+
+      .brand-text span {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        color: #756b70;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 19px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+        font-weight: 650;
+        color: #393239;
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--burgundy-light);
+      }
+
+      .nav-cta {
+        background: var(--burgundy);
+        color: var(--white);
+        padding: 12px 17px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+        transition: 0.25s;
+      }
+
+      .nav-cta:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-2px);
+      }
+
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: transparent;
+        color: var(--burgundy);
+        font-size: 28px;
+        cursor: pointer;
+      }
+
+      /* =========================
+   MOBILE MENU
+========================= */
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: var(--burgundy-dark);
+        color: var(--white);
+        padding: 28px 8%;
+        overflow-y: auto;
+      }
+
+      .mobile-menu.active {
+        display: block;
+      }
+
+      .mobile-menu-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 35px;
+      }
+
+      .mobile-menu-top strong {
+        font-size: 25px;
+        letter-spacing: 2px;
+      }
+
+      .close-menu {
+        background: transparent;
+        border: 0;
+        color: white;
+        font-size: 34px;
+        cursor: pointer;
+      }
+
+      .mobile-links {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 17px;
+      }
+
+      .mobile-buttons {
+        display: grid;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .mobile-buttons a {
+        text-align: center;
+        padding: 13px;
+        background: var(--gold);
+        color: var(--burgundy-dark);
+        font-weight: 750;
+        border-radius: 4px;
+      }
+
+      /* =========================
+   HERO
+========================= */
+
+      .hero {
+        background:
+          radial-gradient(
+            circle at 85% 15%,
+            rgba(197, 163, 106, 0.17),
+            transparent 30%
+          ),
+          linear-gradient(
+            125deg,
+            var(--burgundy-dark),
+            var(--burgundy) 65%,
+            #783047
+          );
+        color: var(--white);
+        padding: 105px 0 100px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        right: -100px;
+        bottom: -200px;
+      }
+
+      .eyebrow {
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(42px, 6vw, 68px);
+        line-height: 1.12;
+        font-weight: 500;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 span {
+        color: var(--gold);
+      }
+
+      .hero p {
+        max-width: 650px;
+        margin: auto;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 16px;
+      }
+
+      /* =========================
+   INTRO
+========================= */
+
+      .intro {
+        padding: 80px 0 45px;
+        text-align: center;
+      }
+
+      .section-label {
+        color: var(--burgundy-light);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .section-heading {
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 500;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+
+      .section-description {
+        max-width: 700px;
+        margin: auto;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* =========================
+   TEAM SECTIONS
+========================= */
+
+      .team-section {
+        padding: 45px 0 75px;
+      }
+
+      .team-section.alt {
+        background: #f3ece9;
+      }
+
+      .section-title-row {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .section-title-row h2 {
+        font-family: Georgia, serif;
+        color: var(--burgundy-dark);
+        font-size: 34px;
+        font-weight: 500;
+      }
+
+      .section-title-row p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+        max-width: 850px;
+        margin: auto;
+      }
+
+      .team-grid.single {
+        grid-template-columns: minmax(0, 390px);
+        justify-content: center;
+      }
+
+      .team-grid.members {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 100%;
+      }
+
+      .team-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .team-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(55, 20, 32, 0.13);
+      }
+
+      .team-card-top {
+        height: 9px;
+        background: linear-gradient(90deg, var(--burgundy-dark), var(--gold));
+      }
+
+      .team-card-content {
+        padding: 30px 23px 32px;
+      }
+
+      .avatar {
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 19px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--burgundy);
+        color: var(--gold);
+        border: 5px solid #f1e8e7;
+        font-family: Georgia, serif;
+        font-size: 29px;
+        font-weight: 600;
+      }
+
+      .team-card h3 {
+        color: var(--burgundy-dark);
+        font-family: Georgia, serif;
+        font-size: 23px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .team-role {
+        display: inline-block;
+        color: var(--burgundy-light);
+        background: #f6edef;
+        border-radius: 30px;
+        padding: 6px 14px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .team-card p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .team-email {
+        display: inline-block;
+        color: var(--burgundy);
+        font-size: 12px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .team-email:hover {
+        text-decoration: underline;
+      }
+
+      /* =========================
+   OTHER TEAM MEMBERS
+========================= */
+
+      .member-card .avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 24px;
+      }
+
+      .member-card h3 {
+        font-size: 20px;
+      }
+
+      .member-card .team-card-content {
+        padding: 26px 18px 28px;
+      }
+
+      .placeholder-note {
+        font-size: 11px !important;
+        color: #9a8c91 !important;
+        font-style: italic;
+        margin-top: 8px;
+      }
+
+      /* =========================
+   CLOSING SECTION
+========================= */
+
+      .team-message {
+        padding: 75px 0;
+        text-align: center;
+        background: var(--burgundy-dark);
+        color: var(--white);
+      }
+
+      .team-message h2 {
+        font-family: Georgia, serif;
+        font-size: clamp(28px, 4vw, 39px);
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .team-message p {
+        color: rgba(255, 255, 255, 0.78);
+        max-width: 650px;
+        margin: auto;
+        font-size: 14px;
+      }
+
+      /* =========================
+   FOOTER
+========================= */
+
+      footer {
+        background: #26151c;
+        color: var(--white);
+        padding: 55px 0 22px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 45px;
+        padding-bottom: 38px;
+      }
+
+      .footer-brand {
+        font-family: Georgia, serif;
+        color: var(--gold);
+        font-size: 29px;
+        margin-bottom: 10px;
+      }
+
+      .footer-about {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 13px;
+        max-width: 330px;
+      }
+
+      .footer-column h4 {
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 17px;
+      }
+
+      .footer-column a {
+        display: block;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 13px;
+        margin-bottom: 9px;
+        transition: color 0.2s;
+      }
+
+      .footer-column a:hover {
+        color: var(--gold);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        padding-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 11px;
+      }
+
+      /* =========================
+   RESPONSIVE
+========================= */
+
+      @media (max-width: 1100px) {
+        .nav-links {
+          gap: 12px;
+        }
+
+        .nav-links a {
+          font-size: 11px;
+        }
+
+        .nav-cta {
+          display: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .team-grid.members {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .navbar {
+          min-height: 72px;
+        }
+
+        .brand img {
+          width: 43px;
+          height: 43px;
+        }
+
+        .brand-text strong {
+          font-size: 20px;
+        }
+
+        .brand-text span {
+          font-size: 8px;
+        }
+
+        .hero {
+          padding: 80px 0;
+        }
+
+        .hero p {
+          font-size: 14px;
+        }
+
+        .intro {
+          padding: 60px 0 30px;
+        }
+
+        .team-section {
+          padding: 35px 0 55px;
+        }
+
+        .team-grid,
+        .team-grid.members {
+          grid-template-columns: 1fr;
+          max-width: 390px;
+        }
+
+        .team-grid.single {
+          grid-template-columns: 1fr;
+        }
+
+        .section-title-row h2 {
+          font-size: 29px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+     HEADER
+========================= -->
+
+    <header>
+      <div class="container navbar">
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="GSC Logo" />
+          <div class="brand-text">
+            <strong>GSC.</strong>
+            <span>GLOBAL SCHOLARS CHAMPIONSHIP</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="corestudio.html">CoreStudio</a>
+          <a href="division.html">Divisions</a>
+          <a href="index.html#ecosystem">Ecosystem</a>
+          <a href="index.html#roadmap">Rounds</a>
+          <a href="interacore.html">InteraCore</a>
+          <a href="cyprus.html">Cyprus</a>
+          <a href="gsc.html">GSC</a>
+          <a href="team.html" class="active">Team</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+
+        <a href="student-reg.html" class="nav-cta"> ENTER CHAMPIONSHIP </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================
+     MOBILE NAVIGATION
+========================= -->
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-top">
+        <strong>GSC.</strong>
+        <button
+          class="close-menu"
+          id="closeMenu"
+          aria-label="Close navigation menu"
+        >
+          ×
+        </button>
+      </div>
+
+      <nav class="mobile-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="corestudio.html">CoreStudio</a>
+        <a href="division.html">Divisions</a>
+        <a href="index.html#ecosystem">Ecosystem</a>
+        <a href="index.html#roadmap">Rounds</a>
+        <a href="interacore.html">InteraCore</a>
+        <a href="cyprus.html">Cyprus</a>
+        <a href="gsc.html">GSC</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+
+      <div class="mobile-buttons">
+        <a href="student-reg.html">Student Registration</a>
+        <a href="school-reg.html">Institution Registration</a>
+      </div>
+    </div>
+
+    <!-- =========================
+     HERO
+========================= -->
+
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">The People Behind GSC & CO.</div>
+
+        <h1>Meet the <span>Team</span></h1>
+
+        <p>
+          A team brought together by a shared commitment to education,
+          collaboration, creativity and building meaningful opportunities for
+          scholars.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================
+     INTRODUCTION
+========================= -->
+
+    <section class="intro">
+      <div class="container">
+        <div class="section-label">Our People</div>
+
+        <h2 class="section-heading">The People Who Make It Happen</h2>
+
+        <p class="section-description">
+          GSC & CO. is supported by its founding leadership, management and team
+          members who contribute to the planning, coordination and delivery of
+          its initiatives.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================
+     FOUNDING LEADERSHIP
+========================= -->
+
+    <section class="team-section">
+      <div class="container">
+        <div class="section-title-row">
+          <div class="section-label">Founding Leadership</div>
+          <h2>Founder & Co-Founder</h2>
+          <p>The founding leadership of GSC & CO.</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- FOUNDER -->
+
+          <article class="team-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">AUH</div>
+
+              <h3>Ahtisham Ul Haq</h3>
+
+              <div class="team-role">Founder & Director</div>
+
+              <p>Founder of GSC & CO. and the Global Scholars Championship™.</p>
+
+              <a
+                class="team-email"
+                href="mailto:ahtisham@globalscholarschampionship.com"
+              >
+                ahtisham@globalscholarschampionship.com
+              </a>
+            </div>
+          </article>
+
+          <!-- CO-FOUNDER -->
+
+          <article class="team-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">TF</div>
+
+              <h3>Tafheem Farooq</h3>
+
+              <div class="team-role">Co-Founder</div>
+
+              <p>
+                Co-Founder of GSC & CO. and the Global Scholars Championship™.
+              </p>
+
+              <a
+                class="team-email"
+                href="mailto:tafheem@globalscholarschampionship.com"
+              >
+                tafheem@globalscholarschampionship.com
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     MANAGEMENT
+========================= -->
+
+    <section class="team-section alt">
+      <div class="container">
+        <div class="section-title-row">
+          <div class="section-label">Management</div>
+          <h2>General Management</h2>
+          <p>Coordinating the team's work and day-to-day operations.</p>
+        </div>
+
+        <div class="team-grid single">
+          <article class="team-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">GM</div>
+
+              <h3>General Manager</h3>
+
+              <div class="team-role">Management</div>
+
+              <p>
+                Responsible for supporting overall coordination, team
+                communication and operational management.
+              </p>
+
+              <p class="placeholder-note">Name to be announced</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     OTHER TEAM MEMBERS
+========================= -->
+
+    <section class="team-section">
+      <div class="container">
+        <div class="section-title-row">
+          <div class="section-label">Our Team</div>
+          <h2>Other Team Members</h2>
+          <p>
+            The people contributing across communication, coordination, media
+            and event support.
+          </p>
+        </div>
+
+        <div class="team-grid members">
+          <!-- SOCIAL MEDIA MANAGER -->
+
+          <article class="team-card member-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">SM</div>
+
+              <h3>Social Media Manager</h3>
+
+              <div class="team-role">Team Member</div>
+
+              <p>
+                Supports social media communication, content planning and
+                digital engagement.
+              </p>
+
+              <p class="placeholder-note">Name to be announced</p>
+            </div>
+          </article>
+
+          <!-- CONTACT MANAGER -->
+
+          <article class="team-card member-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">CM</div>
+
+              <h3>Contact Manager</h3>
+
+              <div class="team-role">Team Member</div>
+
+              <p>
+                Supports inquiries, communication and coordination with
+                participants.
+              </p>
+
+              <p class="placeholder-note">Name to be announced</p>
+            </div>
+          </article>
+
+          <!-- OPERATIONS TEAM -->
+
+          <article class="team-card member-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">OT</div>
+
+              <h3>Operations Team</h3>
+
+              <div class="team-role">Team Members</div>
+
+              <p>
+                Assists with operational planning, coordination and
+                implementation.
+              </p>
+
+              <p class="placeholder-note">Names to be announced</p>
+            </div>
+          </article>
+
+          <!-- CREATIVE AND DESIGN TEAM -->
+
+          <article class="team-card member-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">CD</div>
+
+              <h3>Creative & Design Team</h3>
+
+              <div class="team-role">Team Members</div>
+
+              <p>
+                Contributes to creative material, graphic design and visual
+                communication.
+              </p>
+
+              <p class="placeholder-note">Names to be announced</p>
+            </div>
+          </article>
+
+          <!-- MEDIA AND COMMUNICATIONS TEAM -->
+
+          <article class="team-card member-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">MC</div>
+
+              <h3>Media & Communications Team</h3>
+
+              <div class="team-role">Team Members</div>
+
+              <p>
+                Supports media coordination, announcements and organisational
+                communication.
+              </p>
+
+              <p class="placeholder-note">Names to be announced</p>
+            </div>
+          </article>
+
+          <!-- EVENT AND REGISTRATION TEAM -->
+
+          <article class="team-card member-card">
+            <div class="team-card-top"></div>
+
+            <div class="team-card-content">
+              <div class="avatar">ER</div>
+
+              <h3>Event & Registration Team</h3>
+
+              <div class="team-role">Team Members</div>
+
+              <p>
+                Assists with event preparation, registration coordination and
+                participant support.
+              </p>
+
+              <p class="placeholder-note">Names to be announced</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     CLOSING MESSAGE
+========================= -->
+
+    <section class="team-message">
+      <div class="container">
+        <h2>One Team. One Shared Vision.</h2>
+
+        <p>
+          Every contribution matters. Together, our team works towards creating
+          meaningful educational experiences and opportunities for scholars.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">GSC & CO.</div>
+
+            <p class="footer-about">
+              Global Scholars Championship™ — Building Tomorrow's Scholars,
+              Today. A platform dedicated to learning, collaboration and
+              opportunities for young scholars.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h4>Explore</h4>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="corestudio.html">CoreStudio</a>
+            <a href="division.html">Divisions</a>
+            <a href="gsc.html">Global Scholars Championship</a>
+            <a href="team.html">Our Team</a>
+          </div>
+
+          <div class="footer-column">
+            <h4>Get in Touch</h4>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="student-reg.html">Student Registration</a>
+            <a href="school-reg.html">Institution Registration</a>
+            <a href="terms.html">Terms & Conditions</a>
+
+            <a href="mailto:contact@globalscholarschampionship.com">
+              Email GSC & CO.
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span> © 2027 GSC & CO. All Rights Reserved. </span>
+
+          <span> Global Scholars Championship™ </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================
+     JAVASCRIPT
+========================= -->
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const closeMenu = document.getElementById("closeMenu");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function openMobileMenu() {
+        mobileMenu.classList.add("active");
+        document.body.style.overflow = "hidden";
+        menuToggle.setAttribute("aria-expanded", "true");
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("active");
+        document.body.style.overflow = "";
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      menuToggle.addEventListener("click", openMobileMenu);
+      closeMenu.addEventListener("click", closeMobileMenu);
+
+      document
+        .querySelectorAll(".mobile-links a, .mobile-buttons a")
+        .forEach((link) => {
+          link.addEventListener("click", closeMobileMenu);
+        });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeMobileMenu();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>InteraCore Registration | GSC 2027</title>
+    <title>InteraCore | Global Scholars Championship 2027</title>
+
     <meta
       name="description"
-      content="Explore InteraCore, the inter-school round of the Global Scholars Championship 2027, and register your interest."
+      content="Discover InteraCore, the official Inter-School Qualifier Council of the Global Scholars Championship 2027."
     />
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,6 +21,13 @@
     <link rel="icon" type="image/png" href="interacore-logo.png" />
 
     <style>
+      :root {
+        --burgundy: #4a0015;
+        --burgundy-light: #800020;
+        --gold: #c6a15b;
+        --ivory: #f8f5ef;
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -32,31 +40,37 @@
 
       body {
         font-family: "Inter", sans-serif;
+        background: var(--ivory);
+        color: var(--burgundy);
         overflow-x: hidden;
-        background: #ffffff;
       }
 
       .font-serif {
         font-family: "Playfair Display", serif;
       }
 
+      .gold-text {
+        color: var(--gold);
+      }
+
       .hero-bg {
         background:
           radial-gradient(
             circle at top left,
-            rgba(0, 0, 0, 0.06),
-            transparent 30%
+            rgba(198, 161, 91, 0.15),
+            transparent 35%
           ),
           radial-gradient(
             circle at bottom right,
-            rgba(0, 0, 0, 0.04),
-            transparent 30%
-          );
+            rgba(128, 0, 32, 0.4),
+            transparent 35%
+          ),
+          var(--burgundy);
       }
 
       .floating-logo {
         animation: floatLogo 5s ease-in-out infinite;
-        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.12));
+        filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2));
       }
 
       @keyframes floatLogo {
@@ -65,25 +79,25 @@
           transform: translateY(0);
         }
         50% {
-          transform: translateY(-10px);
+          transform: translateY(-9px);
         }
       }
 
       .fade-up {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
         animation: fadeUp 1s ease forwards;
       }
 
       .fade-up-delay {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
         animation: fadeUp 1s ease forwards 0.2s;
       }
 
       .fade-up-delay-2 {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
         animation: fadeUp 1s ease forwards 0.4s;
       }
 
@@ -94,25 +108,61 @@
         }
       }
 
-      input::placeholder,
-      textarea::placeholder {
-        color: #94a3b8;
-        font-style: italic;
+      .info-card {
+        background: white;
+        color: var(--burgundy);
+        border: 1px solid rgba(198, 161, 91, 0.7);
+        transition: 0.3s ease;
       }
 
-      .glass-card {
-        background: rgba(255, 255, 255, 0.75);
-        backdrop-filter: blur(14px);
-        border: 1px solid rgba(0, 0, 0, 0.08);
+      .info-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
       }
 
-      .btn-hover {
-        transition: all 0.3s ease;
+      .gold-button {
+        background: var(--gold);
+        color: var(--burgundy);
+        transition: 0.3s ease;
       }
 
-      .btn-hover:hover {
+      .gold-button:hover {
+        background: #dfc17f;
         transform: translateY(-3px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-link {
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--gold);
+      }
+
+      .section-line {
+        width: 65px;
+        height: 2px;
+        background: var(--gold);
+        margin: 22px auto;
+      }
+
+      .content-card {
+        background: white;
+        border: 1px solid #ddcba6;
+        padding: 30px;
+        transition: 0.3s ease;
+      }
+
+      .content-card:hover {
+        border-color: var(--burgundy);
+        box-shadow: 0 12px 30px rgba(74, 0, 21, 0.08);
+      }
+
+      .number {
+        color: var(--gold);
+        font-size: 35px;
+        font-weight: 900;
+        line-height: 1;
       }
 
       #mobileMenu {
@@ -132,23 +182,6 @@
         pointer-events: none;
       }
 
-      #successMessage {
-        display: none;
-      }
-
-      .form-input {
-        width: 100%;
-        border: 1px solid #d1d5db;
-        padding: 15px 16px;
-        background: white;
-        outline: none;
-        transition: border-color 0.3s ease;
-      }
-
-      .form-input:focus {
-        border-color: black;
-      }
-
       @media (max-width: 767px) {
         #mobileMenu {
           overflow-y: auto;
@@ -160,7 +193,6 @@
         *,
         *::before,
         *::after {
-          scroll-behavior: auto !important;
           animation-duration: 0.01ms !important;
           animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
@@ -169,10 +201,11 @@
     </style>
   </head>
 
-  <body class="text-black antialiased selection:bg-black selection:text-white">
-    <!-- NAVBAR -->
+  <body class="antialiased">
+    <!-- ================= NAVIGATION ================= -->
+
     <nav
-      class="flex justify-between items-center px-6 md:px-10 lg:px-16 py-5 border-b border-black bg-white/90 backdrop-blur sticky top-0 z-50"
+      class="flex justify-between items-center px-6 md:px-10 lg:px-16 py-5 border-b border-[#C6A15B] bg-[#4A0015] text-white sticky top-0 z-50"
     >
       <div class="flex items-center space-x-3 shrink-0">
         <a href="index.html">
@@ -191,7 +224,7 @@
           </span>
 
           <span
-            class="text-[8px] md:text-[10px] font-light text-slate-500 tracking-[0.2em] uppercase"
+            class="text-[8px] md:text-[10px] font-light text-[#C6A15B] tracking-[0.2em] uppercase"
           >
             Global Scholars Championship
           </span>
@@ -199,69 +232,70 @@
       </div>
 
       <!-- DESKTOP MENU -->
+
       <div
-        class="hidden md:flex flex-wrap items-center justify-end gap-x-4 lg:gap-x-5 gap-y-3 uppercase text-[9px] lg:text-[10px] tracking-[0.15em] lg:tracking-[0.2em] font-bold"
+        class="hidden md:flex flex-wrap items-center justify-end gap-x-4 lg:gap-x-5 gap-y-3 uppercase text-[9px] lg:text-[10px] tracking-[0.15em] font-bold"
       >
-        <a href="index.html" class="hover:text-slate-400 transition">Home</a>
-        <a href="gsc.html" class="hover:text-slate-400 transition">GSC</a>
-        <a href="interacore.html" class="underline underline-offset-8"
-          >InteraCore</a
-        >
-        <a href="about.html" class="hover:text-slate-400 transition">About</a>
-        <a href="corestudio.html" class="hover:text-slate-400 transition"
-          >CoreStudio</a
-        >
-        <a href="divisions.html" class="hover:text-slate-400 transition"
-          >Divisions</a
-        >
-        <a href="cyprus.html" class="hover:text-slate-400 transition">Cyprus</a>
-        <a href="team.html" class="hover:text-slate-400 transition">Team</a>
-        <a href="contact.html" class="hover:text-slate-400 transition"
-          >Contact</a
-        >
-        <a href="terms.html" class="hover:text-slate-400 transition">Terms</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gsc.html" class="nav-link">GSC</a>
 
         <a
-          href="student-reg.html"
-          class="bg-black text-white px-4 py-3 hover:bg-slate-700 transition"
+          href="interacore.html"
+          class="text-[#C6A15B] underline underline-offset-8"
         >
+          InteraCore
+        </a>
+
+        <a href="about.html" class="nav-link">About</a>
+        <a href="corestudio.html" class="nav-link">CoreStudio</a>
+        <a href="divisions.html" class="nav-link">Divisions</a>
+        <a href="cyprus.html" class="nav-link">Cyprus</a>
+        <a href="team.html" class="nav-link">Team</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+
+        <a href="student-reg.html" class="gold-button px-4 py-3 font-black">
           Register
         </a>
       </div>
 
       <!-- MOBILE BUTTON -->
+
       <button
         id="menuBtn"
         type="button"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobileMenu"
-        class="md:hidden text-[10px] font-bold uppercase border border-black px-4 py-2"
+        class="md:hidden text-[10px] font-bold uppercase border border-[#C6A15B] text-[#C6A15B] px-4 py-2"
       >
         Menu
       </button>
     </nav>
 
-    <!-- MOBILE MENU -->
+    <!-- ================= MOBILE MENU ================= -->
+
     <div
       id="mobileMenu"
-      class="fixed inset-0 bg-white z-[100] menu-hide flex flex-col items-center justify-center gap-7 uppercase tracking-[0.25em] text-sm font-medium"
+      class="fixed inset-0 bg-[#4A0015] text-white z-[100] menu-hide flex flex-col items-center justify-center gap-7 uppercase tracking-[0.2em] text-sm font-medium"
       aria-hidden="true"
     >
       <button
         id="closeBtn"
         type="button"
         aria-label="Close navigation menu"
-        class="absolute top-7 right-6 text-[10px] font-bold border border-black px-4 py-2"
+        class="absolute top-7 right-6 text-[10px] font-bold border border-[#C6A15B] text-[#C6A15B] px-4 py-2"
       >
         [ Close ]
       </button>
 
       <a href="index.html">Home</a>
       <a href="gsc.html">Global Scholars Championship</a>
-      <a href="interacore.html" class="font-black underline underline-offset-8"
-        >InteraCore</a
-      >
+
+      <a href="interacore.html" class="text-[#C6A15B] font-black">
+        InteraCore
+      </a>
+
       <a href="about.html">About</a>
       <a href="corestudio.html">CoreStudio</a>
       <a href="divisions.html">Divisions</a>
@@ -270,129 +304,512 @@
       <a href="contact.html">Contact</a>
       <a href="terms.html">Terms & Conditions</a>
 
-      <div class="w-16 border-t border-slate-300 my-2"></div>
+      <div class="w-16 border-t border-[#C6A15B] my-2"></div>
 
       <a href="student-reg.html">Student Registration</a>
       <a href="school-reg.html">Institution Registration</a>
     </div>
 
-    <!-- HERO -->
+    <!-- ================= HERO ================= -->
+
     <header
-      class="hero-bg py-24 px-6 md:px-16 border-b border-black overflow-hidden"
+      class="hero-bg text-white py-24 md:py-32 px-6 md:px-16 border-b border-[#C6A15B] overflow-hidden"
     >
       <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
         <div>
           <p
-            class="uppercase tracking-[0.5em] text-[10px] font-bold text-slate-500 mb-6 fade-up"
+            class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#C6A15B] mb-6 fade-up"
           >
             Global Scholars Championship 2027
           </p>
 
           <h1
-            class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-8 fade-up-delay"
+            class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-8 gold-text fade-up-delay"
           >
             InteraCore
           </h1>
 
           <p
-            class="font-serif italic text-2xl md:text-3xl text-slate-600 mb-10 fade-up-delay-2"
+            class="font-serif italic text-2xl md:text-3xl text-[#F8F5EF] mb-8 fade-up-delay-2"
           >
-            The Inter-School Round
+            The Inter-School Qualifier Council
+          </p>
+
+          <p
+            class="text-sm md:text-base leading-relaxed text-white/75 mb-10 max-w-lg"
+          >
+            Identifying potential, encouraging intellectual excellence, and
+            creating a pathway for outstanding scholars to advance within the
+            Global Scholars Championship ecosystem.
           </p>
 
           <a
-            href="#register"
-            class="inline-block bg-black text-white px-10 py-5 uppercase tracking-[0.3em] text-[10px] font-bold btn-hover"
+            href="#about-interacore"
+            class="inline-block gold-button px-10 py-5 uppercase tracking-[0.25em] text-[10px] font-black"
           >
-            Register Now
+            Discover InteraCore
           </a>
         </div>
 
-        <div class="flex justify-center">
-          <img
-            src="interacore-logo.png"
-            alt="InteraCore Logo"
-            class="w-[320px] md:w-[520px] floating-logo"
-          />
+        <div class="flex justify-center items-center">
+          <div
+            class="bg-white p-5 md:p-7 rounded-xl border-2 border-[#C6A15B] shadow-2xl"
+          >
+            <img
+              src="interacore-logo.png"
+              alt="InteraCore Official Logo"
+              class="w-[240px] md:w-[340px] h-auto floating-logo"
+            />
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- INFO SECTION -->
+    <!-- ================= QUICK OVERVIEW ================= -->
+
     <section
-      class="py-20 px-6 md:px-16 border-b border-black bg-black text-white"
+      class="py-16 px-6 md:px-16 bg-[#4A0015] text-white border-b border-[#C6A15B]"
     >
-      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 text-center">
-        <div class="glass-card rounded-3xl p-10 text-black">
-          <h3 class="text-3xl font-black mb-4">INTER-SCHOOL</h3>
-          <p class="uppercase tracking-[0.3em] text-xs font-bold">
-            Competition Round
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+        <div class="info-card rounded-xl p-9">
+          <p class="text-[#C6A15B] text-xs font-bold tracking-[0.3em] mb-5">
+            CLASSIFICATION
+          </p>
+
+          <h3 class="text-2xl font-black mb-3">INTER-SCHOOL</h3>
+
+          <p class="uppercase tracking-[0.15em] text-xs font-bold">
+            Qualifier Council
           </p>
         </div>
 
-        <div class="glass-card rounded-3xl p-10 text-black">
-          <h3 class="text-4xl font-black mb-4">1</h3>
-          <p class="uppercase tracking-[0.3em] text-xs font-bold">
-            Final Scholar 
+        <div class="info-card rounded-xl p-9">
+          <p class="text-[#C6A15B] text-xs font-bold tracking-[0.3em] mb-5">
+            PRIMARY PURPOSE
+          </p>
+
+          <h3 class="text-2xl font-black mb-3">IDENTIFY</h3>
+
+          <p class="uppercase tracking-[0.15em] text-xs font-bold">
+            High-Potential Scholars
           </p>
         </div>
 
-        <div class="glass-card rounded-3xl p-10 text-black">
-          <h3 class="text-4xl font-black mb-4">2027</h3>
-          <p class="uppercase tracking-[0.3em] text-xs font-bold">
-            Championship Edition
+        <div class="info-card rounded-xl p-9">
+          <p class="text-[#C6A15B] text-xs font-bold tracking-[0.3em] mb-5">
+            CHAMPIONSHIP
+          </p>
+
+          <h3 class="text-4xl font-black mb-3">2027</h3>
+
+          <p class="uppercase tracking-[0.15em] text-xs font-bold">
+            GSC Edition
           </p>
         </div>
       </div>
     </section>
 
-    <!-- REGISTRATION FORM -->
-    <section id="register" class="py-24 px-6 md:px-16 bg-white">
-      <div class="max-w-4xl mx-auto">
-        <div class="mb-16 text-center">
+    <!-- ================= ABOUT INTERACORE ================= -->
+
+    <section id="about-interacore" class="py-24 px-6 md:px-16 bg-[#F8F5EF]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
           <p
-            class="uppercase tracking-[0.4em] text-[10px] font-bold text-slate-400 mb-5"
+            class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#A47E3E] mb-5"
           >
-            InteraCore · GSC 2027
+            Understanding the Council
           </p>
 
-        
+          <h2 class="font-serif text-4xl md:text-6xl text-[#4A0015]">
+            What is InteraCore?
+          </h2>
 
-    <!-- FOOTER -->
-    <footer class="py-12 px-6 border-t border-black bg-slate-50">
+          <div class="section-line"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center">
+          <p class="text-base md:text-lg leading-loose text-[#59433E] mb-7">
+            InteraCore is the official Inter-School Qualifier Council operating
+            within the GSC & CO. ecosystem. It serves as a dedicated
+            qualification layer designed to identify and recognize
+            high-potential students within participating schools.
+          </p>
+
+          <p class="text-base md:text-lg leading-loose text-[#59433E] mb-7">
+            Through its inter-school academic and competitive initiatives,
+            InteraCore supports the development of scholars who demonstrate
+            intellectual ability, analytical thinking, communication,
+            collaboration, and leadership potential.
+          </p>
+
+          <p class="text-base md:text-lg leading-loose text-[#59433E]">
+            Its broader purpose is to establish a meaningful pathway through
+            which outstanding qualifiers can progress towards the flagship
+            Global Scholars Championship 2027.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROLE OF INTERACORE ================= -->
+
+    <section class="py-24 px-6 md:px-16 bg-[#4A0015] text-white">
       <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#C6A15B] mb-5"
+          >
+            Council & Responsibilities
+          </p>
+
+          <h2 class="font-serif text-4xl md:text-5xl">
+            The Role of InteraCore
+          </h2>
+
+          <div class="section-line"></div>
+
+          <p class="text-white/65 text-sm max-w-2xl mx-auto leading-relaxed">
+            An important qualification layer connecting participating schools
+            with the wider GSC championship structure.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="content-card rounded-xl">
+            <span class="number">01</span>
+
+            <h3 class="text-xl font-black mt-5 mb-4 uppercase">
+              Scholar Identification
+            </h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Identifying students with strong academic potential, intellectual
+              curiosity, analytical ability, and the capacity to excel in
+              competitive academic environments.
+            </p>
+          </div>
+
+          <div class="content-card rounded-xl">
+            <span class="number">02</span>
+
+            <h3 class="text-xl font-black mt-5 mb-4 uppercase">
+              School-Level Qualification
+            </h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Providing a structured qualification pathway through participating
+              schools, helping identify scholars who demonstrate the qualities
+              required for further advancement.
+            </p>
+          </div>
+
+          <div class="content-card rounded-xl">
+            <span class="number">03</span>
+
+            <h3 class="text-xl font-black mt-5 mb-4 uppercase">
+              Academic Excellence
+            </h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Encouraging students to move beyond memorization and develop
+              reasoning, clarity of thought, communication, and meaningful
+              academic understanding.
+            </p>
+          </div>
+
+          <div class="content-card rounded-xl">
+            <span class="number">04</span>
+
+            <h3 class="text-xl font-black mt-5 mb-4 uppercase">
+              Championship Progression
+            </h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Creating the qualification pathway through which top InteraCore
+              qualifiers can advance to the Grand Finale of the Global Scholars
+              Championship.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPETENCIES ================= -->
+
+    <section class="py-24 px-6 md:px-16 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#A47E3E] mb-5"
+          >
+            Beyond Traditional Learning
+          </p>
+
+          <h2 class="font-serif text-4xl md:text-5xl text-[#4A0015]">
+            What InteraCore Encourages
+          </h2>
+
+          <div class="section-line"></div>
+
+          <p class="text-sm text-[#715A50] max-w-2xl mx-auto leading-relaxed">
+            The GSC philosophy values well-rounded scholarship: the ability to
+            think, communicate, collaborate, and make informed decisions.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div class="content-card">
+            <p class="text-[#C6A15B] text-3xl mb-5">01</p>
+
+            <h3 class="font-black text-lg mb-3 uppercase">Critical Thinking</h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Developing the ability to examine information, interpret
+              situations, and arrive at reasoned conclusions.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <p class="text-[#C6A15B] text-3xl mb-5">02</p>
+
+            <h3 class="font-black text-lg mb-3 uppercase">Communication</h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Building confidence in expressing ideas, presenting arguments, and
+              communicating with clarity.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <p class="text-[#C6A15B] text-3xl mb-5">03</p>
+
+            <h3 class="font-black text-lg mb-3 uppercase">Collaboration</h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Encouraging teamwork, collective reasoning, cooperation, and
+              mutual respect.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <p class="text-[#C6A15B] text-3xl mb-5">04</p>
+
+            <h3 class="font-black text-lg mb-3 uppercase">
+              Strategic Thinking
+            </h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Strengthening judgment, planning, adaptability, and thoughtful
+              decision-making.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <p class="text-[#C6A15B] text-3xl mb-5">05</p>
+
+            <h3 class="font-black text-lg mb-3 uppercase">Leadership</h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Promoting responsibility, confidence, integrity, and the ability
+              to lead constructively.
+            </p>
+          </div>
+
+          <div class="content-card">
+            <p class="text-[#C6A15B] text-3xl mb-5">06</p>
+
+            <h3 class="font-black text-lg mb-3 uppercase">
+              Academic Excellence
+            </h3>
+
+            <p class="text-sm text-[#715A50] leading-relaxed">
+              Supporting intellectual curiosity, subject knowledge, accuracy,
+              and a commitment to continuous learning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUALIFICATION PATHWAY ================= -->
+
+    <section class="py-24 px-6 md:px-16 bg-[#4A0015] text-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#C6A15B] mb-5"
+          >
+            The Scholar's Journey
+          </p>
+
+          <h2 class="font-serif text-4xl md:text-5xl">
+            The Qualification Pathway
+          </h2>
+
+          <div class="section-line"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div class="border border-[#C6A15B]/60 p-8">
+              <p class="text-[#C6A15B] text-4xl font-black mb-5">01</p>
+
+              <h3 class="font-black text-lg uppercase mb-4">
+                Participating Schools
+              </h3>
+
+              <p class="text-sm text-white/65 leading-relaxed">
+                Students participate through the InteraCore qualification
+                structure within participating schools.
+              </p>
+            </div>
+
+            <div class="border border-[#C6A15B]/60 p-8">
+              <p class="text-[#C6A15B] text-4xl font-black mb-5">02</p>
+
+              <h3 class="font-black text-lg uppercase mb-4">
+                Scholar Identification
+              </h3>
+
+              <p class="text-sm text-white/65 leading-relaxed">
+                High-potential scholars are identified through the qualification
+                process.
+              </p>
+            </div>
+
+            <div class="border border-[#C6A15B]/60 p-8">
+              <p class="text-[#C6A15B] text-4xl font-black mb-5">03</p>
+
+              <h3 class="font-black text-lg uppercase mb-4">Grand Finale</h3>
+
+              <p class="text-sm text-white/65 leading-relaxed">
+                Top qualifiers advance towards the Grand Finale at the GSC host
+                school.
+              </p>
+            </div>
+          </div>
+
+          <div class="text-center mt-14">
+            <p class="font-serif italic text-xl md:text-2xl text-[#C6A15B]">
+              From school-level qualification to the championship stage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GSC CONNECTION ================= -->
+
+    <section class="py-24 px-6 md:px-16 bg-[#F8F5EF]">
+      <div class="max-w-5xl mx-auto text-center">
+        <p
+          class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#A47E3E] mb-5"
+        >
+          Part of a Greater Vision
+        </p>
+
+        <h2 class="font-serif text-4xl md:text-6xl text-[#4A0015] mb-8">
+          Connected to GSC 2027
+        </h2>
+
+        <div class="section-line"></div>
+
+        <p
+          class="text-sm md:text-base leading-loose text-[#715A50] max-w-3xl mx-auto mb-10"
+        >
+          InteraCore operates within the broader GSC & CO. organizational
+          ecosystem. Its qualification role contributes to the vision of the
+          Global Scholars Championship: creating an environment where students
+          can demonstrate intellectual ability, collaboration, leadership, and
+          excellence beyond conventional academic examinations.
+        </p>
+
+        <a
+          href="gsc.html"
+          class="inline-block bg-[#4A0015] text-white px-10 py-5 uppercase tracking-[0.25em] text-[10px] font-bold hover:bg-[#800020] transition"
+        >
+          Explore GSC 2027
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT CTA ================= -->
+
+    <section
+      class="py-20 px-6 md:px-16 bg-[#800020] text-white border-t border-[#C6A15B]"
+    >
+      <div class="max-w-4xl mx-auto text-center">
+        <p
+          class="uppercase tracking-[0.4em] text-[10px] font-bold text-[#C6A15B] mb-6"
+        >
+          GSC & CO. · InteraCore
+        </p>
+
+        <h2 class="font-serif text-4xl md:text-5xl mb-7">
+          Be Part of the Journey.
+        </h2>
+
+        <p
+          class="text-sm md:text-base text-white/75 leading-relaxed max-w-2xl mx-auto mb-10"
+        >
+          For information regarding InteraCore, participating schools, and the
+          Global Scholars Championship qualification pathway, connect with the
+          official GSC & CO. team.
+        </p>
+
+        <a
+          href="contact.html"
+          class="inline-block gold-button px-10 py-5 uppercase tracking-[0.25em] text-[10px] font-black"
+        >
+          Contact GSC & CO.
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer
+      class="py-14 px-6 bg-[#4A0015] text-white border-t border-[#C6A15B]"
+    >
+      <div class="max-w-6xl mx-auto text-center">
         <img
           src="interacore-logo.png"
-          class="w-24 mx-auto mb-6 opacity-80"
+          class="w-20 mx-auto mb-6 opacity-90"
           alt="InteraCore Logo"
         />
 
+        <p class="text-[#C6A15B] text-xs tracking-[0.4em] font-bold mb-8">
+          GLOBAL SCHOLARS CHAMPIONSHIP 2027
+        </p>
+
         <div
-          class="flex flex-wrap justify-center gap-x-7 gap-y-4 mb-8 text-[10px] uppercase tracking-[0.2em] font-bold"
+          class="flex flex-wrap justify-center gap-x-7 gap-y-4 mb-9 text-[10px] uppercase tracking-[0.2em] font-bold"
         >
-          <a href="index.html" class="hover:text-slate-400">Home</a>
-          <a href="gsc.html" class="hover:text-slate-400">GSC</a>
-          <a href="interacore.html" class="hover:text-slate-400">InteraCore</a>
-          <a href="about.html" class="hover:text-slate-400">About</a>
-          <a href="corestudio.html" class="hover:text-slate-400">CoreStudio</a>
-          <a href="divisions.html" class="hover:text-slate-400">Divisions</a>
-          <a href="cyprus.html" class="hover:text-slate-400">Cyprus</a>
-          <a href="team.html" class="hover:text-slate-400">Team</a>
-          <a href="contact.html" class="hover:text-slate-400">Contact</a>
-          <a href="terms.html" class="hover:text-slate-400">Terms</a>
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="gsc.html" class="nav-link">GSC</a>
+          <a href="interacore.html" class="text-[#C6A15B]">InteraCore</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="corestudio.html" class="nav-link">CoreStudio</a>
+          <a href="divisions.html" class="nav-link">Divisions</a>
+          <a href="cyprus.html" class="nav-link">Cyprus</a>
+          <a href="team.html" class="nav-link">Team</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="terms.html" class="nav-link">Terms</a>
         </div>
 
+        <div class="w-20 h-px bg-[#C6A15B] mx-auto mb-7"></div>
+
         <p
-          class="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-500 text-center"
+          class="text-[10px] uppercase tracking-[0.2em] font-bold text-white/60"
         >
           © 2027 Global Scholars Championship. All Rights Reserved.
         </p>
       </div>
     </footer>
 
-    <!-- SCRIPTS -->
+    <!-- ================= MOBILE MENU SCRIPT ================= -->
+
     <script>
-      // MOBILE MENU
       const mobileMenu = document.getElementById("mobileMenu");
       const menuBtn = document.getElementById("menuBtn");
       const closeBtn = document.getElementById("closeBtn");
@@ -400,20 +817,27 @@
       function openMenu() {
         mobileMenu.classList.remove("menu-hide");
         mobileMenu.classList.add("menu-show");
+
         mobileMenu.setAttribute("aria-hidden", "false");
+
         menuBtn.setAttribute("aria-expanded", "true");
+
         document.body.style.overflow = "hidden";
       }
 
       function closeMenu() {
         mobileMenu.classList.remove("menu-show");
         mobileMenu.classList.add("menu-hide");
+
         mobileMenu.setAttribute("aria-hidden", "true");
+
         menuBtn.setAttribute("aria-expanded", "false");
+
         document.body.style.overflow = "";
       }
 
       menuBtn.addEventListener("click", openMenu);
+
       closeBtn.addEventListener("click", closeMenu);
 
       document.querySelectorAll("#mobileMenu a").forEach((link) => {
@@ -421,54 +845,10 @@
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeMenu();
+        if (event.key === "Escape") {
+          closeMenu();
+        }
       });
-
-      // REGISTRATION FORM
-      const form = document.getElementById("registrationForm");
-      const submitBtn = document.getElementById("submitBtn");
-      const successMessage = document.getElementById("successMessage");
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        if (!form.reportValidity()) return;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Checking...";
-
-        successMessage.style.display = "block";
-
-        successMessage.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Registration";
-
-        form.reset();
-      });
-
-      // BACKGROUND MUSIC
-      const music = document.getElementById("bgMusic");
-
-      if (music) {
-        music.volume = 0.5;
-
-        document.addEventListener(
-          "click",
-          () => {
-            music.play().catch(() => {});
-          },
-          { once: true },
-        );
-      }
     </script>
-
-    <!-- BACKGROUND MUSIC -->
-    <audio id="bgMusic" autoplay loop>
-      <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
-    </audio>
   </body>
 </html>

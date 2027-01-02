@@ -3,223 +3,397 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Check Registration Status | GSC 2027</title>
+
     <meta
       name="description"
-      content="Check your Global Scholars Championship registration status."
+      content="Check your Global Scholars Championship 2027 registration status."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
 
     <style>
+      :root {
+        --burgundy: #4a0015;
+        --burgundy-light: #800020;
+        --gold: #c6a15b;
+        --gold-light: #e2c98f;
+        --ivory: #f8f5ef;
+        --white: #ffffff;
+        --text: #30272a;
+        --muted: #777075;
+        --border: #e8dfd3;
+      }
+
       * {
         box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
-        margin: 0;
         min-height: 100vh;
-        background: #080808;
-        color: #f5f5f5;
-        font-family: "DM Sans", sans-serif;
         display: flex;
         flex-direction: column;
+        background: var(--ivory);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
       }
 
+      /* HEADER */
+
       header {
-        padding: 24px 7%;
-        border-bottom: 1px solid #292929;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        min-height: 86px;
+        padding: 12px 7%;
+        background: var(--burgundy);
+        border-bottom: 2px solid var(--gold);
         display: flex;
-        justify-content: space-between;
         align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+
+      .logo-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
       }
 
       .logo {
-        color: #d6b66b;
-        font-family: "Playfair Display", serif;
-        font-size: 23px;
-        font-weight: 700;
-        text-decoration: none;
+        width: 145px;
+        max-height: 58px;
+        object-fit: contain;
+        display: block;
       }
 
-      header a:last-child {
-        color: #ddd;
-        text-decoration: none;
-        font-size: 13px;
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
       }
+
+      nav a {
+        color: #f8f3eb;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: color 0.25s ease;
+      }
+
+      nav a:hover {
+        color: var(--gold-light);
+      }
+
+      .nav-cta {
+        padding: 11px 19px;
+        border: 1px solid var(--gold);
+        color: var(--gold-light);
+        border-radius: 3px;
+      }
+
+      .nav-cta:hover {
+        background: var(--gold);
+        color: var(--burgundy);
+      }
+
+      /* MAIN */
 
       main {
-        width: min(92%, 540px);
+        width: min(92%, 570px);
         margin: 75px auto;
         flex: 1;
       }
 
       .eyebrow {
-        color: #d6b66b;
+        color: var(--burgundy-light);
         text-transform: uppercase;
         letter-spacing: 3px;
         font-size: 11px;
+        font-weight: 700;
         text-align: center;
       }
 
       h1 {
         font-family: "Playfair Display", serif;
+        color: var(--burgundy);
         text-align: center;
-        font-size: clamp(32px, 6vw, 45px);
-        margin: 12px 0;
+        font-size: clamp(34px, 6vw, 47px);
+        line-height: 1.2;
+        margin: 13px 0;
+      }
+
+      .gold-line {
+        width: 65px;
+        height: 3px;
+        background: var(--gold);
+        margin: 20px auto;
       }
 
       .intro {
-        color: #aaa;
+        color: var(--muted);
         text-align: center;
-        line-height: 1.7;
+        line-height: 1.8;
         font-size: 14px;
-        margin-bottom: 35px;
+        margin: 0 auto 35px;
+        max-width: 470px;
       }
 
+      /* STATUS PANEL */
+
       .panel {
-        border: 1px solid #333;
-        background: #111;
-        border-radius: 12px;
-        padding: 28px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--burgundy);
+        border-radius: 8px;
+        padding: 34px;
+        box-shadow: 0 12px 35px rgba(74, 0, 21, 0.07);
       }
 
       label {
         display: block;
+        color: var(--burgundy);
         font-size: 13px;
-        margin-bottom: 10px;
+        font-weight: 700;
+        margin-bottom: 11px;
       }
 
       input {
         width: 100%;
-        padding: 15px;
-        border: 1px solid #444;
-        border-radius: 6px;
-        background: #080808;
-        color: white;
-        font: inherit;
+        padding: 15px 16px;
+        border: 1px solid #d9d0c5;
+        border-radius: 4px;
+        background: #fffefc;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
         outline: none;
+        transition:
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      input::placeholder {
+        color: #aaa1a3;
       }
 
       input:focus {
-        border-color: #d6b66b;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.13);
       }
 
       button {
         width: 100%;
-        margin-top: 16px;
-        padding: 15px;
-        border: 0;
-        border-radius: 6px;
-        background: #d6b66b;
-        color: #111;
+        margin-top: 18px;
+        padding: 16px;
+        border: 1px solid var(--burgundy);
+        border-radius: 4px;
+        background: var(--burgundy);
+        color: var(--white);
+        font-family: inherit;
         font-weight: 700;
-        font-size: 14px;
+        font-size: 12px;
+        letter-spacing: 1.5px;
         cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      button:hover:not(:disabled) {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--burgundy);
       }
 
       button:disabled {
-        opacity: 0.6;
+        opacity: 0.65;
         cursor: wait;
       }
+
+      /* MESSAGES */
 
       #message {
         margin-top: 18px;
         font-size: 13px;
-        line-height: 1.6;
+        line-height: 1.7;
         text-align: center;
-        color: #e7a5a5;
+        color: var(--burgundy-light);
       }
+
+      /* RESULT */
 
       #result {
         display: none;
-        margin-top: 22px;
-        border: 1px solid #333;
-        border-radius: 9px;
-        padding: 22px;
+        margin-top: 25px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 25px 20px;
         text-align: center;
+        background: #fcfaf6;
       }
 
       .result-label {
-        color: #aaa;
-        font-size: 12px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 2px;
       }
 
       #status {
-        font-size: 25px;
+        font-family: "Playfair Display", serif;
+        font-size: 29px;
         font-weight: 700;
-        margin: 12px 0;
+        margin: 14px 0;
       }
 
       #resultDescription {
-        color: #aaa;
+        color: var(--muted);
         font-size: 13px;
-        line-height: 1.6;
+        line-height: 1.8;
       }
 
       .pending {
-        color: #e7c46e;
+        color: #b1842f;
       }
+
       .approved {
-        color: #79d49b;
+        color: #26784a;
       }
+
       .rejected {
-        color: #ed8585;
+        color: #b23b3b;
       }
 
       .id-text {
-        color: #aaa;
+        color: var(--muted);
         font-size: 12px;
         overflow-wrap: anywhere;
-        margin-top: 15px;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
       }
+
+      #displayId {
+        color: var(--burgundy);
+        font-weight: 700;
+      }
+
+      /* FOOTER */
 
       footer {
-        border-top: 1px solid #292929;
+        margin-top: auto;
+        background: var(--burgundy);
+        border-top: 3px solid var(--gold);
         text-align: center;
-        padding: 22px;
-        color: #777;
+        padding: 25px 15px;
+        color: #e6dde0;
         font-size: 12px;
+        line-height: 1.8;
       }
 
-      @media (max-width: 500px) {
+      footer strong {
+        color: var(--gold-light);
+        font-weight: 600;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 650px) {
         header {
-          padding: 20px 5%;
+          min-height: 75px;
+          padding: 12px 5%;
         }
+
+        .logo {
+          width: 115px;
+          max-height: 48px;
+        }
+
+        nav {
+          gap: 12px;
+        }
+
+        nav a {
+          font-size: 10px;
+        }
+
+        .nav-cta {
+          padding: 9px 11px;
+        }
+
         main {
-          margin: 50px auto;
+          margin: 52px auto;
         }
+
         .panel {
-          padding: 22px;
+          padding: 25px 20px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        header {
+          gap: 10px;
+        }
+
+        .logo {
+          width: 95px;
+        }
+
+        nav {
+          gap: 8px;
+        }
+
+        nav a {
+          font-size: 9px;
         }
       }
     </style>
   </head>
 
   <body>
+    <!-- HEADER -->
     <header>
-      <a class="logo" href="./index.html">GSC.</a>
-      <a href="./student-reg.html">Student Registration</a>
+      <a class="logo-link" href="./index.html" aria-label="GSC Home">
+        <img src="./logo.png" alt="Global Scholars Championship" class="logo" />
+      </a>
+
+      <nav>
+        <a href="./index.html">HOME</a>
+        <a class="nav-cta" href="./student-reg.html"> STUDENT REGISTRATION </a>
+      </nav>
     </header>
 
+    <!-- MAIN CONTENT -->
     <main>
-      <p class="eyebrow">Global Scholars Championship</p>
+      <p class="eyebrow">Global Scholars Championship 2027</p>
+
       <h1>Check Your Status</h1>
+
+      <div class="gold-line"></div>
+
       <p class="intro">
-        Enter the Registration ID you received after submitting your application
-        to check its current status.
+        Your application journey matters to us. Enter the Registration ID you
+        received after submitting your application to view its current status.
       </p>
 
       <section class="panel">
         <form id="statusForm">
-          <label for="registrationId">Your Registration ID</label>
+          <label for="registrationId"> Your Registration ID </label>
+
           <input
             id="registrationId"
             type="text"
@@ -227,29 +401,40 @@
             autocomplete="off"
             required
           />
-          <button id="checkButton" type="submit">CHECK STATUS</button>
+
+          <button id="checkButton" type="submit">
+            CHECK REGISTRATION STATUS
+          </button>
         </form>
 
         <p id="message" role="status" aria-live="polite"></p>
 
         <div id="result" aria-live="polite">
           <div class="result-label">Your Registration Status</div>
+
           <div id="status"></div>
+
           <p id="resultDescription"></p>
+
           <div class="id-text">
-            Registration ID: <span id="displayId"></span>
+            Registration ID:
+            <span id="displayId"></span>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
-      © <span id="year"></span> Global Scholars Championship. All rights
-      reserved.
+      © <span id="year"></span>
+      <strong>Global Scholars Championship.</strong>
+      All rights reserved.
     </footer>
 
+    <!-- FIREBASE STATUS CHECK -->
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
       import {
         getFirestore,
         doc,
@@ -298,11 +483,13 @@
 
         try {
           const statusRef = doc(db, "registration_status", registrationId);
+
           const snapshot = await getDoc(statusRef);
 
           if (!snapshot.exists()) {
             message.textContent =
-              "We could not find a status record for this ID. Please check your Registration ID.";
+              "No such registration ID found. Please check your Registration ID and try again.";
+
             return;
           }
 
@@ -311,7 +498,9 @@
           const statusMessages = {
             Pending:
               "Your registration has been received and is awaiting review.",
+
             Approved: "Congratulations! Your registration has been approved.",
+
             Rejected:
               "Your registration has been reviewed. Please contact the GSC team for further information.",
           };
@@ -319,22 +508,27 @@
           if (!statusMessages[currentStatus]) {
             message.textContent =
               "Your status is currently unavailable. Please contact the GSC team.";
+
             return;
           }
 
           statusElement.textContent = currentStatus.toUpperCase();
+
           statusElement.className = currentStatus.toLowerCase();
+
           description.textContent = statusMessages[currentStatus];
+
           displayId.textContent = registrationId;
 
           result.style.display = "block";
         } catch (error) {
           console.error("Status lookup error:", error);
+
           message.textContent =
-            "Unable to check your status right now. Please try again later.";
+            "No such registration ID found. Please check your Registration ID and try again.";
         } finally {
           button.disabled = false;
-          button.textContent = "CHECK STATUS";
+          button.textContent = "CHECK REGISTRATION STATUS";
         }
       });
     </script>

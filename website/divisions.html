@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>Divisions | GSC & CO.</title>
+
+    <meta
+      name="description"
+      content="Explore the eight core divisions of GSC & CO. — Global Scholars Championship. Academic, Literary, Oratory, Collaborative, Strategy & Games, Creative Arts, Leadership and Community Impact."
+    />
+
+    <style>
+      :root {
+        --burgundy: #641c32;
+        --burgundy-dark: #35101e;
+        --burgundy-light: #873b52;
+        --gold: #c7a46a;
+        --gold-light: #e4d1a8;
+        --ivory: #faf7f2;
+        --white: #ffffff;
+        --ink: #241c1e;
+        --muted: #71676a;
+        --border: #e9e0dc;
+        --shadow: 0 18px 50px rgba(53, 16, 30, 0.09);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--ivory);
+        color: var(--ink);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      /* =========================
+       NAVIGATION
+    ========================= */
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid #eee8e5;
+        backdrop-filter: blur(16px);
+      }
+
+      .navbar {
+        width: min(1440px, 94%);
+        min-height: 84px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        flex-shrink: 0;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        border-radius: 50%;
+      }
+
+      .brand-name {
+        display: block;
+        color: var(--burgundy);
+        font-size: 23px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -1px;
+      }
+
+      .brand-subtitle {
+        display: block;
+        margin-top: 4px;
+        color: #71666a;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.35px;
+      }
+
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 17px;
+        flex: 1;
+      }
+
+      .desktop-nav a {
+        position: relative;
+        padding: 8px 0;
+        color: #40383a;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: color 0.25s ease;
+      }
+
+      .desktop-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 1px;
+        width: 0;
+        height: 2px;
+        background: var(--burgundy);
+        transition: width 0.25s ease;
+      }
+
+      .desktop-nav a:hover,
+      .desktop-nav a.active {
+        color: var(--burgundy);
+      }
+
+      .desktop-nav a:hover::after,
+      .desktop-nav a.active::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        padding: 12px 18px;
+        border-radius: 3px;
+        background: var(--burgundy);
+        color: white;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        transition: 0.25s ease;
+      }
+
+      .nav-cta:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-2px);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 43px;
+        height: 43px;
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--burgundy);
+        border-radius: 3px;
+        font-size: 23px;
+        cursor: pointer;
+      }
+
+      /* =========================
+       MOBILE MENU
+    ========================= */
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        padding: 28px 25px;
+        background: var(--burgundy-dark);
+        color: white;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.3s ease;
+        overflow-y: auto;
+      }
+
+      .mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .mobile-menu-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 35px;
+      }
+
+      .mobile-menu-brand {
+        font-size: 23px;
+        font-weight: 900;
+        letter-spacing: -1px;
+      }
+
+      .mobile-menu-brand span {
+        display: block;
+        margin-top: 3px;
+        color: var(--gold-light);
+        font-size: 8px;
+        letter-spacing: 1.5px;
+      }
+
+      .menu-close {
+        border: 0;
+        background: transparent;
+        color: white;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      .mobile-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .mobile-links a {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .mobile-links a.active {
+        color: var(--gold-light);
+      }
+
+      .mobile-actions {
+        display: grid;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .mobile-actions a {
+        padding: 14px;
+        text-align: center;
+        border: 1px solid var(--gold);
+        color: white;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      .mobile-actions a.primary {
+        background: var(--gold);
+        color: var(--burgundy-dark);
+      }
+
+      /* =========================
+       HERO
+    ========================= */
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 105px 7% 100px;
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(199, 164, 106, 0.18),
+            transparent 28%
+          ),
+          linear-gradient(125deg, #35101e 0%, #641c32 58%, #7b3048 100%);
+        color: white;
+      }
+
+      .hero::before {
+        content: "GSC";
+        position: absolute;
+        z-index: -1;
+        right: -20px;
+        bottom: -100px;
+        color: rgba(255, 255, 255, 0.035);
+        font-size: clamp(180px, 32vw, 440px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -20px;
+      }
+
+      .hero-inner {
+        width: min(1200px, 100%);
+        margin: auto;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+        color: var(--gold-light);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 35px;
+        height: 1px;
+        background: var(--gold);
+      }
+
+      .hero h1 {
+        max-width: 850px;
+        margin-bottom: 22px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(48px, 8vw, 94px);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -3px;
+      }
+
+      .hero h1 span {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+
+      .hero-description {
+        max-width: 670px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 42px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .hero-meta-item strong {
+        display: block;
+        color: var(--gold-light);
+        font-family: Georgia, serif;
+        font-size: 29px;
+        font-weight: 500;
+      }
+
+      .hero-meta-item span {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+
+      /* =========================
+       INTRODUCTION
+    ========================= */
+
+      .intro-section {
+        padding: 95px 7%;
+        background: var(--white);
+      }
+
+      .section-container {
+        width: min(1200px, 100%);
+        margin: auto;
+      }
+
+      .section-heading {
+        margin-bottom: 18px;
+        color: var(--burgundy);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 2.7px;
+        text-transform: uppercase;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 65px;
+        align-items: start;
+      }
+
+      .intro-grid h2 {
+        color: var(--burgundy-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 4vw, 52px);
+        font-weight: 500;
+        line-height: 1.15;
+      }
+
+      .intro-copy p {
+        margin-bottom: 17px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.95;
+      }
+
+      .intro-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* =========================
+       DIVISION CARDS
+    ========================= */
+
+      .divisions-section {
+        padding: 100px 7% 110px;
+        background: var(--ivory);
+      }
+
+      .divisions-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 48px;
+      }
+
+      .divisions-heading h2 {
+        max-width: 650px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(36px, 5vw, 57px);
+        font-weight: 500;
+        line-height: 1.12;
+      }
+
+      .divisions-heading p {
+        max-width: 330px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .division-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .division-card {
+        position: relative;
+        min-height: 310px;
+        padding: 34px 35px;
+        overflow: hidden;
+        background: white;
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 30px rgba(53, 16, 30, 0.025);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .division-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow);
+      }
+
+      .division-card::after {
+        content: "";
+        position: absolute;
+        right: -45px;
+        bottom: -70px;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(100, 28, 50, 0.07);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 18px rgba(100, 28, 50, 0.025),
+          0 0 0 38px rgba(100, 28, 50, 0.02);
+        pointer-events: none;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 26px;
+      }
+
+      .division-number {
+        color: var(--gold);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 37px;
+        line-height: 1;
+      }
+
+      .division-label {
+        padding: 6px 10px;
+        border: 1px solid #eadfdf;
+        color: var(--burgundy);
+        font-size: 8px;
+        font-weight: 900;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+      }
+
+      .division-card h3 {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 13px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 27px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .division-focus {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 23px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.85;
+      }
+
+      .skills {
+        position: relative;
+        z-index: 1;
+        padding-top: 17px;
+        border-top: 1px solid var(--border);
+      }
+
+      .skills-label {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--burgundy);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .skills p {
+        color: #6f6568;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      /* =========================
+       PHILOSOPHY SECTION
+    ========================= */
+
+      .philosophy-section {
+        position: relative;
+        overflow: hidden;
+        padding: 90px 7%;
+        background: var(--burgundy-dark);
+        color: white;
+      }
+
+      .philosophy-section::before {
+        content: "";
+        position: absolute;
+        top: -160px;
+        right: -130px;
+        width: 430px;
+        height: 430px;
+        border: 1px solid rgba(199, 164, 106, 0.18);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 35px rgba(199, 164, 106, 0.035),
+          0 0 0 75px rgba(199, 164, 106, 0.025);
+      }
+
+      .philosophy-inner {
+        position: relative;
+        width: min(1000px, 100%);
+        margin: auto;
+        text-align: center;
+      }
+
+      .philosophy-inner .section-heading {
+        color: var(--gold-light);
+      }
+
+      .philosophy-inner h2 {
+        max-width: 850px;
+        margin: 0 auto 23px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 5vw, 58px);
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .philosophy-inner h2 span {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+
+      .philosophy-inner p {
+        max-width: 700px;
+        margin: auto;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+        line-height: 1.95;
+      }
+
+      /* =========================
+       CLOSING CTA
+    ========================= */
+
+      .closing-section {
+        padding: 85px 7%;
+        background: #f1eae3;
+      }
+
+      .closing-inner {
+        width: min(1100px, 100%);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+      }
+
+      .closing-inner h2 {
+        max-width: 650px;
+        margin-bottom: 10px;
+        color: var(--burgundy-dark);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(30px, 4vw, 45px);
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .closing-inner p {
+        max-width: 600px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .closing-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-shrink: 0;
+        padding: 16px 24px;
+        background: var(--burgundy);
+        color: white;
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        transition: 0.25s ease;
+      }
+
+      .closing-button:hover {
+        background: var(--burgundy-dark);
+        transform: translateY(-3px);
+      }
+
+      /* =========================
+       FOOTER
+    ========================= */
+
+      .footer {
+        padding: 60px 7% 25px;
+        background: #241018;
+        color: white;
+      }
+
+      .footer-inner {
+        width: min(1200px, 100%);
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 50px;
+        padding-bottom: 45px;
+      }
+
+      .footer-brand {
+        margin-bottom: 13px;
+        color: var(--gold-light);
+        font-size: 25px;
+        font-weight: 900;
+        letter-spacing: -1px;
+      }
+
+      .footer-description {
+        max-width: 330px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      .footer-column h4 {
+        margin-bottom: 18px;
+        color: var(--gold-light);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+
+      .footer-column a {
+        display: block;
+        width: fit-content;
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 12px;
+        transition: color 0.2s ease;
+      }
+
+      .footer-column a:hover {
+        color: var(--gold-light);
+      }
+
+      .footer-bottom {
+        width: min(1200px, 100%);
+        margin: auto;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 10px;
+      }
+
+      /* =========================
+       RESPONSIVE DESIGN
+    ========================= */
+
+      @media (max-width: 1250px) {
+        .desktop-nav {
+          gap: 11px;
+        }
+
+        .desktop-nav a {
+          font-size: 10px;
+        }
+
+        .nav-cta {
+          padding: 11px 13px;
+          font-size: 9px;
+        }
+      }
+
+      @media (max-width: 1050px) {
+        .desktop-nav,
+        .nav-cta {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .navbar {
+          min-height: 76px;
+        }
+
+        .intro-grid {
+          gap: 35px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          padding: 80px 7% 75px;
+        }
+
+        .hero h1 {
+          letter-spacing: -1.5px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        .hero-meta {
+          gap: 20px;
+        }
+
+        .hero-meta-item strong {
+          font-size: 25px;
+        }
+
+        .intro-section,
+        .divisions-section {
+          padding: 70px 6%;
+        }
+
+        .intro-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .divisions-heading {
+          display: block;
+        }
+
+        .divisions-heading p {
+          margin-top: 18px;
+        }
+
+        .division-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .division-card {
+          min-height: auto;
+          padding: 27px 25px;
+        }
+
+        .division-card h3 {
+          font-size: 25px;
+        }
+
+        .philosophy-section {
+          padding: 75px 7%;
+        }
+
+        .closing-section {
+          padding: 65px 7%;
+        }
+
+        .closing-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 35px 25px;
+        }
+
+        .footer-main {
+          grid-column: 1 / -1;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .brand img {
+          width: 42px;
+          height: 42px;
+        }
+
+        .brand-name {
+          font-size: 21px;
+        }
+
+        .brand-subtitle {
+          font-size: 7px;
+        }
+
+        .hero-meta {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-main {
+          grid-column: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+       HEADER / NAVIGATION
+  ========================== -->
+
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a href="index.html" class="brand" aria-label="GSC Home">
+          <img src="logo.png" alt="GSC logo" />
+          <span>
+            <span class="brand-name">GSC.</span>
+            <span class="brand-subtitle">GLOBAL SCHOLARS CHAMPIONSHIP</span>
+          </span>
+        </a>
+
+        <div class="desktop-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="corestudio.html">CoreStudio</a>
+          <a href="division.html" class="active">Divisions</a>
+          <a href="index.html#ecosystem">Ecosystem</a>
+          <a href="index.html#roadmap">Rounds</a>
+          <a href="interacore.html">InteraCore</a>
+          <a href="cyprus.html">Cyprus</a>
+          <a href="gsc.html">GSC</a>
+          <a href="team.html">Team</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms</a>
+        </div>
+
+        <a href="student-reg.html" class="nav-cta"> Enter Championship </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </nav>
+    </header>
+
+    <!-- MOBILE NAVIGATION -->
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu-top">
+        <div class="mobile-menu-brand">
+          GSC.
+          <span>GLOBAL SCHOLARS CHAMPIONSHIP</span>
+        </div>
+
+        <button class="menu-close" id="menuClose" aria-label="Close menu">
+          ×
+        </button>
+      </div>
+
+      <nav class="mobile-links" aria-label="Mobile navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="corestudio.html">CoreStudio</a>
+        <a href="division.html" class="active">Divisions</a>
+        <a href="index.html#ecosystem">Ecosystem</a>
+        <a href="index.html#roadmap">Rounds</a>
+        <a href="interacore.html">InteraCore</a>
+        <a href="cyprus.html">Cyprus</a>
+        <a href="gsc.html">Global Scholars Championship</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </nav>
+
+      <div class="mobile-actions">
+        <a href="student-reg.html" class="primary">Scholar Registration</a>
+        <a href="school-reg.html">Institution Registration</a>
+      </div>
+    </div>
+
+    <!-- =========================
+       HERO
+  ========================== -->
+
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">GSC & CO. · Organisational Framework</div>
+
+          <h1>
+            Eight Divisions.<br />
+            <span>One Vision.</span>
+          </h1>
+
+          <p class="hero-description">
+            Every competition, workshop, resource and evaluation framework
+            within GSC & CO. is anchored under eight formal divisions. Together,
+            they provide the organisational foundation for academic development,
+            creativity, collaboration, leadership and community impact.
+          </p>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>08</strong>
+              <span>Core Divisions</span>
+            </div>
+
+            <div class="hero-meta-item">
+              <strong>01</strong>
+              <span>Unified Ecosystem</span>
+            </div>
+
+            <div class="hero-meta-item">
+              <strong>2027</strong>
+              <span>Championship Edition</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+         INTRODUCTION
+    ========================== -->
+
+      <section class="intro-section">
+        <div class="section-container">
+          <div class="intro-grid">
+            <div>
+              <div class="section-heading">The Division Framework</div>
+
+              <h2>
+                Different disciplines.<br />
+                Shared excellence.
+              </h2>
+            </div>
+
+            <div class="intro-copy">
+              <p>
+                GSC & CO. is structured around eight formal divisions. Each
+                division has its own core focus, activities and developmental
+                purpose within the wider ecosystem.
+              </p>
+
+              <p>
+                The framework extends beyond conventional academic assessment.
+                It recognises the importance of written expression, public
+                speaking, teamwork, strategic thinking, creative communication,
+                responsible leadership and meaningful community engagement.
+              </p>
+
+              <p>
+                These divisions provide the foundation through which
+                competitions, workshops, resources and evaluation frameworks are
+                organised.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+         THE EIGHT DIVISIONS
+    ========================== -->
+
+      <section class="divisions-section" id="all-divisions">
+        <div class="section-container">
+          <div class="divisions-heading">
+            <div>
+              <div class="section-heading">The Eight Core Divisions</div>
+
+              <h2>
+                Explore the structure<br />
+                behind GSC & CO.
+              </h2>
+            </div>
+
+            <p>
+              Each division contributes a distinct area of learning,
+              participation and skill development to the GSC & CO. institutional
+              ecosystem.
+            </p>
+          </div>
+
+          <div class="division-grid">
+            <!-- DIVISION 01 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">01</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Academic Division</h3>
+
+              <p class="division-focus">
+                Quizzes, analytical tests, subject-based assessments and
+                curriculum study guides.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Conceptual mastery, logical reasoning, accuracy and
+                  intellectual speed.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 02 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">02</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Literary Division</h3>
+
+              <p class="division-focus">
+                Collaborative writing, structured essays, poetry, editorial
+                tasks and written prompts.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Coherence of thought, persuasive structure, creativity and
+                  academic clarity.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 03 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">03</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Oratory Division</h3>
+
+              <p class="division-focus">
+                Debates, extempore speeches, public speaking tribunals and
+                structured rebuttals.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Articulation, poise, argumentation integrity and intellectual
+                  authority.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 04 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">04</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Collaborative Division</h3>
+
+              <p class="division-focus">
+                Team-based academic challenges, paired writing and cross-school
+                peer projects.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Cooperation, collective reasoning, role balance and mutual
+                  respect.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 05 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">05</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Strategy & Games Division</h3>
+
+              <p class="division-focus">
+                Educational simulations using Monopoly® and UNO® under
+                controlled rulebooks.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Financial literacy, foresight, negotiation, adaptability and
+                  composure.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 06 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">06</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Creative Arts Division</h3>
+
+              <p class="division-focus">
+                Visual design, art, photography, storytelling and media
+                production initiatives.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Creative expression, visual communication, aesthetic
+                  discipline and originality.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 07 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">07</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Leadership Division</h3>
+
+              <p class="division-focus">
+                School delegation leadership, executive challenges and ethical
+                decision scenarios.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Responsibility, confidence, judgment maturity and
+                  institutional pride.
+                </p>
+              </div>
+            </article>
+
+            <!-- DIVISION 08 -->
+
+            <article class="division-card">
+              <div class="card-top">
+                <span class="division-number">08</span>
+                <span class="division-label">Core Division</span>
+              </div>
+
+              <h3>Community Impact Division</h3>
+
+              <p class="division-focus">
+                Outreach initiatives, student mentorship and educational equity
+                programs in Kashmir.
+              </p>
+
+              <div class="skills">
+                <span class="skills-label">Skills Evaluated & Developed</span>
+                <p>
+                  Social awareness, civic responsibility, empathy and
+                  sustainable impact.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+         PHILOSOPHY
+    ========================== -->
+
+      <section class="philosophy-section">
+        <div class="philosophy-inner">
+          <div class="section-heading">The GSC & CO. Philosophy</div>
+
+          <h2>
+            Scholarship is more than
+            <span>memorisation.</span>
+          </h2>
+
+          <p>
+            The division framework reflects the wider GSC & CO. philosophy: to
+            inspire students to learn with curiosity, lead with integrity,
+            collaborate with respect and achieve with excellence. It recognises
+            that meaningful development includes reasoning, communication,
+            ethical judgment, creativity and collaboration.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================
+         CLOSING CTA
+    ========================== -->
+
+      <section class="closing-section">
+        <div class="closing-inner">
+          <div>
+            <div class="section-heading">Discover the GSC Ecosystem</div>
+
+            <h2>A structured platform for broader development.</h2>
+
+            <p>
+              Explore the wider GSC & CO. framework and discover how its
+              academic, competitive and organisational components come together.
+            </p>
+          </div>
+
+          <a href="index.html#ecosystem" class="closing-button">
+            EXPLORE ECOSYSTEM <span>↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+       FOOTER
+  ========================== -->
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-main">
+          <div class="footer-brand">GSC & CO.</div>
+
+          <p class="footer-description">
+            Global Scholars Championship™
+            <br />
+            Building Tomorrow's Scholars, Today.
+            <br /><br />
+            An academic and leadership ecosystem built around curiosity,
+            integrity, collaboration and excellence.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="division.html">Divisions</a>
+          <a href="corestudio.html">CoreStudio</a>
+          <a href="gsc.html">Global Scholars Championship</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Information</h4>
+          <a href="interacore.html">InteraCore</a>
+          <a href="cyprus.html">CYPRUS</a>
+          <a href="team.html">Our Team</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html">Terms & Conditions</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span> © <span id="year"></span> GSC & CO. All Rights Reserved. </span>
+
+        <span> Building Tomorrow's Scholars, Today. </span>
+      </div>
+    </footer>
+
+    <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const menuClose = document.getElementById("menuClose");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function openMenu() {
+        mobileMenu.classList.add("active");
+        mobileMenu.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        menuClose.focus();
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.remove("active");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        menuToggle.focus();
+      }
+
+      menuToggle.addEventListener("click", openMenu);
+      menuClose.addEventListener("click", closeMenu);
+
+      document
+        .querySelectorAll(".mobile-links a, .mobile-actions a")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.remove("active");
+            mobileMenu.setAttribute("aria-hidden", "true");
+            menuToggle.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+          });
+        });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileMenu.classList.contains("active")) {
+          closeMenu();
+        }
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
