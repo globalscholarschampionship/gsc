@@ -3,241 +3,1022 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terms & Conditions | GSC 2026</title>
+
+    <title>Terms & Conditions | Global Scholars Championship</title>
+
+    <meta
+      name="description"
+      content="Official terms, conditions, participation policies and intellectual property framework of the Global Scholars Championship."
+    />
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap"
       rel="stylesheet"
     />
+
     <style>
+      :root {
+        --burgundy: #5b1020;
+        --burgundy-dark: #380914;
+        --wine: #781f35;
+        --gold: #c5a46d;
+        --gold-light: #dfc99d;
+        --ivory: #faf7f2;
+        --ink: #211719;
+        --muted: #786e6b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         font-family: "Inter", sans-serif;
-        background-color: #fff;
+        background: var(--ivory);
+        color: var(--ink);
+        overflow-x: hidden;
       }
+
       h1,
-      h2 {
+      h2,
+      h3 {
         font-family: "Playfair Display", serif;
       }
-      .legal-card {
-        border-left: 1px solid black;
-        padding-left: 2rem;
-        margin-bottom: 5rem;
+
+      ::selection {
+        background: var(--gold);
+        color: var(--burgundy-dark);
       }
+
+      /* NAVIGATION */
+
+      .main-nav {
+        background: var(--burgundy-dark);
+        color: white;
+        border-bottom: 1px solid rgba(197, 164, 109, 0.5);
+      }
+
+      .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--gold-light);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--gold);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .brand-logo {
+        border: 1px solid var(--gold);
+        object-fit: cover;
+      }
+
+      /* HERO */
+
+      .hero {
+        position: relative;
+        background:
+          radial-gradient(
+            circle at 85% 20%,
+            rgba(197, 164, 109, 0.13),
+            transparent 30%
+          ),
+          linear-gradient(
+            135deg,
+            var(--burgundy-dark),
+            var(--burgundy),
+            #701b30
+          );
+        color: white;
+        overflow: hidden;
+      }
+
+      .hero::after {
+        content: "GSC";
+        position: absolute;
+        right: -20px;
+        bottom: -100px;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(180px, 30vw, 420px);
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.035);
+        pointer-events: none;
+        line-height: 1;
+      }
+
+      .gold-line {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          var(--gold),
+          rgba(197, 164, 109, 0)
+        );
+      }
+
+      .hero-eyebrow {
+        color: var(--gold-light);
+        letter-spacing: 0.45em;
+      }
+
+      /* INTRO */
+
+      .intro-box {
+        border-left: 2px solid var(--gold);
+        padding-left: 25px;
+      }
+
+      /* LEGAL ARTICLES */
+
+      .legal-card {
+        position: relative;
+        padding: 0 0 65px 35px;
+        margin-bottom: 55px;
+        border-left: 1px solid rgba(91, 16, 32, 0.3);
+      }
+
+      .legal-card::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 4px;
+        width: 9px;
+        height: 9px;
+        background: var(--burgundy);
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+      }
+
+      .article-number {
+        color: var(--wine);
+        letter-spacing: 0.3em;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .legal-card h2 {
+        color: var(--burgundy);
+        font-size: clamp(27px, 4vw, 40px);
+        line-height: 1.2;
+        margin: 14px 0 20px;
+      }
+
+      .legal-card p {
+        color: #55494a;
+        font-size: 13px;
+        line-height: 2;
+        font-weight: 500;
+      }
+
+      .article-divider {
+        width: 45px;
+        height: 2px;
+        background: var(--gold);
+        margin: 20px 0;
+      }
+
+      /* SIDEBAR */
+
+      .side-card {
+        background: white;
+        border: 1px solid rgba(91, 16, 32, 0.12);
+        padding: 28px;
+        position: sticky;
+        top: 120px;
+      }
+
+      .side-card a {
+        display: block;
+        padding: 11px 0;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #76666a;
+        border-bottom: 1px solid #eee7e1;
+        transition: 0.3s;
+      }
+
+      .side-card a:hover {
+        color: var(--burgundy);
+        padding-left: 6px;
+      }
+
+      /* TRADEMARK */
+
       .trademark-box {
-        background: #000;
-        color: #fff;
-        padding: 2rem;
-        margin-top: 4rem;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(197, 164, 109, 0.13),
+            transparent 35%
+          ),
+          var(--burgundy-dark);
+        color: white;
+        padding: clamp(28px, 5vw, 55px);
+        border: 1px solid var(--gold);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .trademark-box h3 {
+        color: var(--gold-light);
+      }
+
+      .trademark-box p {
+        color: #eee5e0;
+        line-height: 2.2;
+      }
+
+      /* FINAL SECTION */
+
+      .closing-section {
+        background: #f0e9df;
+        border-top: 1px solid rgba(197, 164, 109, 0.6);
+        border-bottom: 1px solid rgba(197, 164, 109, 0.6);
+      }
+
+      .primary-button {
+        display: inline-block;
+        background: var(--burgundy);
+        color: white;
+        border: 1px solid var(--gold);
+        padding: 19px 32px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        transition: 0.3s ease;
+      }
+
+      .primary-button:hover {
+        background: var(--wine);
+        transform: translateY(-3px);
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: var(--burgundy-dark);
+        color: white;
+        border-top: 1px solid var(--gold);
+      }
+
+      .footer-link {
+        color: #c9b8b4;
+        transition: 0.3s;
+      }
+
+      .footer-link:hover {
+        color: var(--gold-light);
+      }
+
+      /* MOBILE MENU */
+
+      #mobileMenu {
+        background: var(--burgundy-dark);
+        color: white;
+        transition: opacity 0.3s ease;
+      }
+
+      #mobileMenu a {
+        transition: color 0.3s;
+      }
+
+      #mobileMenu a:hover {
+        color: var(--gold);
+      }
+
+      .menu-button {
+        border: 1px solid var(--gold);
+        color: white;
+        padding: 10px 18px;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      /* ANIMATION */
+
+      .fade-up {
+        animation: fadeUp 0.8s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .legal-card {
+          padding-left: 22px;
+          margin-bottom: 40px;
+        }
+
+        .side-card {
+          position: static;
+        }
+
+        .hero::after {
+          bottom: -35px;
+        }
       }
     </style>
   </head>
-  <body class="text-black antialiased selection:bg-black selection:text-white">
-    <nav
-      class="flex justify-between items-center px-6 md:px-16 py-8 border-b border-black bg-white sticky top-0 z-50"
-    >
-      <div class="flex items-center space-x-4">
-        <a href="index.html">
+
+  <body>
+    <!-- NAVIGATION -->
+
+    <nav class="main-nav sticky top-0 z-50">
+      <div class="flex justify-between items-center px-6 md:px-16 py-5">
+        <a href="index.html" class="flex items-center gap-4">
           <img
             src="logo.png"
-            alt="GSC 2026"
-            class="w-12 h-12 md:w-14 md:h-14 object-cover rounded-full border border-black"
+            alt="Global Scholars Championship"
+            class="brand-logo w-12 h-12 md:w-14 md:h-14 rounded-full"
           />
+
+          <div class="flex flex-col">
+            <span class="text-2xl font-extrabold tracking-tight">
+              GSC<span style="color: var(--gold)">.</span>
+            </span>
+
+            <span class="text-[9px] uppercase tracking-[.3em] text-gray-300">
+              Kashmir 2027
+            </span>
+          </div>
         </a>
-        <div class="flex flex-col">
-          <span
-            class="text-2xl font-bold tracking-tighter uppercase leading-none"
-            >GSC</span
-          >
-          <span
-            class="text-[10px] font-light text-slate-400 tracking-widest uppercase"
-            >Kashmir 2026</span
-          >
+
+        <div
+          class="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[.2em]"
+        >
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="interacore.html" class="nav-link">InteraCore</a>
+          <a href="divisions" class="nav-link">Divisions</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="terms.html" class="nav-link active">Terms</a>
         </div>
+
+        <button id="menuBtn" class="menu-button md:hidden">Menu</button>
       </div>
-
-      <div
-        class="hidden md:flex space-x-12 uppercase text-[10px] tracking-[0.3em] font-bold"
-      >
-        <a href="index.html" class="hover:line-through transition">Home</a>
-        <a href="interacore.html" class="hover:line-through transition"
-          >Interacore</a
-        >
-
-        <a href="contact.html" class="hover:line-through transition">Contact</a>
-        <a href="terms.html" class="hover:line-through transition"
-          >Terms & Conditions</a
-        >
-      </div>
-
-      <button
-        id="menuBtn"
-        class="md:hidden text-[10px] font-bold uppercase border border-black px-4 py-2"
-      >
-        Menu
-      </button>
     </nav>
+
+    <!-- MOBILE MENU -->
 
     <div
       id="mobileMenu"
-      class="fixed inset-0 bg-white z-[100] hidden flex-col items-center justify-center space-y-10 uppercase tracking-[0.4em] text-xl font-light"
+      class="fixed inset-0 z-[100] hidden flex-col items-center justify-center gap-9 uppercase tracking-[.25em] text-sm font-semibold"
     >
-      <button
-        id="closeBtn"
-        class="absolute top-10 right-8 text-[10px] font-bold border border-black px-4 py-2"
-      >
+      <button id="closeBtn" class="absolute top-8 right-7 menu-button">
         Close
       </button>
+
+      <div class="text-4xl font-bold mb-5">
+        GSC<span style="color: var(--gold)">.</span>
+      </div>
+
       <a href="index.html">Home</a>
       <a href="interacore.html">InteraCore</a>
-      <a href="terms.html">Terms</a>
+      <a href="divisions">Divisions</a>
       <a href="contact.html">Contact</a>
-      <a href="terms.html" class="hover:opacity-50 transition">
-        Terms & Conditions
-      </a>
+      <a href="terms.html">Terms & Conditions</a>
     </div>
 
-    <header class="py-20 px-6 md:px-16 border-b border-black">
-      <h1 class="text-6xl md:text-8xl italic mb-6 leading-none">
-        Terms of <br />Global Scholars Championship
-      </h1>
-      <p
-        class="text-[11px] font-bold uppercase tracking-[0.5em] text-slate-400"
-      >
-        Official Legal Framework // April 2026
-      </p>
+    <!-- HERO -->
+
+    <header class="hero py-24 md:py-36 px-6 md:px-16">
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="hero-eyebrow text-[10px] font-bold uppercase mb-8 fade-up">
+          Global Scholars Championship // Official Documentation
+        </div>
+
+        <div class="gold-line w-20 mb-10"></div>
+
+        <h1
+          class="text-5xl md:text-8xl font-bold leading-[1.05] italic max-w-5xl fade-up"
+        >
+          Terms &
+          <span style="color: var(--gold-light)">Conditions.</span>
+        </h1>
+
+        <p
+          class="mt-10 max-w-2xl text-xs md:text-sm leading-loose text-gray-200 tracking-wide"
+        >
+          The official participation framework, institutional policies, academic
+          regulations and intellectual property provisions governing the Global
+          Scholars Championship.
+        </p>
+
+        <div
+          class="mt-14 flex flex-wrap gap-10 text-[9px] uppercase tracking-[.25em]"
+        >
+          <div>
+            <span class="block text-gray-400 mb-2">Document</span>
+            <span class="text-white font-bold">Legal Framework</span>
+          </div>
+
+          <div>
+            <span class="block text-gray-400 mb-2">Organisation</span>
+            <span class="text-white font-bold">GSC & CO.</span>
+          </div>
+
+          <div>
+            <span class="block text-gray-400 mb-2">Edition</span>
+            <span class="text-white font-bold">2026</span>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main class="py-20 px-6 md:px-16">
-      <div class="max-w-4xl">
-        <div class="legal-card">
+    <!-- INTRODUCTION -->
+
+    <section class="px-6 md:px-16 py-20">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+        <div>
           <span
-            class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
-            >Article 01</span
+            class="text-[10px] uppercase tracking-[.4em] font-bold"
+            style="color: var(--wine)"
           >
-          <h2 class="text-3xl md:text-4xl italic mt-2 mb-6">
-            Institutional Coordination
+            Institutional Notice
+          </span>
+
+          <h2
+            class="text-4xl md:text-5xl italic mt-5 leading-tight"
+            style="color: var(--burgundy)"
+          >
+            A framework built on clarity, fairness and academic integrity.
           </h2>
-          <p
-            class="text-sm leading-relaxed uppercase tracking-tight font-medium text-slate-700"
-          >
-            Participation is governed strictly through school-based
-            coordination. All students must be affiliated with a registered
-            educational institution. Individual entries are subject to final
-            telephonic verification with the designated school coordinator.
-          </p>
         </div>
 
-        <div class="legal-card">
-          <span
-            class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
-            >Article 02</span
-          >
-          <h2 class="text-3xl md:text-4xl italic mt-2 mb-6">
-            Framework & Participation
-          </h2>
-          <p
-            class="text-sm leading-relaxed uppercase tracking-tight font-medium text-slate-700"
-          >
-            A participation fee of 1,000 per student is mandatory, covering
-            assessment materials, applicable meals, and certification. By
-            submitting an enrollment, the student and institution accept all
-            academic rules, progressive elimination models, and disciplinary
-            guidelines established for the Kashmir.
+        <div class="intro-box">
+          <p class="text-sm leading-loose text-stone-600">
+            These Terms & Conditions establish the general framework applicable
+            to participation in the Global Scholars Championship. They outline
+            institutional coordination, registration, participation obligations,
+            academic conduct, awards and intellectual property provisions.
+          </p>
+
+          <p class="text-sm leading-loose text-stone-600 mt-5">
+            Participants, parents or guardians, and participating educational
+            institutions are expected to review the applicable requirements
+            before completing registration.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="legal-card">
-          <span
-            class="text-[10px] font-bold text-slate-400 uppercase tracking-widest"
-            >Article 03</span
-          >
-          <h2 class="text-3xl md:text-4xl italic mt-2 mb-6">
-            Merit Recognition
-          </h2>
-          <p
-            class="text-sm leading-relaxed uppercase tracking-tight font-medium text-slate-700"
-          >
-            Cash prizes and physical awards (including the iPhone 17 Pro Max
-            upgrade) are contingent on registration thresholds as defined in the
-            official prospectus. All decisions made by The Scholars' Tribunal
-            and championship judges are final and binding.
-          </p>
+    <!-- MAIN CONTENT -->
+
+    <main class="px-6 md:px-16 py-20 bg-white">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-[1fr_280px] gap-16">
+        <!-- ARTICLES -->
+
+        <div>
+          <div class="mb-20">
+            <span
+              class="text-[10px] font-extrabold uppercase tracking-[.4em]"
+              style="color: var(--gold)"
+            >
+              Participation Regulations
+            </span>
+
+            <h2
+              class="text-4xl md:text-5xl mt-5 italic"
+              style="color: var(--burgundy)"
+            >
+              The Legal Framework
+            </h2>
+
+            <div class="article-divider"></div>
+
+            <p class="text-xs leading-loose text-stone-500 max-w-2xl">
+              The following provisions describe the institutional and academic
+              expectations associated with the championship.
+            </p>
+          </div>
+
+          <!-- ARTICLE 01 -->
+
+          <section class="legal-card" id="article1">
+            <span class="article-number"
+              >ARTICLE 01 // INSTITUTIONAL COORDINATION</span
+            >
+
+            <h2>Institutional Coordination</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              Participation in the Global Scholars Championship is governed
+              through school-based coordination and institutional participation
+              arrangements.
+            </p>
+
+            <p class="mt-4">
+              Students are expected to be affiliated with a registered
+              educational institution. Individual entries are subject to the
+              applicable verification and coordination process established by
+              the organising authority.
+            </p>
+
+            <p class="mt-4">
+              Educational institutions may designate authorised coordinators to
+              facilitate communication, verification, registration and the
+              dissemination of official championship information.
+            </p>
+          </section>
+
+          <!-- ARTICLE 02 -->
+
+          <section class="legal-card" id="article2">
+            <span class="article-number">ARTICLE 02 // REGISTRATION</span>
+
+            <h2>Registration & Enrolment</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              Registration must be completed through the officially designated
+              registration channels. Participants and institutions are
+              responsible for ensuring that all submitted information is
+              accurate and complete.
+            </p>
+
+            <p class="mt-4">
+              Submission of an application does not automatically establish
+              final participation. Registration may be subject to verification,
+              confirmation and fulfilment of the applicable requirements.
+            </p>
+
+            <p class="mt-4">
+              The organising authority reserves the right to seek clarification
+              regarding incomplete, inconsistent or unverifiable registration
+              information.
+            </p>
+          </section>
+
+          <!-- ARTICLE 03 -->
+
+          <section class="legal-card" id="article3">
+            <span class="article-number"
+              >ARTICLE 03 // PARTICIPATION FRAMEWORK</span
+            >
+
+            <h2>Framework & Participation</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              A participation fee of 1,000 per student is mandatory, covering
+              assessment materials, applicable meals and certification, as
+              outlined in the relevant participation framework.
+            </p>
+
+            <p class="mt-4">
+              By submitting an enrolment, the participant and the associated
+              institution acknowledge the academic framework, competition
+              structure, progressive elimination model and applicable
+              disciplinary guidelines.
+            </p>
+
+            <p class="mt-4">
+              Participants are expected to comply with the instructions,
+              schedules and requirements communicated through official
+              championship channels.
+            </p>
+          </section>
+
+          <!-- ARTICLE 04 -->
+
+          <section class="legal-card" id="article4">
+            <span class="article-number">ARTICLE 04 // ACADEMIC INTEGRITY</span>
+
+            <h2>Academic Conduct & Integrity</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              The championship is intended to uphold intellectual honesty,
+              fairness, independent reasoning and responsible participation.
+            </p>
+
+            <p class="mt-4">
+              Participants are expected to refrain from plagiarism,
+              impersonation, unauthorised assistance, manipulation of assessment
+              processes or any conduct that compromises the integrity of an
+              academic activity.
+            </p>
+
+            <p class="mt-4">
+              Any reported violation may be examined by the appropriate
+              championship authorities in accordance with the applicable rules
+              and procedures.
+            </p>
+          </section>
+
+          <!-- ARTICLE 05 -->
+
+          <section class="legal-card" id="article5">
+            <span class="article-number"
+              >ARTICLE 05 // DISCIPLINARY FRAMEWORK</span
+            >
+
+            <h2>Discipline & Organisational Authority</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              Participants and institutional representatives are expected to
+              maintain professional conduct and respect towards fellow
+              participants, coordinators, judges, volunteers and organising
+              personnel.
+            </p>
+
+            <p class="mt-4">
+              Disruptive behaviour, deliberate misconduct or actions that
+              compromise the orderly functioning of championship activities may
+              be referred to the designated authorities.
+            </p>
+
+            <p class="mt-4">
+              Applicable disciplinary measures shall be determined in accordance
+              with the official rules and the nature of the matter under
+              consideration.
+            </p>
+          </section>
+
+          <!-- ARTICLE 06 -->
+
+          <section class="legal-card" id="article6">
+            <span class="article-number">ARTICLE 06 // MERIT RECOGNITION</span>
+
+            <h2>Merit Recognition & Awards</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              Cash prizes and physical awards, including the iPhone 17 Pro Max
+              upgrade, are contingent upon registration thresholds and the
+              conditions defined in the official prospectus.
+            </p>
+
+            <p class="mt-4">
+              The availability, eligibility and distribution of awards shall be
+              governed by the applicable championship provisions and official
+              announcements.
+            </p>
+
+            <p class="mt-4">
+              Decisions made by The Scholars' Tribunal and the championship
+              judges are final and binding within the framework of the
+              applicable competition rules.
+            </p>
+          </section>
+
+          <!-- ARTICLE 07 -->
+
+          <section class="legal-card" id="article7">
+            <span class="article-number">ARTICLE 07 // COMMUNICATION</span>
+
+            <h2>Official Communication</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              Official notices, schedules, announcements and
+              participation-related communications shall be disseminated through
+              designated organisational channels.
+            </p>
+
+            <p class="mt-4">
+              Participants and institutions are responsible for following
+              relevant official updates and ensuring that their designated
+              representatives receive necessary information.
+            </p>
+          </section>
+
+          <!-- ARTICLE 08 -->
+
+          <section class="legal-card" id="article8">
+            <span class="article-number">ARTICLE 08 // DOCUMENTATION</span>
+
+            <h2>Documentation & Verification</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              Participants may be required to provide relevant information or
+              supporting documentation for registration, eligibility and
+              institutional verification.
+            </p>
+
+            <p class="mt-4">
+              Any information supplied must be truthful and accurate. Material
+              discrepancies may be referred for verification through the
+              appropriate organisational process.
+            </p>
+          </section>
+
+          <!-- ARTICLE 09 -->
+
+          <section class="legal-card" id="article9">
+            <span class="article-number">ARTICLE 09 // AMENDMENTS</span>
+
+            <h2>Amendments & Official Interpretation</h2>
+
+            <div class="article-divider"></div>
+
+            <p>
+              The organising authority may issue clarifications and updates to
+              the championship framework where necessary for administrative,
+              academic or operational purposes.
+            </p>
+
+            <p class="mt-4">
+              Participants and institutions are expected to refer to the latest
+              official communication and applicable prospectus for authoritative
+              details.
+            </p>
+          </section>
+
+          <!-- TRADEMARK -->
+
+          <section class="trademark-box" id="trademark">
+            <span
+              class="text-[9px] uppercase tracking-[.4em] font-bold"
+              style="color: var(--gold)"
+            >
+              Intellectual Property
+            </span>
+
+            <h3 class="text-3xl md:text-4xl italic mt-5 mb-8">
+              Trademark Notice & Disclaimer
+            </h3>
+
+            <div class="w-16 h-px mb-8" style="background: var(--gold)"></div>
+
+            <p class="text-xs font-medium uppercase tracking-wider">
+              Global Scholars Championship™, GSC™ and all associated round
+              titles, including The Scholars' Trial, The Scholars' Forum, The
+              Scholars' Monopoly, The Scholars' Tribunal and The Scholars' UNO
+              Gambit, are identified as proprietary intellectual property of the
+              championship framework.
+            </p>
+
+            <p class="text-xs font-medium uppercase tracking-wider mt-7">
+              MONOPOLY® is a registered trademark of Hasbro. UNO® is a
+              registered trademark of Mattel. These names are referenced in
+              connection with educational simulations within the championship
+              framework. GSC™ is not affiliated with, sponsored by or endorsed
+              by Hasbro or Mattel.
+            </p>
+
+            <p class="text-xs font-medium uppercase tracking-wider mt-7">
+              No provision of this notice should be interpreted as a transfer of
+              ownership of third-party trademarks or intellectual property.
+            </p>
+          </section>
         </div>
 
-        <div class="trademark-box">
-          <h3
-            class="text-xs font-bold uppercase tracking-[0.3em] mb-4 text-slate-400"
-          >
-            Trademark Notice & Disclaimer
-          </h3>
-          <p
-            class="text-[11px] leading-loose uppercase tracking-widest font-bold"
-          >
-            Global Scholars Championship™, GSC™, and all round titles (The
-            Scholars' Trial, The Scholars' Forum, The Scholars' Monopoly, The
-            Scholars' Tribunal, The Scholars' UNO Gambit) are proprietary
-            intellectual property.
-            <br /><br />
-            MONOPOLY® is a registered trademark of Hasbro. UNO® is a registered
-            trademark of Mattel. These are utilized strictly as educational
-            simulations within the championship framework. GSC™ is not
-            affiliated with, sponsored by, or endorsed by Hasbro or Mattel.
-          </p>
-        </div>
+        <!-- SIDEBAR -->
 
-        <div class="mt-20">
-          <a
-            href="index.html"
-            class="inline-block bg-black text-white px-12 py-6 text-[10px] font-bold uppercase tracking-[0.4em] hover:bg-slate-800 transition"
-          >
-            Accept & Return to Portal
-          </a>
-        </div>
+        <aside>
+          <div class="side-card">
+            <span
+              class="text-[9px] font-extrabold uppercase tracking-[.3em]"
+              style="color: var(--gold)"
+            >
+              Document Navigation
+            </span>
+
+            <h3
+              class="text-2xl italic mt-4 mb-6"
+              style="color: var(--burgundy)"
+            >
+              Contents
+            </h3>
+
+            <a href="#article1">01. Institutional Coordination</a>
+            <a href="#article2">02. Registration</a>
+            <a href="#article3">03. Participation</a>
+            <a href="#article4">04. Academic Integrity</a>
+            <a href="#article5">05. Discipline</a>
+            <a href="#article6">06. Awards</a>
+            <a href="#article7">07. Communication</a>
+            <a href="#article8">08. Verification</a>
+            <a href="#article9">09. Amendments</a>
+            <a href="#trademark">10. Trademark Notice</a>
+
+            <div class="mt-8 pt-6 border-t border-stone-200">
+              <p
+                class="text-[9px] leading-loose uppercase tracking-widest text-stone-400"
+              >
+                Global Scholars Championship
+                <br />
+                Official Institutional Documentation
+              </p>
+            </div>
+          </div>
+        </aside>
       </div>
     </main>
 
-    <footer
-      class="py-12 px-6 md:px-16 border-t border-black text-[9px] uppercase tracking-[0.5em] font-bold text-slate-400 flex flex-col md:flex-row justify-between items-center"
-    >
-      <span>© 2026 GSC Kashmir</span>
-      <span class="mt-4 md:mt-0 italic"
-        >Legal & Intellectual Property Division</span
-      >
+    <!-- CLOSING SECTION -->
+
+    <section class="closing-section px-6 md:px-16 py-24">
+      <div class="max-w-5xl mx-auto text-center">
+        <span
+          class="text-[10px] font-bold uppercase tracking-[.4em]"
+          style="color: var(--wine)"
+        >
+          Global Scholars Championship
+        </span>
+
+        <h2
+          class="text-4xl md:text-6xl italic mt-7 leading-tight"
+          style="color: var(--burgundy)"
+        >
+          Excellence begins with
+          <br />
+          understanding the framework.
+        </h2>
+
+        <p class="max-w-2xl mx-auto text-xs leading-loose text-stone-500 mt-8">
+          All participants and institutional representatives are encouraged to
+          review the applicable regulations and official championship
+          documentation before proceeding with participation.
+        </p>
+
+        <div class="mt-12 flex justify-center flex-wrap gap-5">
+          <a href="index.html" class="primary-button"> Return to Homepage </a>
+
+          <a
+            href="contact.html"
+            class="inline-block border border-stone-400 text-stone-700 px-8 py-5 text-[10px] font-bold uppercase tracking-[.25em] hover:border-burgundy transition"
+          >
+            Contact GSC
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="px-6 md:px-16 py-16">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-12 pb-14 border-b border-white/20">
+          <div>
+            <a href="index.html" class="text-4xl font-extrabold tracking-tight">
+              GSC<span style="color: var(--gold)">.</span>
+            </a>
+
+            <p
+              class="text-[10px] uppercase tracking-[.25em] mt-4 text-gray-400"
+            >
+              Global Scholars Championship
+            </p>
+
+            <p class="text-xs leading-loose mt-6 text-gray-400 max-w-xs">
+              An institutional platform dedicated to academic engagement,
+              intellectual exploration and competitive excellence.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="text-[10px] font-bold uppercase tracking-[.3em]"
+              style="color: var(--gold)"
+            >
+              Navigation
+            </h4>
+
+            <div class="flex flex-col gap-4 mt-7 text-xs">
+              <a href="index.html" class="footer-link">Home</a>
+              <a href="interacore.html" class="footer-link">InteraCore</a>
+              <a href="divisions" class="footer-link">Divisions</a>
+              <a href="contact.html" class="footer-link">Contact</a>
+              <a href="terms.html" class="footer-link">Terms & Conditions</a>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              class="text-[10px] font-bold uppercase tracking-[.3em]"
+              style="color: var(--gold)"
+            >
+              Legal
+            </h4>
+
+            <p class="text-xs leading-loose text-gray-400 mt-7">
+              Official legal and intellectual property documentation of the
+              Global Scholars Championship.
+            </p>
+
+            <p class="text-[9px] uppercase tracking-widest mt-7 text-gray-500">
+              Institutional Documentation // 2026
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-5 pt-8"
+        >
+          <span class="text-[9px] uppercase tracking-[.25em] text-gray-400">
+            © 2026 Global Scholars Championship. All rights reserved.
+          </span>
+
+          <span
+            class="text-[9px] italic tracking-widest"
+            style="color: var(--gold)"
+          >
+            Legal & Intellectual Property Division
+          </span>
+        </div>
+      </div>
     </footer>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="bgMusic" loop preload="none">
+      <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <!-- JAVASCRIPT -->
 
     <script>
       const menu = document.getElementById("mobileMenu");
       const menuBtn = document.getElementById("menuBtn");
       const closeBtn = document.getElementById("closeBtn");
-      if (menuBtn)
-        menuBtn.onclick = () => {
-          menu.classList.remove("hidden");
-          menu.classList.add("flex");
-        };
-      if (closeBtn)
-        closeBtn.onclick = () => {
+
+      menuBtn.addEventListener("click", () => {
+        menu.classList.remove("hidden");
+        menu.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      });
+
+      closeBtn.addEventListener("click", () => {
+        menu.classList.remove("flex");
+        menu.classList.add("hidden");
+        document.body.style.overflow = "";
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
           menu.classList.remove("flex");
           menu.classList.add("hidden");
-        };
-    </script>
-    <audio id="bgMusic" autoplay loop>
-      <source src="Global Scholars Championship!.mp3.mpeg" type="audio/mpeg" />
-    </audio>
+          document.body.style.overflow = "";
+        });
+      });
 
-    <script>
+      // Background music
+
       const music = document.getElementById("bgMusic");
 
-      // Try autoplay
-      music.volume = 0.5;
+      music.volume = 0.35;
 
-      // Some browsers block autoplay until user interaction
       document.addEventListener(
         "click",
         () => {
-          music.play();
+          music.play().catch(() => {});
         },
         { once: true },
       );
+
+      // Escape key closes mobile navigation
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          menu.classList.remove("flex");
+          menu.classList.add("hidden");
+          document.body.style.overflow = "";
+        }
+      });
     </script>
   </body>
 </html>
